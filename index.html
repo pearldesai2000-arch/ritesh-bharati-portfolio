@@ -25,6 +25,8 @@
       flex-direction: column;
     }
 
+    /* Navigation */
+
     nav {
       width: 100%;
       padding: 22px 8%;
@@ -34,6 +36,8 @@
       background: #ffffff;
       border-bottom: 1px solid #e7edf5;
       box-shadow: 0 2px 12px rgba(23, 43, 77, 0.04);
+      position: relative;
+      z-index: 10;
     }
 
     .nav-name {
@@ -48,22 +52,27 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 28px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
+      display: inline-block;
       color: #35445a;
       text-decoration: none;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      position: relative;
+      z-index: 11;
       transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
       color: #2878c8;
     }
+
+    /* Main section */
 
     main {
       flex: 1;
@@ -103,7 +112,7 @@
 
     .hero-content {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -139,6 +148,8 @@
       margin-bottom: 28px;
     }
 
+    /* Social links */
+
     .social-links {
       display: flex;
       align-items: center;
@@ -159,9 +170,9 @@
       color: #172b4d;
       font-size: 20px;
       text-decoration: none;
+      cursor: pointer;
       transition: all 0.25s ease;
       box-shadow: 0 3px 10px rgba(23, 43, 77, 0.05);
-      cursor: pointer;
     }
 
     .social-links a:hover {
@@ -169,6 +180,8 @@
       color: #ffffff;
       transform: translateY(-3px);
     }
+
+    /* Quick links */
 
     .quick-links {
       display: flex;
@@ -188,8 +201,10 @@
       text-decoration: none;
       font-size: 15px;
       font-weight: 700;
-      transition: all 0.25s ease;
       cursor: pointer;
+      position: relative;
+      z-index: 5;
+      transition: all 0.25s ease;
     }
 
     .quick-links a:hover {
@@ -198,6 +213,8 @@
       box-shadow: 0 5px 14px rgba(23, 43, 77, 0.15);
       transform: translateY(-2px);
     }
+
+    /* Footer */
 
     footer {
       text-align: center;
@@ -208,6 +225,8 @@
       font-size: 13px;
       letter-spacing: 0.6px;
     }
+
+    /* Tablet */
 
     @media (max-width: 900px) {
       nav {
@@ -220,6 +239,8 @@
         gap: 20px;
       }
     }
+
+    /* Mobile */
 
     @media (max-width: 600px) {
       nav {
