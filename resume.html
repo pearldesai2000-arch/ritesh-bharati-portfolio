@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -150,13 +149,14 @@
 
     .skills-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 13px 25px;
     }
 
     .skill-item {
       font-size: 14px;
       color: #444;
+      overflow-wrap: anywhere;
     }
 
     .skill-item strong {
@@ -165,6 +165,7 @@
 
     .education-item {
       margin-bottom: 12px;
+      font-size: 14px;
     }
 
     .education-item strong {
@@ -291,7 +292,8 @@
         <div class="designation">Technical Writer | Technical Content Writer</div>
 
         <div class="contact">
-          Email: <a href="mailto:riteshbharati1999@gmail.com">riteshbharati1999@gmail.com</a>
+          Email:
+          <a href="mailto:riteshbharati1999@gmail.com">riteshbharati1999@gmail.com</a>
           <br>
           Mobile: 9428950953
           <br>
@@ -299,7 +301,7 @@
           <br>
           LinkedIn:
           <a href="https://www.linkedin.com/in/ritesh-bharati-8a130826b/" target="_blank" rel="noopener noreferrer">
-            linkedin.com/in/ritesh-bharati
+            LinkedIn Profile
           </a>
         </div>
       </header>
@@ -331,7 +333,7 @@
       <section class="section">
         <h2>Key Skills</h2>
         <ul>
-          <li>Developing high-quality technical documentation through collaboration with developers, network engineers, architects and project managers.</li>
+          <li>Developing high-quality technical documentation by collaborating with developers, network engineers, architects and project managers.</li>
           <li>Understanding technical requirements and producing clear, concise and accurate documentation.</li>
           <li>Understanding the Documentation Development Life Cycle (DDLC), technical writing processes and documentation involved in the Software Development Life Cycle (SDLC).</li>
           <li>Working in Agile environments, including user story creation, sprint planning, software support documentation and product guides.</li>
@@ -421,8 +423,19 @@
       </section>
 
       <section class="section">
-        <h2>Languages</h2>
-        <p>English, Hindi and Gujarati</p>
+        <h2>Personal Profile</h2>
+        <div class="skills-grid">
+          <div class="skill-item"><strong>Nationality:</strong> Indian</div>
+          <div class="skill-item"><strong>Languages Known:</strong> English, Hindi and Gujarati</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Declaration</h2>
+        <p>
+          I hereby declare that the information provided above is true and correct
+          to the best of my knowledge.
+        </p>
       </section>
 
     </main>
