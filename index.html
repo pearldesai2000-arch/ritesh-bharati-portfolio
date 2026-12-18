@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ritesh Bharati | Technical Writer</title>
-    <meta name="description" content="Ritesh Bharati's technical writing portfolio covering software documentation, product content and technical communication.">
+    <meta name="description" content="Ritesh Bharati - Technical Writer specialising in software documentation and technical content.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
         * {
@@ -14,129 +16,94 @@
 
         body {
             margin: 0;
-            background: #fff;
-            color: #333;
+            padding: 0 24px;
+            background: #ffffff;
+            color: #333333;
             font-family: Arial, Helvetica, sans-serif;
-            font-size: 16px;
             line-height: 1.7;
-        }
-
-        header {
-            border-bottom: 1px solid #eee;
-        }
-
-        nav {
-            max-width: 1000px;
-            margin: auto;
-            padding: 18px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 25px;
-        }
-
-        .brand {
-            color: #222;
-            text-decoration: none;
-            font-size: 19px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        nav ul {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        nav a {
-            color: #444;
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        nav a:hover {
-            color: #1769aa;
         }
 
         main {
             max-width: 760px;
-            margin: 75px auto;
-            padding: 0 24px;
-            text-align: center;
-        }
-
-        .profile-photo {
-            width: 145px;
-            height: 145px;
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center;
-            margin-bottom: 20px;
+            margin: 105px auto 60px;
         }
 
         h1 {
-            margin: 0;
-            color: #222;
-            font-size: 30px;
+            margin: 0 0 8px;
+            color: #222222;
+            font-size: 38px;
             font-weight: 600;
+            line-height: 1.3;
         }
 
-        .designation {
-            margin-top: 5px;
-            color: #777;
-            font-size: 16px;
+        .tagline {
+            margin: 0 0 22px;
+            color: #555555;
+            font-size: 17px;
         }
 
-        .intro {
-            margin: 25px auto 0;
-            max-width: 650px;
-            color: #555;
-            text-align: left;
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            color: #555555;
+            font-size: 22px;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #1769aa;
         }
 
         .quick-links {
             display: flex;
-            justify-content: center;
             flex-wrap: wrap;
-            gap: 20px;
-            margin-top: 30px;
+            gap: 12px;
+            margin-bottom: 32px;
         }
 
         .quick-links a {
-            color: #1769aa;
-            text-decoration: none;
+            display: inline-block;
+            padding: 7px 14px;
+            border: 1px solid #dddddd;
+            border-radius: 5px;
+            color: #333333;
             font-size: 14px;
+            text-decoration: none;
         }
 
         .quick-links a:hover {
-            text-decoration: underline;
+            border-color: #1769aa;
+            color: #1769aa;
+        }
+
+        .intro {
+            margin: 0;
+            color: #444444;
+            font-size: 16px;
         }
 
         footer {
-            border-top: 1px solid #eee;
-            padding: 20px;
-            color: #888;
-            text-align: center;
+            max-width: 760px;
+            margin: 70px auto 25px;
+            color: #888888;
             font-size: 13px;
         }
 
-        @media (max-width: 650px) {
-            nav {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            nav ul {
-                justify-content: center;
-                gap: 12px 18px;
-            }
-
+        @media (max-width: 600px) {
             main {
-                margin: 45px auto;
+                margin-top: 65px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .tagline {
+                font-size: 16px;
             }
         }
     </style>
@@ -144,57 +111,47 @@
 
 <body>
 
-<header>
-    <nav>
-        <a class="brand" href="index.html">Ritesh Bharati</a>
+    <main>
+        <h1>Ritesh Bharati</h1>
 
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="samples.html">Samples</a></li>
-            <li><a href="api-docs.html">API Docs</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="resume.html">Resume</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="blogs.html">Blogs</a></li>
-        </ul>
-    </nav>
-</header>
+        <p class="tagline">
+            Technical Writer creating clear software documentation
+            and product content for enterprise SaaS and AI products.
+        </p>
 
-<main>
-    <img
-        class="profile-photo"
-        src="Professional%20Navy%20Blazer%20Headshot.png"
-        alt="Ritesh Bharati">
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/ritesh-bharati-8a130826b/" title="LinkedIn">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
 
-    <h1>Ritesh Bharati</h1>
+            <a href="https://github.com/pearldesai2000-arch" title="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
 
-    <div class="designation">Technical Writer</div>
+            <a href="mailto:riteshbharati1999@gmail.com" title="Email">
+                <i class="fa-regular fa-envelope"></i>
+            </a>
+        </div>
 
-    <p class="intro">
-        I am a Technical Writer with nearly four years of experience
-        creating software documentation and technical content for
-        enterprise technology products. My work includes user guides,
-        technical manuals, product documentation, release notes,
-        troubleshooting guides, tutorials and technical articles.
-    </p>
+        <div class="quick-links">
+            <a href="resume.html">📄 View Resume</a>
+            <a href="about.html">👤 About Me</a>
+            <a href="projects.html">🚀 Projects</a>
+            <a href="blogs.html">✍️ Blogs</a>
+        </div>
 
-    <p class="intro">
-        I work with subject matter experts, developers and product teams
-        to turn complex technical information into clear, accurate and
-        user-friendly documentation.
-    </p>
+        <p class="intro">
+            I am a Technical Writer with nearly four years of experience
+            creating software documentation and technical content. My work
+            includes user guides, technical manuals, product documentation,
+            release notes, troubleshooting guides and tutorials for software
+            products.
+        </p>
+    </main>
 
-    <div class="quick-links">
-        <a href="resume.html">View Resume</a>
-        <a href="about.html">About Me</a>
-        <a href="projects.html">Projects</a>
-        <a href="blogs.html">Blogs</a>
-    </div>
-</main>
-
-<footer>
-    © 2026 Ritesh Bharati
-</footer>
+    <footer>
+        © 2026 Ritesh Bharati. All rights reserved.
+    </footer>
 
 </body>
 </html>
