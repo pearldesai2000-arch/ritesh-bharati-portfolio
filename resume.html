@@ -1,1 +1,436 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume | Ritesh Kumar Deepak Bharati</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    nav {
+      background: #fff;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e9ef;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .nav-name {
+      color: #172b4d;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #222;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: #2563a6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .resume {
+      background: #fff;
+      padding: 50px 60px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .resume-header {
+      text-align: center;
+      padding-bottom: 25px;
+      border-bottom: 2px solid #172b4d;
+      margin-bottom: 30px;
+    }
+
+    .resume-header h1 {
+      color: #172b4d;
+      font-size: 30px;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+    }
+
+    .designation {
+      color: #2563a6;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .contact {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.9;
+    }
+
+    .contact a {
+      color: #2563a6;
+      text-decoration: none;
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section h2 {
+      color: #172b4d;
+      font-size: 19px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-bottom: 1px solid #dce3ed;
+      padding-bottom: 7px;
+      margin-bottom: 14px;
+    }
+
+    .section p {
+      font-size: 14.5px;
+      color: #444;
+      margin-bottom: 9px;
+    }
+
+    .section ul {
+      padding-left: 21px;
+    }
+
+    .section li {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 7px;
+    }
+
+    .job {
+      margin-bottom: 23px;
+    }
+
+    .job h3 {
+      color: #172b4d;
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+
+    .job .date {
+      color: #2563a6;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px 25px;
+    }
+
+    .skill-item {
+      font-size: 14px;
+      color: #444;
+    }
+
+    .skill-item strong {
+      color: #172b4d;
+    }
+
+    .education-item {
+      margin-bottom: 12px;
+    }
+
+    .education-item strong {
+      color: #172b4d;
+    }
+
+    .resume-actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .resume-actions button,
+    .resume-actions a {
+      background: #172b4d;
+      color: #fff;
+      border: none;
+      padding: 11px 23px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .resume-actions button:hover,
+    .resume-actions a:hover {
+      background: #2563a6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .resume {
+        padding: 30px 22px;
+      }
+
+      .resume-header h1 {
+        font-size: 24px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      nav,
+      .resume-actions,
+      footer {
+        display: none;
+      }
+
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .resume {
+        padding: 15px;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .section,
+      .job {
+        break-inside: avoid;
+      }
+
+      a {
+        color: #222 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-name">RITESH BHARATI</a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="samples.html">Samples</a>
+      <a href="index.html#api-docs">API Docs</a>
+      <a href="resume.html">Resume</a>
+      <a href="about.html">About</a>
+      <a href="index.html#blogs">Blogs</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <div class="resume-actions">
+      <button onclick="window.print()">Download / Print Resume</button>
+      <a href="index.html">Back to Home</a>
+    </div>
+
+    <main class="resume">
+
+      <header class="resume-header">
+        <h1>RITESH KUMAR DEEPAK BHARATI</h1>
+        <div class="designation">Technical Writer | Technical Content Writer</div>
+
+        <div class="contact">
+          Email: <a href="mailto:riteshbharati1999@gmail.com">riteshbharati1999@gmail.com</a>
+          <br>
+          Mobile: 9428950953
+          <br>
+          Location: Surat, Gujarat, India
+          <br>
+          LinkedIn:
+          <a href="https://www.linkedin.com/in/ritesh-bharati-8a130826b/" target="_blank" rel="noopener noreferrer">
+            linkedin.com/in/ritesh-bharati
+          </a>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2>Career Objective</h2>
+        <p>
+          Detail-oriented and versatile Technical Writer with 4 years of experience
+          creating clear, concise and user-friendly technical documentation and
+          digital content for different audiences. Skilled in developing technical
+          manuals, user guides, product blogs, case studies, tutorials and website
+          content while translating complex technical information into
+          easy-to-understand language. Seeking a technology-driven environment
+          where I can apply my writing skills and contribute to the organisation's growth.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Documentation Expertise</h2>
+        <p>
+          User Manuals, Technical Manuals, Installation Guides, Service Bulletins (SB),
+          Service and Maintenance Manuals, Standard Operating Procedures (SOPs),
+          End-user Documents, Component Maintenance Manuals, Online Help Systems,
+          Release Notes, DITA-based Documentation, Technical Blogs, Product Guides,
+          Case Studies, Tutorials and Website Content.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Key Skills</h2>
+        <ul>
+          <li>Developing high-quality technical documentation through collaboration with developers, network engineers, architects and project managers.</li>
+          <li>Understanding technical requirements and producing clear, concise and accurate documentation.</li>
+          <li>Understanding the Documentation Development Life Cycle (DDLC), technical writing processes and documentation involved in the Software Development Life Cycle (SDLC).</li>
+          <li>Working in Agile environments, including user story creation, sprint planning, software support documentation and product guides.</li>
+          <li>Publishing documentation across print, web, desktop and mobile platforms using Help Authoring Tools and responsive HTML5 outputs.</li>
+          <li>Researching and developing SEO-friendly technical content using keyword research, search intent analysis and content optimisation.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Professional Experience</h2>
+
+        <div class="job">
+          <h3>Technical Content Writer | BIGSCAL Technologies Pvt. Ltd.</h3>
+          <div class="date">March 2026 – Present</div>
+          <ul>
+            <li>Research and write technical content explaining software products, features, functionality and use cases.</li>
+            <li>Develop product guides, feature explanations, tutorials and how-to articles.</li>
+            <li>Create technical blogs and educational content covering software products and technical concepts.</li>
+            <li>Write case studies highlighting project requirements, implementation approaches, challenges and outcomes.</li>
+            <li>Create website and landing page content, including alternative landing page versions for different products and audiences.</li>
+            <li>Translate complex software concepts and workflows into clear, structured and easy-to-understand content.</li>
+            <li>Research technical subjects and collaborate with internal teams to understand product functionality and verify content accuracy.</li>
+            <li>Review and update existing content for accuracy, relevance, clarity and SEO alignment.</li>
+            <li>Apply SEO best practices, keyword research and search intent analysis to improve content visibility.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Technical Writer | Sonovision Aetos – Technical Services Pvt. Ltd.</h3>
+          <div class="date">February 2023 – December 2025</div>
+          <ul>
+            <li>Created and updated technical manuals, user manuals, installation guides and end-user documents as per client requirements.</li>
+            <li>Proofread documents for format, consistency, grammar, syntax, spelling, accuracy, adherence to company standards and compliance with legal guidelines.</li>
+            <li>Researched and translated complex technical concepts, specifications and procedures into user-oriented information for technical and non-technical audiences.</li>
+            <li>Created hyperlinks, bookmarks, styles, templates, cross-references, related topics, glossaries, indexes, tables of contents, tables of figures, conditional tags, snippets and captions.</li>
+            <li>Created standard document templates to maintain consistency across technical and operational SOPs.</li>
+            <li>Gathered information from Subject Matter Experts (SMEs) to understand product functionality and technical details.</li>
+            <li>Reviewed functional requirements and other technical documents to understand product functionality and documentation requirements.</li>
+            <li>Released finished documentation to Document Control and maintained organised records of materials, drafts and previous versions.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Technical Writing Software and Tool Skills</h2>
+
+        <div class="skills-grid">
+          <div class="skill-item"><strong>Authoring Tools:</strong> Adobe FrameMaker, Basics of Oxygen XML, SAP, API</div>
+          <div class="skill-item"><strong>Documentation and Collaboration:</strong> Confluence, Git, GitHub</div>
+          <div class="skill-item"><strong>Project Management:</strong> JIRA, DAOS, SWIP</div>
+          <div class="skill-item"><strong>Presentation Tool:</strong> Microsoft PowerPoint</div>
+          <div class="skill-item"><strong>Markup Languages:</strong> HTML, CSS</div>
+          <div class="skill-item"><strong>Print Publishing:</strong> MS Word, Adobe FrameMaker</div>
+          <div class="skill-item"><strong>Screen Capture:</strong> Snagit, Snipping Tool, Lightshot</div>
+          <div class="skill-item"><strong>Programming Language:</strong> Python (Basic Programming and Scripting)</div>
+          <div class="skill-item"><strong>SEO Tools:</strong> Google Search Console, Ahrefs, Ubersuggest, Keyword Planner</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Education Details</h2>
+
+        <div class="education-item">
+          <strong>B.Sc. (AME)</strong><br>
+          Indian Aerospace Engineering College, Navi Mumbai.
+        </div>
+
+        <div class="education-item">
+          <strong>HSC</strong><br>
+          Gurukrupa Science Commerce High School, Udhna, Surat.
+        </div>
+
+        <div class="education-item">
+          <strong>SSC</strong><br>
+          Park Public School, Sachin, Surat.
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Personal Skills</h2>
+        <ul>
+          <li>Good written and verbal communication skills.</li>
+          <li>Willingness to learn and take on new challenges.</li>
+          <li>Ability to adapt to changing requirements and situations.</li>
+          <li>Ability to work effectively with others and maintain positive working relationships.</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Languages</h2>
+        <p>English, Hindi and Gujarati</p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    © 2026 RITESH BHARATI. All rights reserved.
+  </footer>
+
+</body>
+</html>
