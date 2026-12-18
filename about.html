@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="About Ritesh Bharati, Technical Writer with 4 years of experience in software documentation, API documentation and enterprise SaaS content.">
-  <title>About | Ritesh Bharati - Technical Writer</title>
+  <meta name="description" content="Learn about Ritesh Bharati, Technical Writer with 4 years of experience in software documentation, API documentation and enterprise SaaS content.">
+  <title>About Me | Ritesh Bharati</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
@@ -18,41 +18,42 @@
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      background: #ffffff;
-      color: #303846;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      background: #f7f9fc;
+      color: #344054;
+      line-height: 1.7;
     }
 
     header {
-      width: 100%;
-      padding: 25px 8%;
+      background: #ffffff;
+      border-bottom: 1px solid #e8edf3;
+      padding: 22px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #eeeeee;
+      gap: 25px;
     }
 
     .logo {
       color: #172b4d;
       font-size: 20px;
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
       letter-spacing: 0.5px;
+      white-space: nowrap;
     }
 
     nav {
       display: flex;
-      gap: 25px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 23px;
     }
 
     nav a {
-      color: #333333;
-      text-decoration: none;
-      font-size: 16px;
+      color: #344054;
+      font-size: 15px;
       font-weight: 700;
+      text-decoration: none;
       transition: color 0.2s ease;
     }
 
@@ -61,109 +62,199 @@
       color: #2463a6;
     }
 
-    main {
-      width: 100%;
-      max-width: 1050px;
+    .container {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 65px 30px;
-      flex: 1;
+      padding: 65px 28px 75px;
+    }
+
+    .page-label {
+      display: inline-block;
+      color: #2463a6;
+      background: #eaf2fb;
+      padding: 7px 13px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
 
     h1 {
       color: #172b4d;
-      font-size: 36px;
-      margin-bottom: 18px;
-    }
-
-    .intro-heading {
-      color: #172b4d;
-      font-size: 25px;
-      line-height: 1.5;
-      margin-bottom: 25px;
-    }
-
-    p {
-      color: #505967;
-      font-size: 16px;
-      line-height: 1.85;
-      margin-bottom: 18px;
-    }
-
-    section {
-      margin-top: 42px;
-    }
-
-    h2 {
-      color: #172b4d;
-      font-size: 23px;
-      margin-bottom: 17px;
-    }
-
-    .toolkit-intro {
+      font-size: 40px;
+      line-height: 1.25;
       margin-bottom: 20px;
     }
 
-    .tool-category {
-      margin-bottom: 24px;
+    .intro {
+      background: #ffffff;
+      padding: 35px 38px;
+      border: 1px solid #e8edf3;
+      border-left: 4px solid #2463a6;
+      border-radius: 8px;
+      margin-bottom: 32px;
     }
 
-    h3 {
-      color: #263c5c;
-      font-size: 17px;
+    .intro p {
+      color: #505d70;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section {
+      background: #ffffff;
+      border: 1px solid #e8edf3;
+      border-radius: 8px;
+      padding: 32px 38px;
+      margin-top: 25px;
+    }
+
+    .section-heading {
+      color: #172b4d;
+      font-size: 23px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e8edf3;
+    }
+
+    .section p {
+      color: #505d70;
+      font-size: 15.5px;
+      margin-bottom: 15px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .expertise-card {
+      background: #f7f9fc;
+      border: 1px solid #e8edf3;
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .expertise-card i {
+      color: #2463a6;
+      font-size: 21px;
       margin-bottom: 12px;
     }
 
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 11px;
+    .expertise-card h3 {
+      color: #172b4d;
+      font-size: 16px;
+      margin-bottom: 7px;
     }
 
-    .skills span {
-      display: inline-block;
-      background: #f1f4f8;
+    .expertise-card p {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .tool-category {
+      padding: 20px 0;
+      border-bottom: 1px solid #edf0f4;
+    }
+
+    .tool-category:first-of-type {
+      padding-top: 5px;
+    }
+
+    .tool-category:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .tool-category h3 {
       color: #263c5c;
-      border: 1px solid #e5eaf0;
-      padding: 10px 15px;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .tool-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tool-list span {
+      background: #f1f4f8;
+      border: 1px solid #e4eaf1;
+      color: #344b6b;
+      padding: 8px 13px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .contact-section {
+      background: #172b4d;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 35px 38px;
+      margin-top: 25px;
+    }
+
+    .contact-section h2 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .contact-section p {
+      color: #dce5f1;
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #ffffff;
+      color: #172b4d;
+      padding: 11px 17px;
       border-radius: 4px;
       font-size: 14px;
-      font-weight: 600;
-    }
-
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      margin-top: 20px;
-    }
-
-    .social-links a {
-      color: #172b4d;
+      font-weight: 700;
       text-decoration: none;
-      font-size: 16px;
-      font-weight: 600;
+      transition: background 0.2s ease;
     }
 
-    .social-links a:hover {
-      color: #2463a6;
-    }
-
-    .social-links i {
-      margin-right: 7px;
+    .contact-links a:hover {
+      background: #eaf2fb;
     }
 
     footer {
+      background: #ffffff;
+      border-top: 1px solid #e8edf3;
       text-align: center;
-      padding: 22px 15px;
-      border-top: 1px solid #eeeeee;
-      color: #777777;
+      padding: 21px 15px;
+      color: #778195;
       font-size: 13px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 800px) {
       header {
         flex-direction: column;
-        gap: 20px;
       }
 
       nav {
@@ -171,16 +262,28 @@
         gap: 15px;
       }
 
-      main {
-        padding: 45px 20px;
+      .container {
+        padding: 45px 18px;
       }
 
       h1 {
-        font-size: 30px;
+        font-size: 32px;
       }
 
-      .intro-heading {
-        font-size: 21px;
+      .intro,
+      .section,
+      .contact-section {
+        padding: 25px 22px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .expertise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 29px;
       }
     }
   </style>
@@ -202,92 +305,161 @@
     </nav>
   </header>
 
-  <main>
+  <main class="container">
 
-    <h1>About</h1>
+    <div class="page-label">A little about me</div>
 
-    <h2 class="intro-heading">
-      Technical writing is about making technology easier to understand and use.
-    </h2>
+    <h1>About Me</h1>
 
-    <p>
-      I am Ritesh Bharati, a Technical Writer with 4 years of experience creating software documentation and technical content for enterprise SaaS and AI products.
-    </p>
-
-    <p>
-      My work involves understanding software products, gathering information from subject matter experts, developers and product teams, and turning complex technical concepts into clear, structured and useful content.
-    </p>
-
-    <p>
-      I create user guides, technical manuals, product documentation, API documentation, release notes, troubleshooting guides, tutorials and knowledge-base content. I also work on product enhancements, bug fixes, patches and version updates, ensuring that documentation reflects product changes accurately.
-    </p>
-
-    <p>
-      Alongside documentation, I work on technical blogs, SEO-focused articles, product feature explanations, case studies and other content that helps users understand software products and their capabilities.
-    </p>
-
-    <p>
-      For me, good technical writing goes beyond explaining features. It involves understanding what users need to accomplish and presenting information in a way that helps them do it.
-    </p>
-
-    <section>
-      <h2>My Technical Writing Toolkit</h2>
-
-      <p class="toolkit-intro">
-        The tools and technologies I work with across documentation, content development and product communication include:
+    <div class="intro">
+      <p>
+        I am Ritesh Bharati, a Technical Writer with 4 years of experience creating software documentation and technical content for enterprise technology products.
       </p>
 
+      <p>
+        I specialise in translating complex technical information into clear, structured and user-friendly content. My work covers software documentation, product communication, API documentation and technical content for SaaS and AI products.
+      </p>
+
+      <p>
+        I work closely with subject matter experts, developers, engineers and product managers to understand product functionality, gather technical information and create content that helps users understand and work with software effectively.
+      </p>
+    </div>
+
+    <section class="section">
+      <h2 class="section-heading">What I Do</h2>
+
+      <div class="expertise-grid">
+
+        <div class="expertise-card">
+          <i class="fas fa-file-lines"></i>
+          <h3>Software Documentation</h3>
+          <p>
+            User guides, technical manuals, installation guides, SOPs, online help, troubleshooting guides and release notes.
+          </p>
+        </div>
+
+        <div class="expertise-card">
+          <i class="fas fa-code"></i>
+          <h3>API Documentation</h3>
+          <p>
+            Technical content that explains API functionality, integration workflows, technical requirements and usage.
+          </p>
+        </div>
+
+        <div class="expertise-card">
+          <i class="fas fa-laptop-code"></i>
+          <h3>Product Documentation</h3>
+          <p>
+            Feature documentation, product guides, enhancements, bug fixes, patches and version updates.
+          </p>
+        </div>
+
+        <div class="expertise-card">
+          <i class="fas fa-pen-nib"></i>
+          <h3>Technical & SEO Content</h3>
+          <p>
+            Technical blogs, tutorials, case studies, product explanations and search-focused content.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">Key Skills</h2>
+
+      <p>
+        My core skills include technical writing, software documentation, API documentation, information structuring, DITA XML, content development, UX writing, technical research, SEO content writing, editing and proofreading.
+      </p>
+
+      <p>
+        I also work with Agile SDLC and documentation development workflows, collaborating with cross-functional teams to keep documentation aligned with product features, user requirements and software releases.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-heading">Tools & Technologies</h2>
+
       <div class="tool-category">
-        <h3>Documentation & Authoring</h3>
-        <div class="skills">
-          <span>DITA XML</span>
+        <h3>Authoring Tools</h3>
+        <div class="tool-list">
           <span>Adobe FrameMaker</span>
-          <span>Arbortext Editor</span>
+          <span>Oxygen XML (Basics)</span>
+        </div>
+      </div>
+
+      <div class="tool-category">
+        <h3>Documentation & Collaboration Tools</h3>
+        <div class="tool-list">
           <span>Confluence</span>
-          <span>Markdown</span>
+          <span>Git</span>
+          <span>GitHub</span>
+        </div>
+      </div>
+
+      <div class="tool-category">
+        <h3>Project Management Tools</h3>
+        <div class="tool-list">
+          <span>JIRA</span>
+          <span>DAOS</span>
+          <span>SWIP</span>
+        </div>
+      </div>
+
+      <div class="tool-category">
+        <h3>Presentation Tools</h3>
+        <div class="tool-list">
+          <span>Microsoft PowerPoint</span>
+        </div>
+      </div>
+
+      <div class="tool-category">
+        <h3>Markup Languages</h3>
+        <div class="tool-list">
           <span>HTML</span>
           <span>CSS</span>
         </div>
       </div>
 
       <div class="tool-category">
-        <h3>API & Product Documentation</h3>
-        <div class="skills">
-          <span>API Documentation</span>
-          <span>Swagger</span>
-          <span>Postman</span>
-          <span>Product Guides</span>
-          <span>Release Notes</span>
-          <span>Troubleshooting Guides</span>
+        <h3>Print Publishing Tools</h3>
+        <div class="tool-list">
+          <span>MS Word</span>
+          <span>Adobe FrameMaker</span>
         </div>
       </div>
 
       <div class="tool-category">
-        <h3>Project Management & Collaboration</h3>
-        <div class="skills">
-          <span>Jira</span>
-          <span>Confluence</span>
-          <span>Google Docs</span>
-          <span>Microsoft Office</span>
+        <h3>Screen Capture Tools</h3>
+        <div class="tool-list">
           <span>Snagit</span>
+          <span>Snipping Tool</span>
+          <span>Lightshot</span>
         </div>
       </div>
 
       <div class="tool-category">
-        <h3>SEO & Content Research</h3>
-        <div class="skills">
+        <h3>Programming & Scripting</h3>
+        <div class="tool-list">
+          <span>Python (Basic Programming and Scripting)</span>
+        </div>
+      </div>
+
+      <div class="tool-category">
+        <h3>SEO Tools</h3>
+        <div class="tool-list">
           <span>Google Search Console</span>
           <span>Ahrefs</span>
           <span>Ubersuggest</span>
           <span>Google Keyword Planner</span>
-          <span>Search Intent Analysis</span>
         </div>
       </div>
 
       <div class="tool-category">
         <h3>AI Tools</h3>
-        <div class="skills">
+        <div class="tool-list">
           <span>ChatGPT</span>
+          <span>Claude</span>
           <span>Perplexity</span>
           <span>Microsoft Copilot</span>
           <span>Kiro</span>
@@ -296,40 +468,32 @@
       </div>
     </section>
 
-    <section>
-      <h2>How I Work</h2>
+    <section class="section">
+      <h2 class="section-heading">My Approach to Technical Writing</h2>
 
       <p>
-        I work with subject matter experts, engineers, developers and product managers throughout the documentation process. This includes researching features, gathering technical details, structuring information, drafting content, reviewing feedback and maintaining documentation as products evolve.
+        I believe documentation should be accurate, easy to navigate and useful in real working situations. I focus on understanding the product before writing about it, validating information with the relevant teams and organising content around what users need to know.
       </p>
 
       <p>
-        I also work within Agile software development and documentation workflows, keeping content aligned with product releases, feature changes and user requirements.
-      </p>
-
-      <p>
-        AI tools are part of my research and content workflow. I use them to support information gathering, explore technical concepts, organise ideas and improve drafts. I also review the output carefully, verify technical details and apply human judgement before using it in documentation.
+        I use AI tools to support research, explore technical concepts and organise content ideas. I review and verify the information before incorporating it into my work, keeping technical accuracy and clarity at the centre of the writing process.
       </p>
     </section>
 
-    <section>
+    <section class="contact-section">
       <h2>Let's Connect</h2>
 
       <p>
-        I enjoy learning about new technologies, working with product teams and finding better ways to communicate complex information. Feel free to connect with me or get in touch.
+        Interested in technical communication, software documentation or technology? Feel free to connect with me.
       </p>
 
-      <div class="social-links">
+      <div class="contact-links">
         <a href="https://www.linkedin.com/in/ritesh-bharati-8a130826b/" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-linkedin"></i> LinkedIn
         </a>
 
-        <a href="https://github.com/pearldesai2000-arch" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-github"></i> GitHub
-        </a>
-
         <a href="mailto:riteshbharati1999@gmail.com">
-          <i class="fas fa-envelope"></i> Email
+          <i class="fas fa-envelope"></i> Email Me
         </a>
       </div>
     </section>
