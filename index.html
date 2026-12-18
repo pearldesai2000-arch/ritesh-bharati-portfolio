@@ -24,39 +24,40 @@
       flex-direction: column;
     }
 
-    header {
+    nav {
       width: 100%;
-      padding: 25px 8%;
+      padding: 22px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #eeeeee;
     }
 
-    .logo {
-      color: #172b4d;
+    .nav-name {
       font-size: 20px;
       font-weight: 700;
+      color: #172b4d;
       text-decoration: none;
       letter-spacing: 0.5px;
     }
 
-    nav {
+    .nav-links {
       display: flex;
-      gap: 25px;
+      align-items: center;
+      gap: 28px;
       flex-wrap: wrap;
     }
 
-    nav a {
-      color: #333333;
+    .nav-links a {
+      color: #222222;
       text-decoration: none;
       font-size: 16px;
       font-weight: 700;
       transition: color 0.2s ease;
     }
 
-    nav a:hover {
-      color: #2463a6;
+    .nav-links a:hover {
+      color: #2563a6;
     }
 
     main {
@@ -70,65 +71,62 @@
     }
 
     .profile-photo {
-      width: 170px;
-      height: 170px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
       object-fit: contain;
       object-position: center;
-      background: #f5f5f5;
-      border: 4px solid #ffffff;
-      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+      border: 4px solid #e8edf5;
       margin-bottom: 25px;
     }
 
     h1 {
-      color: #172b4d;
       font-size: 36px;
-      font-weight: 700;
+      color: #172b4d;
+      margin-bottom: 14px;
       letter-spacing: 1px;
-      margin-bottom: 15px;
     }
 
     .tagline {
       max-width: 650px;
-      color: #555555;
-      font-size: 17px;
+      font-size: 18px;
       line-height: 1.7;
+      color: #555555;
       margin-bottom: 25px;
     }
 
     .social-links {
       display: flex;
-      gap: 22px;
+      gap: 25px;
       margin-bottom: 35px;
     }
 
     .social-links a {
       color: #172b4d;
-      font-size: 23px;
+      font-size: 25px;
       text-decoration: none;
       transition: color 0.2s ease;
     }
 
     .social-links a:hover {
-      color: #2463a6;
+      color: #2563a6;
     }
 
     .quick-links {
       display: flex;
       justify-content: center;
-      flex-wrap: wrap;
       gap: 15px;
+      flex-wrap: wrap;
     }
 
     .quick-links a {
       display: inline-block;
-      padding: 12px 20px;
+      padding: 12px 21px;
       border: 1px solid #172b4d;
       border-radius: 5px;
       color: #172b4d;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       transition: all 0.2s ease;
     }
@@ -140,21 +138,36 @@
 
     footer {
       text-align: center;
-      padding: 22px 15px;
+      padding: 20px;
       border-top: 1px solid #eeeeee;
-      color: #777777;
+      color: #666666;
       font-size: 13px;
+      letter-spacing: 0.5px;
     }
 
-    @media (max-width: 768px) {
-      header {
+    @media (max-width: 900px) {
+      nav {
         flex-direction: column;
         gap: 20px;
       }
 
-      nav {
+      .nav-links {
         justify-content: center;
-        gap: 15px;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        padding: 20px 5%;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: 14px;
       }
 
       h1 {
@@ -162,7 +175,12 @@
       }
 
       .tagline {
-        font-size: 15px;
+        font-size: 16px;
+      }
+
+      .profile-photo {
+        width: 150px;
+        height: 150px;
       }
     }
   </style>
@@ -170,26 +188,21 @@
 
 <body>
 
-  <header>
-    <a href="index.html" class="logo">RITESH BHARATI</a>
+  <nav>
+    <a href="index.html" class="nav-name">RITESH BHARATI</a>
 
-    <nav>
+    <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="index.html#samples">Samples</a>
+      <a href="samples.html">Samples</a>
       <a href="index.html#api-docs">API Docs</a>
-      <a href="index.html#projects">Projects</a>
       <a href="index.html#resume">Resume</a>
       <a href="about.html">About</a>
       <a href="index.html#blogs">Blogs</a>
-    </nav>
-  </header>
+    </div>
+  </nav>
 
   <main>
-    <img
-      class="profile-photo"
-      src="./photo.png"
-      alt="RITESH BHARATI"
-    >
+    <img class="profile-photo" src="./photo.png" alt="RITESH BHARATI">
 
     <h1>RITESH BHARATI</h1>
 
@@ -214,7 +227,6 @@
     <div class="quick-links">
       <a href="index.html#resume">📄 View Resume</a>
       <a href="about.html">👤 About Me</a>
-      <a href="index.html#projects">🚀 Projects</a>
       <a href="index.html#blogs">✍️ Blogs</a>
     </div>
   </main>
