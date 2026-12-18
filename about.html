@@ -1,11 +1,11 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Me | RITESH BHARATI</title>
+  <meta name="description" content="About Ritesh Bharati, Technical Writer with 4 years of experience in software documentation, API documentation and enterprise SaaS content.">
+  <title>About | Ritesh Bharati - Technical Writer</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
@@ -19,7 +19,7 @@
     body {
       font-family: Arial, Helvetica, sans-serif;
       background: #ffffff;
-      color: #333333;
+      color: #303846;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -39,6 +39,7 @@
       font-size: 20px;
       font-weight: 700;
       text-decoration: none;
+      letter-spacing: 0.5px;
     }
 
     nav {
@@ -52,6 +53,7 @@
       text-decoration: none;
       font-size: 16px;
       font-weight: 700;
+      transition: color 0.2s ease;
     }
 
     nav a:hover,
@@ -61,60 +63,93 @@
 
     main {
       width: 100%;
-      max-width: 1000px;
+      max-width: 1050px;
       margin: 0 auto;
-      padding: 65px 25px;
+      padding: 65px 30px;
       flex: 1;
     }
 
     h1 {
       color: #172b4d;
       font-size: 36px;
+      margin-bottom: 18px;
+    }
+
+    .intro-heading {
+      color: #172b4d;
+      font-size: 25px;
+      line-height: 1.5;
       margin-bottom: 25px;
+    }
+
+    p {
+      color: #505967;
+      font-size: 16px;
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    section {
+      margin-top: 42px;
     }
 
     h2 {
       color: #172b4d;
       font-size: 23px;
-      margin: 35px 0 15px;
+      margin-bottom: 17px;
     }
 
-    p {
-      font-size: 16px;
-      line-height: 1.8;
-      color: #555555;
-      margin-bottom: 15px;
+    .toolkit-intro {
+      margin-bottom: 20px;
+    }
+
+    .tool-category {
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      color: #263c5c;
+      font-size: 17px;
+      margin-bottom: 12px;
     }
 
     .skills {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 18px;
+      gap: 11px;
     }
 
     .skills span {
+      display: inline-block;
       background: #f1f4f8;
-      color: #172b4d;
-      padding: 10px 16px;
-      border-radius: 5px;
+      color: #263c5c;
+      border: 1px solid #e5eaf0;
+      padding: 10px 15px;
+      border-radius: 4px;
       font-size: 14px;
       font-weight: 600;
     }
 
-    .contact-link {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 12px 22px;
-      background: #172b4d;
-      color: #ffffff;
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      color: #172b4d;
       text-decoration: none;
-      border-radius: 5px;
+      font-size: 16px;
       font-weight: 600;
     }
 
-    .contact-link:hover {
-      background: #2463a6;
+    .social-links a:hover {
+      color: #2463a6;
+    }
+
+    .social-links i {
+      margin-right: 7px;
     }
 
     footer {
@@ -136,12 +171,16 @@
         gap: 15px;
       }
 
-      h1 {
-        font-size: 29px;
-      }
-
       main {
         padding: 45px 20px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .intro-heading {
+        font-size: 21px;
       }
     }
   </style>
@@ -164,64 +203,137 @@
   </header>
 
   <main>
-    <h1>About Me</h1>
+
+    <h1>About</h1>
+
+    <h2 class="intro-heading">
+      Technical writing is about making technology easier to understand and use.
+    </h2>
 
     <p>
-      I am Ritesh Bharati, a Technical Writer with nearly four years of experience creating software documentation and technical content for enterprise technology products.
+      I am Ritesh Bharati, a Technical Writer with 4 years of experience creating software documentation and technical content for enterprise SaaS and AI products.
     </p>
 
     <p>
-      My work focuses on making complex product information easier to understand and use. I create user guides, technical manuals, product documentation, release notes, troubleshooting guides, tutorials and SEO-focused articles.
-    </p>
-
-    <h2>What I Do</h2>
-
-    <p>
-      I work closely with subject matter experts, developers, engineers and product teams to understand software features and translate technical information into clear, structured content. My work also includes documenting product enhancements, bug fixes, patches and version updates.
+      My work involves understanding software products, gathering information from subject matter experts, developers and product teams, and turning complex technical concepts into clear, structured and useful content.
     </p>
 
     <p>
-      Alongside technical documentation, I work on product content, blogs, case studies and other content that helps users understand software products and their capabilities.
+      I create user guides, technical manuals, product documentation, API documentation, release notes, troubleshooting guides, tutorials and knowledge-base content. I also work on product enhancements, bug fixes, patches and version updates, ensuring that documentation reflects product changes accurately.
     </p>
-
-    <h2>Technical Skills</h2>
-
-    <div class="skills">
-      <span>Technical Writing</span>
-      <span>Software Documentation</span>
-      <span>User Guides</span>
-      <span>Product Documentation</span>
-      <span>Release Notes</span>
-      <span>DITA XML</span>
-      <span>HTML & CSS</span>
-      <span>SEO Content</span>
-      <span>UX Writing</span>
-      <span>Agile SDLC</span>
-    </div>
-
-    <h2>Tools & Technologies</h2>
-
-    <div class="skills">
-      <span>Adobe FrameMaker</span>
-      <span>Arbortext Editor</span>
-      <span>Confluence</span>
-      <span>Jira</span>
-      <span>Snagit</span>
-      <span>Google Docs</span>
-      <span>Microsoft Office</span>
-      <span>Search Console</span>
-      <span>Ahrefs</span>
-    </div>
-
-    <h2>Let's Connect</h2>
 
     <p>
-      I am always interested in connecting with professionals, exploring technical communication opportunities and learning about new technologies.
+      Alongside documentation, I work on technical blogs, SEO-focused articles, product feature explanations, case studies and other content that helps users understand software products and their capabilities.
     </p>
 
-    <a class="contact-link" href="mailto:riteshbharati1999@gmail.com">
-      <i class="fas fa-envelope"></i> Contact Me
-    </a>
+    <p>
+      For me, good technical writing goes beyond explaining features. It involves understanding what users need to accomplish and presenting information in a way that helps them do it.
+    </p>
+
+    <section>
+      <h2>My Technical Writing Toolkit</h2>
+
+      <p class="toolkit-intro">
+        The tools and technologies I work with across documentation, content development and product communication include:
+      </p>
+
+      <div class="tool-category">
+        <h3>Documentation & Authoring</h3>
+        <div class="skills">
+          <span>DITA XML</span>
+          <span>Adobe FrameMaker</span>
+          <span>Arbortext Editor</span>
+          <span>Confluence</span>
+          <span>Markdown</span>
+          <span>HTML</span>
+          <span>CSS</span>
+        </div>
+      </div>
+
+      <div class="tool-category">
+        <h3>API & Product Documentation</h3>
+        <div class="skills">
+          <span>API Documentation</span>
+          <span>Swagger</span>
+          <span>Postman</span>
+          <span>Product Guides</span>
+          <span>Release Notes</span>
+          <span>Troubleshooting Guides</span>
+        </div>
+      </div>
+
+      <div class="tool-category">
+        <h3>Project Management & Collaboration</h3>
+        <div class="skills">
+          <span>Jira</span>
+          <span>Confluence</span>
+          <span>Google Docs</span>
+          <span>Microsoft Office</span>
+          <span>Snagit</span>
+        </div>
+      </div>
+
+      <div class="tool-category">
+        <h3>SEO & Content Research</h3>
+        <div class="skills">
+          <span>Google Search Console</span>
+          <span>Ahrefs</span>
+          <span>Ubersuggest</span>
+          <span>Google Keyword Planner</span>
+          <span>Search Intent Analysis</span>
+        </div>
+      </div>
+
+      <div class="tool-category">
+        <h3>AI Tools</h3>
+        <div class="skills">
+          <span>ChatGPT</span>
+          <span>Perplexity</span>
+          <span>Microsoft Copilot</span>
+          <span>Kiro</span>
+          <span>Grok</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How I Work</h2>
+
+      <p>
+        I work with subject matter experts, engineers, developers and product managers throughout the documentation process. This includes researching features, gathering technical details, structuring information, drafting content, reviewing feedback and maintaining documentation as products evolve.
+      </p>
+
+      <p>
+        I also work within Agile software development and documentation workflows, keeping content aligned with product releases, feature changes and user requirements.
+      </p>
+
+      <p>
+        AI tools are part of my research and content workflow. I use them to support information gathering, explore technical concepts, organise ideas and improve drafts. I also review the output carefully, verify technical details and apply human judgement before using it in documentation.
+      </p>
+    </section>
+
+    <section>
+      <h2>Let's Connect</h2>
+
+      <p>
+        I enjoy learning about new technologies, working with product teams and finding better ways to communicate complex information. Feel free to connect with me or get in touch.
+      </p>
+
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/ritesh-bharati-8a130826b/" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+
+        <a href="https://github.com/pearldesai2000-arch" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+
+        <a href="mailto:riteshbharati1999@gmail.com">
+          <i class="fas fa-envelope"></i> Email
+        </a>
+      </div>
+    </section>
+
   </main>
 
   <footer>
