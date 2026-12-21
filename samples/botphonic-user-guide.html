@@ -26,7 +26,7 @@
 }
 
 html {
-  scroll-behaviour: smooth;
+  scroll-behavior: smooth;
   scroll-padding-top: 25px;
 }
 
@@ -166,7 +166,7 @@ h1 {
 }
 
 .toc li {
-  margin: 9px 0;
+  margin: 10px 0;
   padding-left: 2px;
   color: var(--muted);
   font-size: 12px;
@@ -211,6 +211,12 @@ h3 {
   line-height: 1.45;
 }
 
+h4 {
+  margin: 20px 0 8px;
+  color: var(--navy);
+  font-size: 15px;
+}
+
 p {
   margin: 10px 0 15px;
   font-size: 14px;
@@ -230,47 +236,25 @@ li {
   margin: 7px 0;
 }
 
-/* One-line setup workflow */
-.workflow-figure {
-  margin: 27px 0 32px;
-  padding: 20px 12px;
-  background: #f7f9fc;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
-.workflow-figure svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.workflow-caption {
-  margin: 12px 0 0;
-  color: var(--muted);
-  text-align: center;
-  font-size: 12px;
-}
-
-/* Step illustrations */
-.step-visual {
-  margin: 24px 0 28px;
-  padding: 24px;
+.workflow-figure,
+.diagram {
+  margin: 25px 0 30px;
+  padding: 22px 16px;
   background: #f8fafc;
   border: 1px solid var(--border);
   border-radius: 8px;
 }
 
-.step-visual svg {
+.workflow-figure svg,
+.diagram svg {
   display: block;
   width: 100%;
-  max-width: 650px;
   height: auto;
-  margin: auto;
 }
 
-.step-visual figcaption {
-  margin-top: 12px;
+.workflow-caption,
+.diagram figcaption {
+  margin: 12px 0 0;
   color: var(--muted);
   text-align: center;
   font-size: 12px;
@@ -338,6 +322,25 @@ th {
   background: #f5f8fb;
   color: var(--navy);
   font-weight: 700;
+}
+
+.example {
+  margin: 20px 0;
+  padding: 18px 20px;
+  background: #fbfcfe;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.example-title {
+  margin: 0 0 9px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.example p {
+  margin-bottom: 0;
 }
 
 .checklist {
@@ -439,7 +442,7 @@ th {
   }
 
   .workflow-figure svg {
-    min-width: 650px;
+    min-width: 680px;
   }
 }
 </style>
@@ -464,607 +467,856 @@ th {
 <main class="page">
 <article class="document">
 
-  <header class="document-header">
-    <div class="eyebrow">Product User Guide · AI Voice Assistant</div>
-
-    <h1>How to Create and Configure an AI Voice Assistant Using Botphonic</h1>
-
-    <p class="subtitle">
-      A step-by-step guide to creating an AI voice assistant, configuring
-      its conversation, adding call actions and preparing it for testing.
-    </p>
-
-    <div class="document-meta">
-      <span><strong>Product:</strong> Botphonic</span>
-      <span><strong>Document type:</strong> Product User Guide</span>
-      <span><strong>Author:</strong> Ritesh Bharati</span>
-    </div>
-  </header>
-
-  <div class="document-layout">
-
-    <aside class="sidebar">
-      <div class="toc">
-        <p class="sidebar-title">Contents</p>
-        <ol>
-          <li><a href="#introduction">Introduction</a></li>
-          <li><a href="#before-you-begin">Before You Begin</a></li>
-          <li><a href="#accessing">Accessing Botphonic</a></li>
-          <li><a href="#creating">Creating an AI Assistant</a></li>
-          <li><a href="#assistant-type">Selecting the Assistant Type</a></li>
-          <li><a href="#settings">Configuring Assistant Settings</a></li>
-          <li><a href="#prompt">Configuring the Assistant Prompt</a></li>
-          <li><a href="#actions">Adding Call Actions</a></li>
-          <li><a href="#deployment">Configuring Deployment</a></li>
-          <li><a href="#testing">Testing the Assistant</a></li>
-          <li><a href="#final-review">Final Configuration Review</a></li>
-          <li><a href="#glossary">Glossary</a></li>
-        </ol>
-      </div>
-    </aside>
-
-    <div class="content">
-
-      <section id="introduction">
-        <h2>1. Introduction</h2>
-
-        <h3>1.1 About This Guide</h3>
-        <p class="lead">
-          This guide explains how to create and configure an AI voice
-          assistant using Botphonic. It follows the setup process from
-          account access through assistant creation, configuration,
-          deployment and testing.
-        </p>
-
-        <h3>1.2 Intended Audience</h3>
-        <p>
-          This guide is intended for business owners, administrators and
-          operations teams who want to configure an AI assistant to handle
-          inbound or outbound calls.
-        </p>
-
-        <h3>1.3 Setup Process</h3>
-        <p>
-          Complete the following stages in sequence to prepare your
-          assistant for testing.
-        </p>
-
-        <figure class="workflow-figure">
-          <svg viewBox="0 0 900 100" role="img"
-               aria-label="Access Account, Create Assistant, Configure, Add Actions, Deploy, Test">
-            <defs>
-              <marker id="arrow" markerWidth="8" markerHeight="8"
-                      refX="6" refY="3" orient="auto">
-                <path d="M0,0 L6,3 L0,6" fill="none"
-                      stroke="#3678b8" stroke-width="1.5"/>
-              </marker>
-            </defs>
-
-            <g font-family="Arial, sans-serif" text-anchor="middle">
-              <g fill="#173653">
-                <rect x="5" y="24" width="125" height="48" rx="7"/>
-                <rect x="160" y="24" width="135" height="48" rx="7"/>
-                <rect x="325" y="24" width="110" height="48" rx="7"/>
-                <rect x="465" y="24" width="120" height="48" rx="7"/>
-                <rect x="615" y="24" width="100" height="48" rx="7"/>
-                <rect x="745" y="24" width="110" height="48" rx="7"/>
-              </g>
-
-              <g fill="#ffffff" font-size="13" font-weight="700">
-                <text x="67" y="53">Access Account</text>
-                <text x="227" y="53">Create Assistant</text>
-                <text x="380" y="53">Configure</text>
-                <text x="525" y="53">Add Actions</text>
-                <text x="665" y="53">Deploy</text>
-                <text x="800" y="53">Test</text>
-              </g>
-
-              <g stroke="#3678b8" stroke-width="2" fill="none"
-                 marker-end="url(#arrow)">
-                <path d="M132 48 H153"/>
-                <path d="M297 48 H318"/>
-                <path d="M437 48 H458"/>
-                <path d="M587 48 H608"/>
-                <path d="M717 48 H738"/>
-              </g>
-            </g>
-          </svg>
-          <figcaption class="workflow-caption">
-            Figure 1. The complete AI voice assistant setup sequence.
-          </figcaption>
-        </figure>
-      </section>
-
-      <section id="before-you-begin">
-        <h2>2. Before You Begin</h2>
-
-        <p>
-          Before creating an assistant, identify the purpose of the calls
-          it will handle. This helps you select the appropriate assistant
-          type and prepare the information required for configuration.
-        </p>
-
-        <h3>2.1 Identify the Call Requirements</h3>
-        <p>Decide what the assistant is expected to do during a call.</p>
-
-        <ul>
-          <li>Answer incoming customer calls.</li>
-          <li>Make outbound calls to customers or leads.</li>
-          <li>Answer frequently asked questions.</li>
-          <li>Collect caller information or qualify leads.</li>
-          <li>Perform configured tasks such as appointment scheduling.</li>
-        </ul>
-
-        <h3>2.2 Prepare the Assistant Information</h3>
-        <p>
-          Prepare the business information, call objectives and conversation
-          requirements that you will use while configuring the assistant.
-        </p>
-
-        <div class="note">
-          <strong>Note:</strong> The information and integrations required
-          depend on the assistant type and the tasks it needs to perform.
-        </div>
-      </section>
-
-      <section id="accessing">
-        <h2>3. Accessing Botphonic</h2>
-
-        <h3>3.1 Creating an Account</h3>
-        <p>
-          Open the Botphonic website and use the account registration
-          option to provide the required business and personal information.
-        </p>
-
-        <figure class="step-visual">
-          <svg viewBox="0 0 650 260" role="img"
-               aria-label="Illustration of an account registration form">
-            <rect x="100" y="12" width="450" height="235" rx="10"
-                  fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
-            <text x="130" y="49" fill="#173653" font-size="19"
-                  font-weight="700">Create your account</text>
-            <text x="130" y="78" fill="#667085" font-size="12">
-              Enter your account details
-            </text>
-            <rect x="130" y="94" width="390" height="35" rx="5"
-                  fill="#f8fafc" stroke="#dce5ee"/>
-            <text x="145" y="116" fill="#98a2b3" font-size="12">
-              Business or personal details
-            </text>
-            <rect x="130" y="141" width="390" height="35" rx="5"
-                  fill="#f8fafc" stroke="#dce5ee"/>
-            <text x="145" y="163" fill="#98a2b3" font-size="12">
-              Email address
-            </text>
-            <rect x="130" y="190" width="145" height="35" rx="5"
-                  fill="#3678b8"/>
-            <text x="202" y="212" fill="#ffffff" font-size="12"
-                  font-weight="700" text-anchor="middle">Continue</text>
-          </svg>
-          <figcaption>
-            Figure 2. Account registration concept illustration.
-            Enter the details requested on the registration page.
-          </figcaption>
-        </figure>
-
-        <h3>3.2 Signing In</h3>
-        <ol class="step-list">
-          <li>Open the Botphonic sign-in page.</li>
-          <li>Enter your registered email address and password.</li>
-          <li>Select the sign-in option to access your account.</li>
-        </ol>
-
-        <p>
-          After signing in, you can access the workspace and begin
-          creating an AI assistant.
-        </p>
-      </section>
-
-      <section id="creating">
-        <h2>4. Creating an AI Assistant</h2>
-
-        <p>
-          Start the assistant creation process from the Botphonic workspace.
-          The published setup walkthrough identifies the
-          <strong>Create Assistant</strong> option in the upper-right
-          area of the interface.
-        </p>
-
-        <h3>4.1 Starting Assistant Creation</h3>
-        <ol class="step-list">
-          <li>Open the Botphonic workspace after signing in.</li>
-          <li>Locate the <strong>Create Assistant</strong> option.</li>
-          <li>Select it to begin creating a new assistant.</li>
-        </ol>
-
-        <figure class="step-visual">
-          <svg viewBox="0 0 650 240" role="img"
-               aria-label="Illustration of a dashboard with Create Assistant button">
-            <rect x="35" y="15" width="580" height="210" rx="9"
-                  fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
-            <rect x="35" y="15" width="580" height="37" rx="9"
-                  fill="#f3f6fa"/>
-            <circle cx="55" cy="33" r="5" fill="#c5d1dd"/>
-            <circle cx="73" cy="33" r="5" fill="#c5d1dd"/>
-            <circle cx="91" cy="33" r="5" fill="#c5d1dd"/>
-            <text x="65" y="83" fill="#173653" font-size="17"
-                  font-weight="700">Dashboard</text>
-            <rect x="390" y="65" width="190" height="43" rx="6"
-                  fill="#3678b8"/>
-            <text x="485" y="91" fill="#ffffff" font-size="13"
-                  font-weight="700" text-anchor="middle">
-              + Create Assistant
-            </text>
-            <rect x="65" y="125" width="515" height="68" rx="6"
-                  fill="#f8fafc" stroke="#e4e9ef"/>
-            <text x="85" y="153" fill="#344054" font-size="13"
-                  font-weight="600">Your assistants</text>
-            <text x="85" y="176" fill="#667085" font-size="11">
-              Create an assistant to get started.
-            </text>
-          </svg>
-          <figcaption>
-            Figure 3. Dashboard concept showing where the assistant
-            creation action is used.
-          </figcaption>
-        </figure>
-
-        <h3>4.2 Choosing a Creation Method</h3>
-        <p>
-          Botphonic's setup flow provides two creation methods:
-          starting from scratch or using a pre-built template.
-        </p>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Creation method</th>
-              <th>When to use it</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Start from Scratch</td>
-              <td>When you want to build and configure the assistant according to your own requirements.</td>
-            </tr>
-            <tr>
-              <td>Pre-built Template</td>
-              <td>When a suitable starting template is available for your use case.</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p>
-          Select the method that best matches your requirements. Next,
-          choose the type of assistant you want to create.
-        </p>
-      </section>
-
-      <section id="assistant-type">
-        <h2>5. Selecting the Assistant Type</h2>
-
-        <p>
-          Choose whether the assistant will handle incoming calls or make
-          outgoing calls. This selection determines the calling activity
-          for which the assistant will be configured.
-        </p>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Assistant type</th>
-              <th>Purpose</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Inbound</td>
-              <td>Handles calls received from customers or other callers.</td>
-            </tr>
-            <tr>
-              <td>Outbound</td>
-              <td>Makes calls to customers, leads or other intended contacts.</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h3>5.1 Selecting an Assistant</h3>
-        <p>
-          After choosing the assistant type, select the assistant you
-          want to configure from the available options.
-        </p>
-      </section>
-
-      <section id="settings">
-        <h2>6. Configuring Assistant Settings</h2>
-
-        <p>
-          After selecting an assistant, configure its available settings.
-          Botphonic's published setup flow groups these settings into
-          general, voice-related and call-related configurations.
-        </p>
-
-        <h3>6.1 General Settings</h3>
-        <p>
-          Review the general configuration options available for the
-          selected assistant. Set the options according to the purpose
-          and requirements of the assistant.
-        </p>
-
-        <h3>6.2 Voice Settings</h3>
-        <p>
-          Review the available voice-related options and select the
-          configuration appropriate for the intended caller experience.
-        </p>
-
-        <h3>6.3 Call Settings</h3>
-        <p>
-          Review the call-related options and configure them according
-          to the type of calls the assistant will handle.
-        </p>
-
-        <div class="note">
-          <strong>Important:</strong> Available settings can vary according
-          to the assistant and product configuration. Use the options
-          displayed in your workspace rather than assuming that every
-          assistant has identical settings.
-        </div>
-
-        <p>
-          Once the settings are reviewed, proceed to the assistant prompt.
-          This is where you define how the assistant should communicate
-          during a call.
-        </p>
-      </section>
-
-      <section id="prompt">
-        <h2>7. Configuring the Assistant Prompt</h2>
-
-        <p>
-          The assistant prompt defines the conversation it should follow.
-          Botphonic's published setup walkthrough shows the prompt
-          configuration with a greeting message, a main prompt and a
-          goodbye message.
-        </p>
-
-        <h3>7.1 Creating the Greeting Message</h3>
-        <p>
-          Define how the assistant should begin a conversation when a
-          call starts. The greeting should identify the business or
-          service and invite the caller to explain their requirement.
-        </p>
-
-        <h3>7.2 Writing the Main Prompt</h3>
-        <p>
-          Use the main prompt to describe the assistant's role,
-          responsibilities and the way it should handle caller requests.
-          Include the information it needs to answer questions and guide
-          the conversation.
-        </p>
-
-        <p>A useful prompt should make the following points clear:</p>
-        <ul>
-          <li>The business or service the assistant represents.</li>
-          <li>The purpose of the calls it handles.</li>
-          <li>The questions it should ask callers.</li>
-          <li>The information it can provide.</li>
-          <li>How it should respond when a request is outside its scope.</li>
-        </ul>
-
-        <div class="note">
-          <strong>Example:</strong> For an appointment enquiry assistant,
-          the prompt could instruct it to identify the caller's preferred
-          date, collect the required details and provide the next step
-          according to the connected appointment workflow.
-        </div>
-
-        <h3>7.3 Defining the Goodbye Message</h3>
-        <p>
-          Configure how the assistant should close a conversation.
-          The closing message should provide a clear ending after
-          the caller's request has been handled.
-        </p>
-
-        <p>
-          Review the greeting, main prompt and closing message together.
-          They should form one consistent conversation rather than
-          disconnected responses.
-        </p>
-      </section>
-
-      <section id="actions">
-        <h2>8. Adding Call Actions</h2>
-
-        <p>
-          Call actions allow the assistant to perform configured tasks
-          before, during or after a call. Botphonic's setup walkthrough
-          presents these three stages in its Actions section.
-        </p>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Action stage</th>
-              <th>When it applies</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Before the Call</td>
-              <td>Actions configured to take place before the call begins.</td>
-            </tr>
-            <tr>
-              <td>During the Call</td>
-              <td>Actions the assistant may perform while interacting with the caller.</td>
-            </tr>
-            <tr>
-              <td>After the Call</td>
-              <td>Actions configured to take place after the conversation ends.</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h3>8.1 Selecting and Configuring Actions</h3>
-        <ol class="step-list">
-          <li>Open the Actions section of the assistant configuration.</li>
-          <li>Identify the stage at which the required action should take place.</li>
-          <li>Select the relevant action available in the workspace.</li>
-          <li>Configure the action using the parameters presented by the interface.</li>
-          <li>Review the action settings before proceeding.</li>
-        </ol>
-
-        <p>
-          The actions you configure should support the assistant's
-          intended purpose. For example, an assistant designed to handle
-          appointment enquiries may require an appointment-related action
-          if the corresponding integration is available.
-        </p>
-      </section>
-
-      <section id="deployment">
-        <h2>9. Configuring Deployment</h2>
-
-        <p>
-          After configuring the assistant and its actions, prepare the
-          deployment settings. Botphonic's published setup walkthrough
-          shows an Assistant Number and webhook configuration at this stage.
-        </p>
-
-        <h3>9.1 Configuring the Assistant Number</h3>
-        <p>
-          Review the phone-number options presented for the assistant.
-          Select or configure the number according to your calling
-          requirements and the options available in your account.
-        </p>
-
-        <h3>9.2 Reviewing the Webhook Configuration</h3>
-        <p>
-          If your setup requires a webhook, review the webhook configuration
-          displayed in the deployment area. Confirm that the required
-          integration details are available before proceeding.
-        </p>
-
-        <div class="note">
-          <strong>Note:</strong> Phone-number availability and integration
-          requirements may depend on the account and deployment setup.
-          Complete the configuration using the options provided in
-          your workspace.
-        </div>
-      </section>
-
-      <section id="testing">
-        <h2>10. Testing the Assistant</h2>
-
-        <p>
-          Test the assistant after completing its configuration. This lets
-          you review how it responds before relying on it to handle calls.
-          Botphonic's published setup walkthrough includes a Test Agent
-          stage after deployment configuration.
-        </p>
-
-        <h3>10.1 Starting a Test</h3>
-        <ol class="step-list">
-          <li>Open the testing option available for the configured assistant.</li>
-          <li>Start the test using the controls presented in the workspace.</li>
-          <li>Interact with the assistant using questions relevant to its intended purpose.</li>
-          <li>Review the assistant's responses and the conversation flow.</li>
-        </ol>
-
-        <h3>10.2 Reviewing the Conversation</h3>
-        <p>
-          During testing, check whether the assistant follows the
-          configured prompt and handles the expected caller requests.
-        </p>
-
-        <ul>
-          <li>Does the assistant begin with the intended greeting?</li>
-          <li>Does it understand the caller's request?</li>
-          <li>Does it provide responses relevant to the configured purpose?</li>
-          <li>Does it follow the expected conversation flow?</li>
-          <li>Does it handle the configured call actions as intended?</li>
-          <li>Does it close the conversation appropriately?</li>
-        </ul>
-
-        <p>
-          If the conversation does not follow the expected behaviour,
-          review the relevant configuration, make the required changes
-          and test the assistant again.
-        </p>
-      </section>
-
-      <section id="final-review">
-        <h2>11. Final Configuration Review</h2>
-
-        <p>
-          Before using the assistant for its intended calling activity,
-          review the complete setup. Use this checklist to confirm that
-          the main configuration stages have been covered.
-        </p>
-
-        <div class="checklist">
-          <ul>
-            <li>Account access is available.</li>
-            <li>The assistant has been created.</li>
-            <li>The appropriate creation method and assistant type have been selected.</li>
-            <li>General, voice and call settings have been reviewed.</li>
-            <li>The greeting, main prompt and goodbye message have been configured.</li>
-            <li>Required call actions have been added and reviewed.</li>
-            <li>Deployment and phone-number settings have been checked.</li>
-            <li>The assistant has been tested using relevant caller scenarios.</li>
-          </ul>
-        </div>
-
-        <p>
-          Once the review is complete, follow the deployment requirements
-          applicable to your account and calling setup.
-        </p>
-      </section>
-
-      <section id="glossary">
-        <h2>12. Glossary</h2>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Term</th>
-              <th>Meaning</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>AI Voice Assistant</td>
-              <td>An AI-powered assistant that communicates with callers through voice conversations.</td>
-            </tr>
-            <tr>
-              <td>Inbound Call</td>
-              <td>A call received by a business or its calling system.</td>
-            </tr>
-            <tr>
-              <td>Outbound Call</td>
-              <td>A call initiated by a business or its calling system.</td>
-            </tr>
-            <tr>
-              <td>Assistant Prompt</td>
-              <td>Instructions that define the assistant's role, responses and conversation behaviour.</td>
-            </tr>
-            <tr>
-              <td>Call Action</td>
-              <td>A configured task that the assistant can perform before, during or after a call.</td>
-            </tr>
-            <tr>
-              <td>Webhook</td>
-              <td>A mechanism that sends information from one application or system to another when a specified event occurs.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-    </div>
+<header class="document-header">
+  <div class="eyebrow">Product User Guide · AI Voice Assistant</div>
+
+  <h1>How to Create and Configure an AI Voice Assistant Using Botphonic</h1>
+
+  <p class="subtitle">
+    Learn how to create an AI voice assistant, configure its conversation,
+    add call actions, connect a phone number and test its responses.
+  </p>
+
+  <div class="document-meta">
+    <span><strong>Product:</strong> Botphonic</span>
+    <span><strong>Document type:</strong> Product User Guide</span>
+    <span><strong>Author:</strong> Ritesh Bharati</span>
+  </div>
+</header>
+
+<div class="document-layout">
+
+<aside class="sidebar">
+  <div class="toc">
+    <p class="sidebar-title">Contents</p>
+    <ol>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#before-you-begin">Before You Begin</a></li>
+      <li><a href="#accessing">Accessing Botphonic</a></li>
+      <li><a href="#creating">Creating an AI Assistant</a></li>
+      <li><a href="#assistant-type">Selecting the Assistant Type</a></li>
+      <li><a href="#settings">Configuring Assistant Settings</a></li>
+      <li><a href="#prompt">Configuring the Assistant Prompt</a></li>
+      <li><a href="#actions">Adding Call Actions</a></li>
+      <li><a href="#deployment">Configuring Deployment</a></li>
+      <li><a href="#testing">Testing the Assistant</a></li>
+      <li><a href="#final-review">Final Configuration Review</a></li>
+    </ol>
+  </div>
+</aside>
+
+<div class="content">
+
+<section id="introduction">
+  <h2>1. Introduction</h2>
+
+  <h3>1.1 About This Guide</h3>
+  <p class="lead">
+    This guide explains how to create and configure an AI voice assistant
+    using Botphonic. It takes you through the setup process, from accessing
+    your account to testing the configured assistant.
+  </p>
+
+  <h3>1.2 Intended Audience</h3>
+  <p>
+    This guide is intended for business owners, administrators and
+    operations teams who want to configure an AI assistant to handle
+    inbound or outbound calls.
+  </p>
+
+  <h3>1.3 Setup Process</h3>
+  <p>
+    Complete the following stages in sequence to prepare your assistant.
+  </p>
+
+  <figure class="workflow-figure">
+    <svg viewBox="0 0 900 100" role="img"
+         aria-label="Access Account, Create Assistant, Configure, Add Actions, Deploy, Test">
+      <defs>
+        <marker id="workflowArrow" markerWidth="8" markerHeight="8"
+                refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6" fill="none"
+                stroke="#3678b8" stroke-width="1.5"/>
+        </marker>
+      </defs>
+      <g font-family="Arial, sans-serif" text-anchor="middle">
+        <g fill="#173653">
+          <rect x="5" y="24" width="125" height="48" rx="7"/>
+          <rect x="160" y="24" width="135" height="48" rx="7"/>
+          <rect x="325" y="24" width="110" height="48" rx="7"/>
+          <rect x="465" y="24" width="120" height="48" rx="7"/>
+          <rect x="615" y="24" width="100" height="48" rx="7"/>
+          <rect x="745" y="24" width="110" height="48" rx="7"/>
+        </g>
+        <g fill="#ffffff" font-size="13" font-weight="700">
+          <text x="67" y="53">Access Account</text>
+          <text x="227" y="53">Create Assistant</text>
+          <text x="380" y="53">Configure</text>
+          <text x="525" y="53">Add Actions</text>
+          <text x="665" y="53">Deploy</text>
+          <text x="800" y="53">Test</text>
+        </g>
+        <g stroke="#3678b8" stroke-width="2" fill="none"
+           marker-end="url(#workflowArrow)">
+          <path d="M132 48 H153"/>
+          <path d="M297 48 H318"/>
+          <path d="M437 48 H458"/>
+          <path d="M587 48 H608"/>
+          <path d="M717 48 H738"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption class="workflow-caption">
+      Figure 1. AI voice assistant setup workflow.
+    </figcaption>
+  </figure>
+</section>
+
+<section id="before-you-begin">
+  <h2>2. Before You Begin</h2>
+
+  <p>
+    Before creating an assistant, identify the purpose of the calls it
+    will handle. This helps you select the appropriate assistant type
+    and prepare the information required for configuration.
+  </p>
+
+  <h3>2.1 Identify the Call Requirements</h3>
+  <p>Decide what the assistant is expected to do during a call.</p>
+
+  <ul>
+    <li>Answer incoming customer calls.</li>
+    <li>Make outbound calls to customers or leads.</li>
+    <li>Answer frequently asked questions.</li>
+    <li>Collect caller information or qualify leads.</li>
+    <li>Perform configured tasks such as appointment scheduling.</li>
+  </ul>
+
+  <h3>2.2 Prepare the Assistant Information</h3>
+  <p>
+    Gather the business information, call objectives and conversation
+    requirements that you will use while configuring the assistant.
+  </p>
+
+  <div class="note">
+    <strong>Note:</strong> The information and integrations required
+    depend on the assistant type and the tasks it needs to perform.
+  </div>
+</section>
+
+<section id="accessing">
+  <h2>3. Accessing Botphonic</h2>
+
+  <h3>3.1 Creating an Account</h3>
+  <p>
+    Open the Botphonic website and select the account registration option.
+    Enter the information requested on the registration page.
+  </p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 650 330" role="img"
+         aria-label="Illustrative account registration form with name, company, email and password fields">
+      <rect x="110" y="10" width="430" height="310" rx="10"
+            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+      <text x="140" y="43" fill="#173653" font-size="19"
+            font-weight="700">Create an account</text>
+      <text x="140" y="65" fill="#667085" font-size="11">
+        Enter your account information
+      </text>
+
+      <g font-family="Arial, sans-serif" font-size="11" fill="#344054">
+        <text x="140" y="94">Full Name</text>
+        <rect x="140" y="102" width="370" height="32" rx="4"
+              fill="#ffffff" stroke="#cfd8e3"/>
+        <text x="151" y="122" fill="#98a2b3">Enter your full name</text>
+
+        <text x="140" y="157">Company Name</text>
+        <rect x="140" y="165" width="370" height="32" rx="4"
+              fill="#ffffff" stroke="#cfd8e3"/>
+        <text x="151" y="185" fill="#98a2b3">Enter your company name</text>
+
+        <text x="140" y="220">Email Address</text>
+        <rect x="140" y="228" width="370" height="32" rx="4"
+              fill="#ffffff" stroke="#cfd8e3"/>
+        <text x="151" y="248" fill="#98a2b3">Enter your email address</text>
+
+        <text x="140" y="283">Password</text>
+        <rect x="140" y="291" width="370" height="32" rx="4"
+              fill="#ffffff" stroke="#cfd8e3"/>
+      </g>
+    </svg>
+    <figcaption>
+      Figure 2. Example account registration form showing common account
+      information fields. The fields are illustrative, not a screenshot
+      of Botphonic's registration page.
+    </figcaption>
+  </figure>
+
+  <h3>3.2 Signing In</h3>
+  <ol class="step-list">
+    <li>Open the Botphonic sign-in page.</li>
+    <li>Enter your registered email address and password.</li>
+    <li>Select Sign In to access your account.</li>
+  </ol>
+
+  <p>
+    After signing in, open your workspace to begin creating an assistant.
+  </p>
+</section>
+
+<section id="creating">
+  <h2>4. Creating an AI Assistant</h2>
+
+  <h3>4.1 Starting Assistant Creation</h3>
+  <p>
+    From the Botphonic workspace, locate the
+    <strong>Create Assistant</strong> option in the upper-right area
+    of the dashboard. Select it to begin creating a new assistant.
+  </p>
+
+  <ol class="step-list">
+    <li>Sign in to your Botphonic account.</li>
+    <li>Open the workspace dashboard.</li>
+    <li>Select <strong>Create Assistant</strong>.</li>
+  </ol>
+
+  <h3>4.2 Choosing a Creation Method</h3>
+  <p>
+    Choose how you want to start building the assistant.
+    You can start from scratch or use a pre-built template.
+  </p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 650 205" role="img"
+         aria-label="Two assistant creation options: Start from Scratch and Pre-built Template">
+      <rect x="15" y="12" width="295" height="175" rx="8"
+            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+      <rect x="340" y="12" width="295" height="175" rx="8"
+            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+
+      <circle cx="162" cy="57" r="21" fill="#edf5fc"/>
+      <path d="M162 44 V70 M149 57 H175" stroke="#3678b8"
+            stroke-width="3" stroke-linecap="round"/>
+      <text x="162" y="105" text-anchor="middle"
+            fill="#173653" font-size="16" font-weight="700">
+        Start from Scratch
+      </text>
+      <text x="162" y="130" text-anchor="middle"
+            fill="#667085" font-size="11">
+        Build your assistant from the beginning
+      </text>
+
+      <rect x="465" y="37" width="45" height="39" rx="5"
+            fill="#edf5fc" stroke="#3678b8"/>
+      <path d="M474 49 H501 M474 57 H501 M474 65 H493"
+            stroke="#3678b8" stroke-width="2" stroke-linecap="round"/>
+      <text x="487" y="105" text-anchor="middle"
+            fill="#173653" font-size="16" font-weight="700">
+        Pre-built Template
+      </text>
+      <text x="487" y="130" text-anchor="middle"
+            fill="#667085" font-size="11">
+        Begin with an available template
+      </text>
+    </svg>
+    <figcaption>
+      Figure 3. The two available assistant creation approaches.
+    </figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Creation method</th>
+        <th>When to use it</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Start from Scratch</td>
+        <td>When you want to build and configure the assistant according to your own requirements.</td>
+      </tr>
+      <tr>
+        <td>Pre-built Template</td>
+        <td>When an available template matches your intended use case.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Select the method that best matches your requirements.
+    Then proceed to select the assistant type.
+  </p>
+</section>
+
+<section id="assistant-type">
+  <h2>5. Selecting the Assistant Type</h2>
+
+  <p>
+    Choose whether the assistant will handle incoming calls or make
+    outgoing calls. Select the type that matches the calling activity
+    you want to automate.
+  </p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 650 220" role="img"
+         aria-label="Inbound and outbound call types">
+      <rect x="15" y="15" width="295" height="190" rx="8"
+            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+      <rect x="340" y="15" width="295" height="190" rx="8"
+            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+
+      <circle cx="162" cy="64" r="28" fill="#edf5fc"/>
+      <path d="M145 64 H179 M145 64 L155 54 M145 64 L155 74"
+            stroke="#3678b8" stroke-width="3" fill="none"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="162" y="117" text-anchor="middle"
+            fill="#173653" font-size="17" font-weight="700">Inbound</text>
+      <text x="162" y="144" text-anchor="middle"
+            fill="#667085" font-size="12">Receives incoming calls</text>
+      <text x="162" y="164" text-anchor="middle"
+            fill="#667085" font-size="11">Customer → Assistant</text>
+
+      <circle cx="487" cy="64" r="28" fill="#edf5fc"/>
+      <path d="M470 64 H504 M504 64 L494 54 M504 64 L494 74"
+            stroke="#3678b8" stroke-width="3" fill="none"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="487" y="117" text-anchor="middle"
+            fill="#173653" font-size="17" font-weight="700">Outbound</text>
+      <text x="487" y="144" text-anchor="middle"
+            fill="#667085" font-size="12">Makes outgoing calls</text>
+      <text x="487" y="164" text-anchor="middle"
+            fill="#667085" font-size="11">Assistant → Customer</text>
+    </svg>
+    <figcaption>
+      Figure 4. Difference between inbound and outbound calling.
+    </figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Assistant type</th>
+        <th>Purpose</th>
+        <th>Example use case</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Inbound</td>
+        <td>Handles calls received from customers.</td>
+        <td>Answering service enquiries.</td>
+      </tr>
+      <tr>
+        <td>Outbound</td>
+        <td>Makes calls to customers or leads.</td>
+        <td>Following up with leads.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>5.1 Selecting an Assistant</h3>
+  <p>
+    After choosing the assistant type, select the assistant you want
+    to configure from the available options.
+  </p>
+</section>
+
+<section id="settings">
+  <h2>6. Configuring Assistant Settings</h2>
+
+  <p>
+    After selecting an assistant, open its configuration area.
+    Review the available settings before defining the conversation.
+    The configuration is organised into three main areas.
+  </p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 650 205" role="img"
+         aria-label="Three assistant configuration areas: General, Voice and Call">
+      <rect x="12" y="18" width="195" height="165" rx="8"
+            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+      <rect x="227" y="18" width="195" height="165" rx="8"
+            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+      <rect x="442" y="18" width="195" height="165" rx="8"
+            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+
+      <circle cx="109" cy="66" r="23" fill="#edf5fc"/>
+      <path d="M99 66 H119 M109 56 V76" stroke="#3678b8"
+            stroke-width="2.5" stroke-linecap="round"/>
+      <text x="109" y="116" text-anchor="middle"
+            fill="#173653" font-size="16" font-weight="700">General</text>
+      <text x="109" y="140" text-anchor="middle"
+            fill="#667085" font-size="11">Assistant setup</text>
+
+      <circle cx="324" cy="66" r="23" fill="#edf5fc"/>
+      <path d="M314 66 Q324 49 334 66 Q324 83 314 66"
+            stroke="#3678b8" stroke-width="2" fill="none"/>
+      <text x="324" y="116" text-anchor="middle"
+            fill="#173653" font-size="16" font-weight="700">Voice</text>
+      <text x="324" y="140" text-anchor="middle"
+            fill="#667085" font-size="11">Voice configuration</text>
+
+      <circle cx="539" cy="66" r="23" fill="#edf5fc"/>
+      <path d="M530 55 Q524 65 534 76 Q545 85 553 73"
+            stroke="#3678b8" stroke-width="2.5" fill="none"/>
+      <text x="539" y="116" text-anchor="middle"
+            fill="#173653" font-size="16" font-weight="700">Call</text>
+      <text x="539" y="140" text-anchor="middle"
+            fill="#667085" font-size="11">Call configuration</text>
+    </svg>
+    <figcaption>
+      Figure 5. Main assistant configuration areas.
+    </figcaption>
+  </figure>
+
+  <h3>6.1 General Settings</h3>
+  <p>
+    Open the General settings area and review the assistant's basic
+    configuration. Check that the selected assistant and its setup
+    correspond to the intended business use case.
+  </p>
+
+  <h3>6.2 Voice Settings</h3>
+  <p>
+    Open the Voice settings area. Review the available voice and
+    language options, then select the configuration appropriate
+    for the intended callers and conversation.
+  </p>
+
+  <h3>6.3 Call Settings</h3>
+  <p>
+    Open the Call settings area and review the available calling
+    configuration. Check that the settings match the inbound or
+    outbound calling requirements selected earlier.
+  </p>
+
+  <div class="note">
+    <strong>Note:</strong> The available fields and options can vary
+    according to the assistant and account configuration. Use the
+    fields displayed in your workspace.
   </div>
 
-  <footer class="doc-footer">
-    End of User Guide
-  </footer>
+  <p>
+    After reviewing these settings, proceed to configure the assistant's
+    conversation prompt.
+  </p>
+</section>
+
+<section id="prompt">
+  <h2>7. Configuring the Assistant Prompt</h2>
+
+  <p>
+    The assistant prompt defines how the assistant communicates with
+    callers. Configure the greeting, main prompt and goodbye message
+    so that the conversation follows a consistent structure.
+  </p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 650 250" role="img"
+         aria-label="Conversation flow from greeting to main prompt to goodbye message">
+      <rect x="95" y="12" width="460" height="55" rx="7"
+            fill="#edf5fc" stroke="#bcd4ea"/>
+      <text x="325" y="35" text-anchor="middle"
+            fill="#173653" font-size="14" font-weight="700">
+        Greeting Message
+      </text>
+      <text x="325" y="52" text-anchor="middle"
+            fill="#667085" font-size="11">
+        Introduce the assistant
+      </text>
+
+      <path d="M325 67 V91 M317 83 L325 91 L333 83"
+            fill="none" stroke="#3678b8" stroke-width="2"/>
+
+      <rect x="95" y="95" width="460" height="65" rx="7"
+            fill="#ffffff" stroke="#bcd4ea" stroke-width="1.5"/>
+      <text x="325" y="121" text-anchor="middle"
+            fill="#173653" font-size="14" font-weight="700">
+        Main Prompt
+      </text>
+      <text x="325" y="141" text-anchor="middle"
+            fill="#667085" font-size="11">
+        Define the role, instructions and responses
+      </text>
+
+      <path d="M325 160 V184 M317 176 L325 184 L333 176"
+            fill="none" stroke="#3678b8" stroke-width="2"/>
+
+      <rect x="95" y="188" width="460" height="50" rx="7"
+            fill="#edf5fc" stroke="#bcd4ea"/>
+      <text x="325" y="218" text-anchor="middle"
+            fill="#173653" font-size="14" font-weight="700">
+        Goodbye Message
+      </text>
+    </svg>
+    <figcaption>
+      Figure 6. Structure of an assistant conversation prompt.
+    </figcaption>
+  </figure>
+
+  <h3>7.1 Creating the Greeting Message</h3>
+  <p>
+    Define how the assistant should begin a conversation when a call
+    starts. The greeting should identify the business or service and
+    invite the caller to explain their requirement.
+  </p>
+
+  <div class="example">
+    <p class="example-title">Example greeting</p>
+    <p>
+      Thank you for calling ABC Services. I am the virtual assistant.
+      How can I help you today?
+    </p>
+  </div>
+
+  <h3>7.2 Writing the Main Prompt</h3>
+  <p>
+    Use the main prompt to describe the assistant's role,
+    responsibilities and the way it should handle caller requests.
+    Include the information it needs to answer questions and guide
+    the conversation.
+  </p>
+
+  <p>Include the following details in your instructions:</p>
+  <ul>
+    <li>The business or service the assistant represents.</li>
+    <li>The purpose of the calls it handles.</li>
+    <li>The questions it should ask callers.</li>
+    <li>The information it can provide.</li>
+    <li>How it should respond when a request is outside its scope.</li>
+  </ul>
+
+  <div class="example">
+    <p class="example-title">Example main prompt</p>
+    <p>
+      You are the virtual assistant for ABC Services. Help callers
+      understand the available services and collect the information
+      required to handle their enquiries. Ask one question at a time.
+      If a request requires assistance beyond your configured
+      capabilities, explain the next available step.
+    </p>
+  </div>
+
+  <h3>7.3 Defining the Goodbye Message</h3>
+  <p>
+    Configure how the assistant should close a conversation.
+    The closing message should provide a clear ending after the
+    caller's request has been handled.
+  </p>
+
+  <div class="example">
+    <p class="example-title">Example goodbye message</p>
+    <p>
+      Thank you for contacting ABC Services. Have a good day.
+    </p>
+  </div>
+
+  <div class="note">
+    <strong>Tip:</strong> Keep the greeting, main prompt and goodbye
+    message consistent with the same business purpose and tone.
+  </div>
+</section>
+
+<section id="actions">
+  <h2>8. Adding Call Actions</h2>
+
+  <p>
+    Call actions allow the assistant to perform configured tasks
+    before, during or after a call. Choose actions based on what
+    the assistant needs to accomplish.
+  </p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 650 215" role="img"
+         aria-label="Call actions grouped into before, during and after a call">
+      <rect x="12" y="15" width="195" height="185" rx="8"
+            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+      <rect x="227" y="15" width="195" height="185" rx="8"
+            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+      <rect x="442" y="15" width="195" height="185" rx="8"
+            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+
+      <text x="109" y="55" text-anchor="middle"
+            fill="#173653" font-size="15" font-weight="700">Before the Call</text>
+      <text x="109" y="85" text-anchor="middle"
+            fill="#667085" font-size="11">Prepare call information</text>
+      <text x="109" y="108" text-anchor="middle"
+            fill="#667085" font-size="11">and required actions</text>
+
+      <text x="324" y="55" text-anchor="middle"
+            fill="#173653" font-size="15" font-weight="700">During the Call</text>
+      <text x="324" y="85" text-anchor="middle"
+            fill="#667085" font-size="11">Handle caller requests</text>
+      <text x="324" y="108" text-anchor="middle"
+            fill="#667085" font-size="11">and configured tasks</text>
+
+      <text x="539" y="55" text-anchor="middle"
+            fill="#173653" font-size="15" font-weight="700">After the Call</text>
+      <text x="539" y="85" text-anchor="middle"
+            fill="#667085" font-size="11">Complete configured</text>
+      <text x="539" y="108" text-anchor="middle"
+            fill="#667085" font-size="11">post-call tasks</text>
+
+      <g fill="#edf5fc">
+        <rect x="43" y="137" width="132" height="35" rx="5"/>
+        <rect x="258" y="137" width="132" height="35" rx="5"/>
+        <rect x="473" y="137" width="132" height="35" rx="5"/>
+      </g>
+      <g fill="#3678b8" font-size="11" font-weight="700"
+         text-anchor="middle">
+        <text x="109" y="159">Preparation</text>
+        <text x="324" y="159">Interaction</text>
+        <text x="539" y="159">Follow-up</text>
+      </g>
+    </svg>
+    <figcaption>
+      Figure 7. Call actions organised by when they take place.
+    </figcaption>
+  </figure>
+
+  <h3>8.1 Understanding the Action Stages</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Action stage</th>
+        <th>Purpose</th>
+        <th>Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Before the Call</td>
+        <td>Prepare information or perform a configured task before the call.</td>
+        <td>Retrieve relevant customer information through an integration.</td>
+      </tr>
+      <tr>
+        <td>During the Call</td>
+        <td>Perform tasks while interacting with the caller.</td>
+        <td>Use a configured calendar integration to check appointment availability.</td>
+      </tr>
+      <tr>
+        <td>After the Call</td>
+        <td>Complete configured tasks after the conversation ends.</td>
+        <td>Send a follow-up or update connected records.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>8.2 Selecting and Configuring Actions</h3>
+  <ol class="step-list">
+    <li>Open the Actions section of the assistant configuration.</li>
+    <li>Identify whether the action is required before, during or after the call.</li>
+    <li>Select an available action that supports the intended task.</li>
+    <li>Enter the parameters requested for that action.</li>
+    <li>Review the configuration before moving to deployment.</li>
+  </ol>
+
+  <h3>8.3 Examples of Connected Tasks</h3>
+  <p>
+    Depending on the available integrations and configured actions,
+    an assistant can support tasks such as:
+  </p>
+
+  <ul>
+    <li>Checking calendar availability and booking appointments.</li>
+    <li>Synchronising customer information with a connected CRM.</li>
+    <li>Sending configured SMS follow-ups.</li>
+    <li>Recording call information and generating post-call summaries.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Important:</strong> These are examples of possible connected
+    workflows. Their availability depends on the integrations, permissions
+    and actions enabled for your account. Select only the actions shown
+    in your workspace.
+  </div>
+</section>
+
+<section id="deployment">
+  <h2>9. Configuring Deployment</h2>
+
+  <p>
+    After configuring the assistant and its actions, prepare the
+    deployment settings. This stage connects the assistant to the
+    calling setup required for its intended use.
+  </p>
+
+  <h3>9.1 Configuring the Assistant Number</h3>
+  <p>
+    Review the phone-number options presented for the assistant.
+    Select or configure the number according to your calling
+    requirements and the options available in your account.
+  </p>
+
+  <h3>9.2 Reviewing Webhook Configuration</h3>
+  <p>
+    A webhook can send information between Botphonic and another
+    application when a configured event occurs. If your setup requires
+    a webhook, review the deployment configuration and confirm that
+    the required integration details are available.
+  </p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 650 150" role="img"
+         aria-label="Assistant connected to a phone number and external application">
+      <rect x="12" y="35" width="175" height="78" rx="7"
+            fill="#edf5fc" stroke="#bcd4ea"/>
+      <text x="99" y="68" text-anchor="middle"
+            fill="#173653" font-size="14" font-weight="700">
+        AI Assistant
+      </text>
+      <text x="99" y="89" text-anchor="middle"
+            fill="#667085" font-size="11">Configured agent</text>
+
+      <path d="M187 74 H235 M227 67 L235 74 L227 81"
+            stroke="#3678b8" stroke-width="2" fill="none"/>
+
+      <rect x="237" y="35" width="175" height="78" rx="7"
+            fill="#ffffff" stroke="#bcd4ea"/>
+      <text x="324" y="68" text-anchor="middle"
+            fill="#173653" font-size="14" font-weight="700">
+        Phone Number
+      </text>
+      <text x="324" y="89" text-anchor="middle"
+            fill="#667085" font-size="11">Calling connection</text>
+
+      <path d="M412 74 H460 M452 67 L460 74 L452 81"
+            stroke="#3678b8" stroke-width="2" fill="none"/>
+
+      <rect x="462" y="35" width="175" height="78" rx="7"
+            fill="#edf5fc" stroke="#bcd4ea"/>
+      <text x="549" y="68" text-anchor="middle"
+            fill="#173653" font-size="14" font-weight="700">
+        Integration
+      </text>
+      <text x="549" y="89" text-anchor="middle"
+            fill="#667085" font-size="11">Webhook, if required</text>
+    </svg>
+    <p class="workflow-caption">
+      Figure 8. Conceptual view of the assistant's calling and integration setup.
+    </p>
+  </div>
+
+  <div class="note">
+    <strong>Note:</strong> Phone-number availability and integration
+    requirements may depend on the account and deployment setup.
+    Complete the configuration using the options provided in your workspace.
+  </div>
+</section>
+
+<section id="testing">
+  <h2>10. Testing the Assistant</h2>
+
+  <p>
+    Test the assistant after completing its configuration. This lets
+    you review how it responds before relying on it to handle calls.
+    Open the testing option available for the configured assistant.
+  </p>
+
+  <h3>10.1 Starting a Test</h3>
+  <ol class="step-list">
+    <li>Open the configured assistant.</li>
+    <li>Locate the Test Agent option.</li>
+    <li>Start the test using the controls presented in the workspace.</li>
+    <li>Interact with the assistant using questions relevant to its purpose.</li>
+    <li>Review the assistant's responses and conversation flow.</li>
+  </ol>
+
+  <h3>10.2 Testing Common Caller Scenarios</h3>
+  <p>
+    Use realistic questions to check whether the assistant can handle
+    the types of conversations it was configured for.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Test scenario</th>
+        <th>What to check</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Opening greeting</td>
+        <td>Does the assistant begin with the configured greeting?</td>
+      </tr>
+      <tr>
+        <td>General enquiry</td>
+        <td>Does it provide information relevant to the caller's question?</td>
+      </tr>
+      <tr>
+        <td>Information collection</td>
+        <td>Does it ask for the required details in the intended order?</td>
+      </tr>
+      <tr>
+        <td>Connected action</td>
+        <td>Does the configured action perform the expected task?</td>
+      </tr>
+      <tr>
+        <td>Closing message</td>
+        <td>Does the assistant close the conversation appropriately?</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>10.3 Reviewing the Conversation</h3>
+  <p>
+    Check whether the assistant follows the configured prompt and
+    handles expected caller requests.
+  </p>
+
+  <ul>
+    <li>Does the assistant understand the caller's request?</li>
+    <li>Are its responses relevant to the configured purpose?</li>
+    <li>Does it follow the intended conversation flow?</li>
+    <li>Does it handle configured actions as expected?</li>
+    <li>Does it close the conversation appropriately?</li>
+  </ul>
+
+  <p>
+    If a response does not match the expected behaviour, review the
+    relevant prompt or configuration, make the necessary changes
+    and test the assistant again.
+  </p>
+</section>
+
+<section id="final-review">
+  <h2>11. Final Configuration Review</h2>
+
+  <p>
+    Before using the assistant for its intended calling activity,
+    review the complete setup. Use this checklist to confirm that
+    the main configuration stages have been covered.
+  </p>
+
+  <div class="checklist">
+    <ul>
+      <li>Account access is available.</li>
+      <li>The assistant has been created.</li>
+      <li>The appropriate creation method and assistant type have been selected.</li>
+      <li>General, Voice and Call settings have been reviewed.</li>
+      <li>The greeting, main prompt and goodbye message have been configured.</li>
+      <li>Required call actions have been added and reviewed.</li>
+      <li>Deployment and phone-number settings have been checked.</li>
+      <li>Required integrations have been reviewed.</li>
+      <li>The assistant has been tested using relevant caller scenarios.</li>
+    </ul>
+  </div>
+
+  <p>
+    Once the review is complete, follow the deployment requirements
+    applicable to your account and calling setup.
+  </p>
+</section>
+
+</div>
+</div>
+
+<footer class="doc-footer">
+  End of User Guide
+</footer>
 
 </article>
 </main>
