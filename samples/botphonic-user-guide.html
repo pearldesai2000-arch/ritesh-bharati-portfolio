@@ -21,9 +21,7 @@
   --page: #f5f7fa;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
@@ -43,9 +41,7 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
-}
+a:hover { text-decoration: underline; }
 
 .site-header {
   background: #fff;
@@ -131,24 +127,29 @@ h1 {
   font-size: 13px;
 }
 
-.document-meta strong {
-  color: var(--text);
-}
+.document-meta strong { color: var(--text); }
 
 .document-layout {
   display: grid;
   grid-template-columns: 265px minmax(0, 1fr);
+  align-items: stretch;
 }
 
 .sidebar {
-  padding: 34px 24px;
+  padding: 30px 22px;
   background: #fbfcfe;
   border-right: 1px solid var(--border);
+  min-width: 0;
 }
 
 .toc {
   position: sticky;
-  top: 22px;
+  top: 20px;
+  align-self: start;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 .sidebar-title {
@@ -166,20 +167,15 @@ h1 {
 }
 
 .toc li {
-  margin: 10px 0;
+  margin: 9px 0;
   padding-left: 2px;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.5;
 }
 
-.toc a {
-  color: #475467;
-}
-
-.toc a:hover {
-  color: var(--blue);
-}
+.toc a { color: #475467; }
+.toc a:hover { color: var(--blue); }
 
 .content {
   min-width: 0;
@@ -191,9 +187,7 @@ section {
   scroll-margin-top: 25px;
 }
 
-section:last-child {
-  margin-bottom: 0;
-}
+section:last-child { margin-bottom: 0; }
 
 h2 {
   margin: 0 0 20px;
@@ -211,12 +205,6 @@ h3 {
   line-height: 1.45;
 }
 
-h4 {
-  margin: 20px 0 8px;
-  color: var(--navy);
-  font-size: 15px;
-}
-
 p {
   margin: 10px 0 15px;
   font-size: 14px;
@@ -232,12 +220,9 @@ ul, ol {
   font-size: 14px;
 }
 
-li {
-  margin: 7px 0;
-}
+li { margin: 7px 0; }
 
-.workflow-figure,
-.diagram {
+.workflow-figure, .diagram {
   margin: 25px 0 30px;
   padding: 22px 16px;
   background: #f8fafc;
@@ -245,15 +230,13 @@ li {
   border-radius: 8px;
 }
 
-.workflow-figure svg,
-.diagram svg {
+.workflow-figure svg, .diagram svg {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.workflow-caption,
-.diagram figcaption {
+.workflow-caption, .diagram figcaption {
   margin: 12px 0 0;
   color: var(--muted);
   text-align: center;
@@ -269,9 +252,7 @@ li {
   font-size: 13px;
 }
 
-.note strong {
-  color: var(--navy);
-}
+.note strong { color: var(--navy); }
 
 .step-list {
   counter-reset: guide-step;
@@ -324,7 +305,7 @@ th {
   font-weight: 700;
 }
 
-.example {
+.example, .checklist {
   margin: 20px 0;
   padding: 18px 20px;
   background: #fbfcfe;
@@ -339,20 +320,24 @@ th {
   font-weight: 800;
 }
 
-.example p {
-  margin-bottom: 0;
+.example p { margin-bottom: 0; }
+
+.checklist li { margin: 10px 0; }
+
+.faq-item {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.checklist {
-  padding: 18px 22px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: #fcfdff;
+.faq-item:first-of-type { padding-top: 0; }
+.faq-item:last-child { border-bottom: 0; }
+
+.faq-item h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
 }
 
-.checklist li {
-  margin: 10px 0;
-}
+.faq-item p { margin: 0; }
 
 .doc-footer {
   padding: 22px 30px;
@@ -370,9 +355,7 @@ th {
 }
 
 @media (max-width: 850px) {
-  .document-layout {
-    grid-template-columns: 1fr;
-  }
+  .document-layout { grid-template-columns: 1fr; }
 
   .sidebar {
     border-right: 0;
@@ -381,19 +364,15 @@ th {
 
   .toc {
     position: static;
+    max-height: none;
+    overflow: visible;
   }
 
-  .toc ol {
-    columns: 2;
-  }
+  .toc ol { columns: 2; }
 
-  .content {
-    padding: 35px 30px 45px;
-  }
+  .content { padding: 35px 30px 45px; }
 
-  .document-header {
-    padding: 40px 30px;
-  }
+  .document-header { padding: 40px 30px; }
 }
 
 @media (max-width: 600px) {
@@ -403,47 +382,31 @@ th {
     padding: 16px 20px;
   }
 
-  .nav-links {
-    gap: 12px 17px;
-  }
+  .nav-links { gap: 12px 17px; }
 
   .page {
     margin-top: 18px;
     padding: 0 10px;
   }
 
-  .document-header {
-    padding: 32px 22px;
-  }
+  .document-header { padding: 32px 22px; }
 
-  h1 {
-    font-size: 29px;
-  }
+  h1 { font-size: 29px; }
 
-  .content {
-    padding: 30px 21px 40px;
-  }
+  .content { padding: 30px 21px 40px; }
 
-  h2 {
-    font-size: 22px;
-  }
+  h2 { font-size: 22px; }
 
-  .toc ol {
-    columns: 1;
-  }
+  .toc ol { columns: 1; }
 
   table {
     display: block;
     overflow-x: auto;
   }
 
-  .workflow-figure {
-    overflow-x: auto;
-  }
+  .workflow-figure { overflow-x: auto; }
 
-  .workflow-figure svg {
-    min-width: 680px;
-  }
+  .workflow-figure svg { min-width: 680px; }
 }
 </style>
 </head>
@@ -474,12 +437,13 @@ th {
 
   <p class="subtitle">
     Learn how to create an AI voice assistant, configure its conversation,
-    add call actions, connect a phone number and test its responses.
+    add call actions, connect a phone number, and test its responses.
   </p>
 
   <div class="document-meta">
     <span><strong>Product:</strong> Botphonic</span>
     <span><strong>Document type:</strong> Product User Guide</span>
+    <span><strong>Version:</strong> 1.0</span>
     <span><strong>Author:</strong> Ritesh Bharati</span>
   </div>
 </header>
@@ -487,7 +451,7 @@ th {
 <div class="document-layout">
 
 <aside class="sidebar">
-  <div class="toc">
+  <nav class="toc" aria-label="Table of contents">
     <p class="sidebar-title">Contents</p>
     <ol>
       <li><a href="#introduction">Introduction</a></li>
@@ -501,8 +465,9 @@ th {
       <li><a href="#deployment">Configuring Deployment</a></li>
       <li><a href="#testing">Testing the Assistant</a></li>
       <li><a href="#final-review">Final Configuration Review</a></li>
+      <li><a href="#faq">Frequently Asked Questions</a></li>
     </ol>
-  </div>
+  </nav>
 </aside>
 
 <div class="content">
@@ -513,21 +478,19 @@ th {
   <h3>1.1 About This Guide</h3>
   <p class="lead">
     This guide explains how to create and configure an AI voice assistant
-    using Botphonic. It takes you through the setup process, from accessing
-    your account to testing the configured assistant.
+    using Botphonic. It covers the setup process, from accessing your
+    account to testing the configured assistant.
   </p>
 
   <h3>1.2 Intended Audience</h3>
   <p>
-    This guide is intended for business owners, administrators and
+    This guide is intended for business owners, administrators, and
     operations teams who want to configure an AI assistant to handle
     inbound or outbound calls.
   </p>
 
   <h3>1.3 Setup Process</h3>
-  <p>
-    Complete the following stages in sequence to prepare your assistant.
-  </p>
+  <p>Complete the following stages in sequence to prepare your assistant.</p>
 
   <figure class="workflow-figure">
     <svg viewBox="0 0 900 100" role="img"
@@ -548,7 +511,7 @@ th {
           <rect x="615" y="24" width="100" height="48" rx="7"/>
           <rect x="745" y="24" width="110" height="48" rx="7"/>
         </g>
-        <g fill="#ffffff" font-size="13" font-weight="700">
+        <g fill="#fff" font-size="13" font-weight="700">
           <text x="67" y="53">Access Account</text>
           <text x="227" y="53">Create Assistant</text>
           <text x="380" y="53">Configure</text>
@@ -589,12 +552,12 @@ th {
     <li>Make outbound calls to customers or leads.</li>
     <li>Answer frequently asked questions.</li>
     <li>Collect caller information or qualify leads.</li>
-    <li>Perform configured tasks such as appointment scheduling.</li>
+    <li>Perform configured tasks, such as appointment scheduling.</li>
   </ul>
 
   <h3>2.2 Prepare the Assistant Information</h3>
   <p>
-    Gather the business information, call objectives and conversation
+    Gather the business information, call objectives, and conversation
     requirements that you will use while configuring the assistant.
   </p>
 
@@ -615,40 +578,35 @@ th {
 
   <figure class="diagram">
     <svg viewBox="0 0 650 330" role="img"
-         aria-label="Illustrative account registration form with name, company, email and password fields">
+         aria-label="Illustrative account registration form">
       <rect x="110" y="10" width="430" height="310" rx="10"
-            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+            fill="#fff" stroke="#dce5ee" stroke-width="2"/>
       <text x="140" y="43" fill="#173653" font-size="19"
             font-weight="700">Create an account</text>
       <text x="140" y="65" fill="#667085" font-size="11">
         Enter your account information
       </text>
-
       <g font-family="Arial, sans-serif" font-size="11" fill="#344054">
         <text x="140" y="94">Full Name</text>
         <rect x="140" y="102" width="370" height="32" rx="4"
-              fill="#ffffff" stroke="#cfd8e3"/>
+              fill="#fff" stroke="#cfd8e3"/>
         <text x="151" y="122" fill="#98a2b3">Enter your full name</text>
-
         <text x="140" y="157">Company Name</text>
         <rect x="140" y="165" width="370" height="32" rx="4"
-              fill="#ffffff" stroke="#cfd8e3"/>
+              fill="#fff" stroke="#cfd8e3"/>
         <text x="151" y="185" fill="#98a2b3">Enter your company name</text>
-
         <text x="140" y="220">Email Address</text>
         <rect x="140" y="228" width="370" height="32" rx="4"
-              fill="#ffffff" stroke="#cfd8e3"/>
+              fill="#fff" stroke="#cfd8e3"/>
         <text x="151" y="248" fill="#98a2b3">Enter your email address</text>
-
         <text x="140" y="283">Password</text>
         <rect x="140" y="291" width="370" height="32" rx="4"
-              fill="#ffffff" stroke="#cfd8e3"/>
+              fill="#fff" stroke="#cfd8e3"/>
       </g>
     </svg>
     <figcaption>
-      Figure 2. Example account registration form showing common account
-      information fields. The fields are illustrative, not a screenshot
-      of Botphonic's registration page.
+      Figure 2. Illustrative registration form showing common account
+      information fields. This is not a screenshot of Botphonic's form.
     </figcaption>
   </figure>
 
@@ -659,9 +617,7 @@ th {
     <li>Select Sign In to access your account.</li>
   </ol>
 
-  <p>
-    After signing in, open your workspace to begin creating an assistant.
-  </p>
+  <p>After signing in, open your workspace to begin creating an assistant.</p>
 </section>
 
 <section id="creating">
@@ -688,12 +644,11 @@ th {
 
   <figure class="diagram">
     <svg viewBox="0 0 650 205" role="img"
-         aria-label="Two assistant creation options: Start from Scratch and Pre-built Template">
+         aria-label="Start from Scratch and Pre-built Template options">
       <rect x="15" y="12" width="295" height="175" rx="8"
-            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+            fill="#fff" stroke="#dce5ee" stroke-width="2"/>
       <rect x="340" y="12" width="295" height="175" rx="8"
-            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
-
+            fill="#fff" stroke="#dce5ee" stroke-width="2"/>
       <circle cx="162" cy="57" r="21" fill="#edf5fc"/>
       <path d="M162 44 V70 M149 57 H175" stroke="#3678b8"
             stroke-width="3" stroke-linecap="round"/>
@@ -705,7 +660,6 @@ th {
             fill="#667085" font-size="11">
         Build your assistant from the beginning
       </text>
-
       <rect x="465" y="37" width="45" height="39" rx="5"
             fill="#edf5fc" stroke="#3678b8"/>
       <path d="M474 49 H501 M474 57 H501 M474 65 H493"
@@ -720,21 +674,18 @@ th {
       </text>
     </svg>
     <figcaption>
-      Figure 3. The two available assistant creation approaches.
+      Figure 3. The two assistant creation approaches.
     </figcaption>
   </figure>
 
   <table>
     <thead>
-      <tr>
-        <th>Creation method</th>
-        <th>When to use it</th>
-      </tr>
+      <tr><th>Creation method</th><th>When to use it</th></tr>
     </thead>
     <tbody>
       <tr>
         <td>Start from Scratch</td>
-        <td>When you want to build and configure the assistant according to your own requirements.</td>
+        <td>When you want to build and configure the assistant according to your requirements.</td>
       </tr>
       <tr>
         <td>Pre-built Template</td>
@@ -762,10 +713,9 @@ th {
     <svg viewBox="0 0 650 220" role="img"
          aria-label="Inbound and outbound call types">
       <rect x="15" y="15" width="295" height="190" rx="8"
-            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+            fill="#fff" stroke="#dce5ee" stroke-width="2"/>
       <rect x="340" y="15" width="295" height="190" rx="8"
-            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
-
+            fill="#fff" stroke="#dce5ee" stroke-width="2"/>
       <circle cx="162" cy="64" r="28" fill="#edf5fc"/>
       <path d="M145 64 H179 M145 64 L155 54 M145 64 L155 74"
             stroke="#3678b8" stroke-width="3" fill="none"
@@ -776,7 +726,6 @@ th {
             fill="#667085" font-size="12">Receives incoming calls</text>
       <text x="162" y="164" text-anchor="middle"
             fill="#667085" font-size="11">Customer → Assistant</text>
-
       <circle cx="487" cy="64" r="28" fill="#edf5fc"/>
       <path d="M470 64 H504 M504 64 L494 54 M504 64 L494 74"
             stroke="#3678b8" stroke-width="3" fill="none"
@@ -795,11 +744,7 @@ th {
 
   <table>
     <thead>
-      <tr>
-        <th>Assistant type</th>
-        <th>Purpose</th>
-        <th>Example use case</th>
-      </tr>
+      <tr><th>Assistant type</th><th>Purpose</th><th>Example use case</th></tr>
     </thead>
     <tbody>
       <tr>
@@ -827,43 +772,40 @@ th {
 
   <p>
     After selecting an assistant, open its configuration area.
-    Review the available settings before defining the conversation.
-    The configuration is organised into three main areas.
+    Review the settings that control its identity, voice, and calling
+    behaviour. The configuration is organised into three main areas.
   </p>
 
   <figure class="diagram">
     <svg viewBox="0 0 650 205" role="img"
-         aria-label="Three assistant configuration areas: General, Voice and Call">
+         aria-label="General, Voice and Call configuration areas">
       <rect x="12" y="18" width="195" height="165" rx="8"
-            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+            fill="#fff" stroke="#dce5ee" stroke-width="2"/>
       <rect x="227" y="18" width="195" height="165" rx="8"
-            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+            fill="#fff" stroke="#dce5ee" stroke-width="2"/>
       <rect x="442" y="18" width="195" height="165" rx="8"
-            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
-
+            fill="#fff" stroke="#dce5ee" stroke-width="2"/>
       <circle cx="109" cy="66" r="23" fill="#edf5fc"/>
       <path d="M99 66 H119 M109 56 V76" stroke="#3678b8"
             stroke-width="2.5" stroke-linecap="round"/>
       <text x="109" y="116" text-anchor="middle"
             fill="#173653" font-size="16" font-weight="700">General</text>
       <text x="109" y="140" text-anchor="middle"
-            fill="#667085" font-size="11">Assistant setup</text>
-
+            fill="#667085" font-size="11">Assistant identity</text>
       <circle cx="324" cy="66" r="23" fill="#edf5fc"/>
       <path d="M314 66 Q324 49 334 66 Q324 83 314 66"
             stroke="#3678b8" stroke-width="2" fill="none"/>
       <text x="324" y="116" text-anchor="middle"
             fill="#173653" font-size="16" font-weight="700">Voice</text>
       <text x="324" y="140" text-anchor="middle"
-            fill="#667085" font-size="11">Voice configuration</text>
-
+            fill="#667085" font-size="11">Voice characteristics</text>
       <circle cx="539" cy="66" r="23" fill="#edf5fc"/>
       <path d="M530 55 Q524 65 534 76 Q545 85 553 73"
             stroke="#3678b8" stroke-width="2.5" fill="none"/>
       <text x="539" y="116" text-anchor="middle"
             fill="#173653" font-size="16" font-weight="700">Call</text>
       <text x="539" y="140" text-anchor="middle"
-            fill="#667085" font-size="11">Call configuration</text>
+            fill="#667085" font-size="11">Calling behaviour</text>
     </svg>
     <figcaption>
       Figure 5. Main assistant configuration areas.
@@ -872,29 +814,46 @@ th {
 
   <h3>6.1 General Settings</h3>
   <p>
-    Open the General settings area and review the assistant's basic
-    configuration. Check that the selected assistant and its setup
-    correspond to the intended business use case.
+    Use the General settings area to review the assistant's basic
+    configuration and confirm that it matches the intended use case.
+    Check the information displayed for the selected assistant and
+    make sure its purpose is clear.
   </p>
+  <ul>
+    <li>Confirm that the selected assistant is the one you intend to configure.</li>
+    <li>Check that its general details reflect the intended business use case.</li>
+    <li>Review any other basic configuration fields displayed in this area.</li>
+  </ul>
 
   <h3>6.2 Voice Settings</h3>
   <p>
-    Open the Voice settings area. Review the available voice and
-    language options, then select the configuration appropriate
-    for the intended callers and conversation.
+    Use the Voice settings area to choose how the assistant communicates
+    with callers. Review the voice and language options available for
+    your assistant.
   </p>
+  <ul>
+    <li>Select a voice that suits the intended audience and business context.</li>
+    <li>Check the available language options against the languages callers are expected to use.</li>
+    <li>Listen to or test the selected voice where the workspace provides that option.</li>
+  </ul>
 
   <h3>6.3 Call Settings</h3>
   <p>
-    Open the Call settings area and review the available calling
-    configuration. Check that the settings match the inbound or
-    outbound calling requirements selected earlier.
+    Use the Call settings area to review the configuration for the
+    assistant's calling activity. Check that it is suitable for the
+    inbound or outbound use case selected earlier.
   </p>
+  <ul>
+    <li>Review the calling options available for the selected assistant type.</li>
+    <li>Check that the calling configuration matches the intended use.</li>
+    <li>Confirm any additional call-related options displayed in the workspace.</li>
+  </ul>
 
   <div class="note">
-    <strong>Note:</strong> The available fields and options can vary
-    according to the assistant and account configuration. Use the
-    fields displayed in your workspace.
+    <strong>Important:</strong> The exact fields and options can vary
+    according to the assistant and account configuration. This guide
+    describes the purpose of each configuration area rather than
+    assigning unverified names to individual fields.
   </div>
 
   <p>
@@ -908,47 +867,33 @@ th {
 
   <p>
     The assistant prompt defines how the assistant communicates with
-    callers. Configure the greeting, main prompt and goodbye message
+    callers. Configure the greeting, main prompt, and goodbye message
     so that the conversation follows a consistent structure.
   </p>
 
   <figure class="diagram">
     <svg viewBox="0 0 650 250" role="img"
-         aria-label="Conversation flow from greeting to main prompt to goodbye message">
+         aria-label="Greeting message, main prompt and goodbye message">
       <rect x="95" y="12" width="460" height="55" rx="7"
             fill="#edf5fc" stroke="#bcd4ea"/>
       <text x="325" y="35" text-anchor="middle"
-            fill="#173653" font-size="14" font-weight="700">
-        Greeting Message
-      </text>
+            fill="#173653" font-size="14" font-weight="700">Greeting Message</text>
       <text x="325" y="52" text-anchor="middle"
-            fill="#667085" font-size="11">
-        Introduce the assistant
-      </text>
-
+            fill="#667085" font-size="11">Introduce the assistant</text>
       <path d="M325 67 V91 M317 83 L325 91 L333 83"
             fill="none" stroke="#3678b8" stroke-width="2"/>
-
       <rect x="95" y="95" width="460" height="65" rx="7"
-            fill="#ffffff" stroke="#bcd4ea" stroke-width="1.5"/>
+            fill="#fff" stroke="#bcd4ea" stroke-width="1.5"/>
       <text x="325" y="121" text-anchor="middle"
-            fill="#173653" font-size="14" font-weight="700">
-        Main Prompt
-      </text>
+            fill="#173653" font-size="14" font-weight="700">Main Prompt</text>
       <text x="325" y="141" text-anchor="middle"
-            fill="#667085" font-size="11">
-        Define the role, instructions and responses
-      </text>
-
+            fill="#667085" font-size="11">Define the role, instructions and responses</text>
       <path d="M325 160 V184 M317 176 L325 184 L333 176"
             fill="none" stroke="#3678b8" stroke-width="2"/>
-
       <rect x="95" y="188" width="460" height="50" rx="7"
             fill="#edf5fc" stroke="#bcd4ea"/>
       <text x="325" y="218" text-anchor="middle"
-            fill="#173653" font-size="14" font-weight="700">
-        Goodbye Message
-      </text>
+            fill="#173653" font-size="14" font-weight="700">Goodbye Message</text>
     </svg>
     <figcaption>
       Figure 6. Structure of an assistant conversation prompt.
@@ -973,7 +918,7 @@ th {
   <h3>7.2 Writing the Main Prompt</h3>
   <p>
     Use the main prompt to describe the assistant's role,
-    responsibilities and the way it should handle caller requests.
+    responsibilities, and the way it should handle caller requests.
     Include the information it needs to answer questions and guide
     the conversation.
   </p>
@@ -1013,7 +958,7 @@ th {
   </div>
 
   <div class="note">
-    <strong>Tip:</strong> Keep the greeting, main prompt and goodbye
+    <strong>Tip:</strong> Keep the greeting, main prompt, and goodbye
     message consistent with the same business purpose and tone.
   </div>
 </section>
@@ -1023,48 +968,43 @@ th {
 
   <p>
     Call actions allow the assistant to perform configured tasks
-    before, during or after a call. Choose actions based on what
+    before, during, or after a call. Choose actions based on what
     the assistant needs to accomplish.
   </p>
 
   <figure class="diagram">
     <svg viewBox="0 0 650 215" role="img"
-         aria-label="Call actions grouped into before, during and after a call">
+         aria-label="Call actions before, during and after a call">
       <rect x="12" y="15" width="195" height="185" rx="8"
-            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+            fill="#fff" stroke="#dce5ee" stroke-width="2"/>
       <rect x="227" y="15" width="195" height="185" rx="8"
-            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
+            fill="#fff" stroke="#dce5ee" stroke-width="2"/>
       <rect x="442" y="15" width="195" height="185" rx="8"
-            fill="#ffffff" stroke="#dce5ee" stroke-width="2"/>
-
+            fill="#fff" stroke="#dce5ee" stroke-width="2"/>
       <text x="109" y="55" text-anchor="middle"
             fill="#173653" font-size="15" font-weight="700">Before the Call</text>
       <text x="109" y="85" text-anchor="middle"
             fill="#667085" font-size="11">Prepare call information</text>
       <text x="109" y="108" text-anchor="middle"
             fill="#667085" font-size="11">and required actions</text>
-
       <text x="324" y="55" text-anchor="middle"
             fill="#173653" font-size="15" font-weight="700">During the Call</text>
       <text x="324" y="85" text-anchor="middle"
             fill="#667085" font-size="11">Handle caller requests</text>
       <text x="324" y="108" text-anchor="middle"
             fill="#667085" font-size="11">and configured tasks</text>
-
       <text x="539" y="55" text-anchor="middle"
             fill="#173653" font-size="15" font-weight="700">After the Call</text>
       <text x="539" y="85" text-anchor="middle"
             fill="#667085" font-size="11">Complete configured</text>
       <text x="539" y="108" text-anchor="middle"
             fill="#667085" font-size="11">post-call tasks</text>
-
       <g fill="#edf5fc">
         <rect x="43" y="137" width="132" height="35" rx="5"/>
         <rect x="258" y="137" width="132" height="35" rx="5"/>
         <rect x="473" y="137" width="132" height="35" rx="5"/>
       </g>
-      <g fill="#3678b8" font-size="11" font-weight="700"
-         text-anchor="middle">
+      <g fill="#3678b8" font-size="11" font-weight="700" text-anchor="middle">
         <text x="109" y="159">Preparation</text>
         <text x="324" y="159">Interaction</text>
         <text x="539" y="159">Follow-up</text>
@@ -1079,11 +1019,7 @@ th {
 
   <table>
     <thead>
-      <tr>
-        <th>Action stage</th>
-        <th>Purpose</th>
-        <th>Example</th>
-      </tr>
+      <tr><th>Action stage</th><th>Purpose</th><th>Example</th></tr>
     </thead>
     <tbody>
       <tr>
@@ -1107,7 +1043,7 @@ th {
   <h3>8.2 Selecting and Configuring Actions</h3>
   <ol class="step-list">
     <li>Open the Actions section of the assistant configuration.</li>
-    <li>Identify whether the action is required before, during or after the call.</li>
+    <li>Identify whether the action is required before, during, or after the call.</li>
     <li>Select an available action that supports the intended task.</li>
     <li>Enter the parameters requested for that action.</li>
     <li>Review the configuration before moving to deployment.</li>
@@ -1118,7 +1054,6 @@ th {
     Depending on the available integrations and configured actions,
     an assistant can support tasks such as:
   </p>
-
   <ul>
     <li>Checking calendar availability and booking appointments.</li>
     <li>Synchronising customer information with a connected CRM.</li>
@@ -1128,7 +1063,7 @@ th {
 
   <div class="note">
     <strong>Important:</strong> These are examples of possible connected
-    workflows. Their availability depends on the integrations, permissions
+    workflows. Their availability depends on the integrations, permissions,
     and actions enabled for your account. Select only the actions shown
     in your workspace.
   </div>
@@ -1158,46 +1093,36 @@ th {
     the required integration details are available.
   </p>
 
-  <div class="diagram">
+  <figure class="diagram">
     <svg viewBox="0 0 650 150" role="img"
          aria-label="Assistant connected to a phone number and external application">
       <rect x="12" y="35" width="175" height="78" rx="7"
             fill="#edf5fc" stroke="#bcd4ea"/>
       <text x="99" y="68" text-anchor="middle"
-            fill="#173653" font-size="14" font-weight="700">
-        AI Assistant
-      </text>
+            fill="#173653" font-size="14" font-weight="700">AI Assistant</text>
       <text x="99" y="89" text-anchor="middle"
             fill="#667085" font-size="11">Configured agent</text>
-
       <path d="M187 74 H235 M227 67 L235 74 L227 81"
             stroke="#3678b8" stroke-width="2" fill="none"/>
-
       <rect x="237" y="35" width="175" height="78" rx="7"
-            fill="#ffffff" stroke="#bcd4ea"/>
+            fill="#fff" stroke="#bcd4ea"/>
       <text x="324" y="68" text-anchor="middle"
-            fill="#173653" font-size="14" font-weight="700">
-        Phone Number
-      </text>
+            fill="#173653" font-size="14" font-weight="700">Phone Number</text>
       <text x="324" y="89" text-anchor="middle"
             fill="#667085" font-size="11">Calling connection</text>
-
       <path d="M412 74 H460 M452 67 L460 74 L452 81"
             stroke="#3678b8" stroke-width="2" fill="none"/>
-
       <rect x="462" y="35" width="175" height="78" rx="7"
             fill="#edf5fc" stroke="#bcd4ea"/>
       <text x="549" y="68" text-anchor="middle"
-            fill="#173653" font-size="14" font-weight="700">
-        Integration
-      </text>
+            fill="#173653" font-size="14" font-weight="700">Integration</text>
       <text x="549" y="89" text-anchor="middle"
             fill="#667085" font-size="11">Webhook, if required</text>
     </svg>
-    <p class="workflow-caption">
+    <figcaption>
       Figure 8. Conceptual view of the assistant's calling and integration setup.
-    </p>
-  </div>
+    </figcaption>
+  </figure>
 
   <div class="note">
     <strong>Note:</strong> Phone-number availability and integration
@@ -1232,10 +1157,7 @@ th {
 
   <table>
     <thead>
-      <tr>
-        <th>Test scenario</th>
-        <th>What to check</th>
-      </tr>
+      <tr><th>Test scenario</th><th>What to check</th></tr>
     </thead>
     <tbody>
       <tr>
@@ -1277,7 +1199,7 @@ th {
 
   <p>
     If a response does not match the expected behaviour, review the
-    relevant prompt or configuration, make the necessary changes
+    relevant prompt or configuration, make the necessary changes,
     and test the assistant again.
   </p>
 </section>
@@ -1296,8 +1218,8 @@ th {
       <li>Account access is available.</li>
       <li>The assistant has been created.</li>
       <li>The appropriate creation method and assistant type have been selected.</li>
-      <li>General, Voice and Call settings have been reviewed.</li>
-      <li>The greeting, main prompt and goodbye message have been configured.</li>
+      <li>General, Voice, and Call settings have been reviewed.</li>
+      <li>The greeting, main prompt, and goodbye message have been configured.</li>
       <li>Required call actions have been added and reviewed.</li>
       <li>Deployment and phone-number settings have been checked.</li>
       <li>Required integrations have been reviewed.</li>
@@ -1311,11 +1233,58 @@ th {
   </p>
 </section>
 
+<section id="faq">
+  <h2>12. Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3>Can I create an assistant without using a template?</h3>
+    <p>
+      Yes. Select Start from Scratch when creating an assistant if you
+      want to configure it according to your own requirements.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>What is the difference between an inbound and an outbound assistant?</h3>
+    <p>
+      An inbound assistant handles calls received from customers.
+      An outbound assistant makes calls to customers or leads.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Can an assistant perform tasks during a call?</h3>
+    <p>
+      Yes. An assistant can perform configured call actions during
+      a conversation. The available tasks depend on the actions and
+      integrations enabled for the account.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Why should I test the assistant before using it?</h3>
+    <p>
+      Testing helps you check the greeting, responses, conversation
+      flow, and configured actions before using the assistant for
+      its intended calling activity.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Do I need to configure a webhook for deployment?</h3>
+    <p>
+      Not necessarily. Webhook configuration depends on the
+      integrations and deployment requirements of your setup.
+      Review the options provided for your assistant.
+    </p>
+  </div>
+</section>
+
 </div>
 </div>
 
 <footer class="doc-footer">
-  End of User Guide
+  End of User Guide · Version 1.0
 </footer>
 
 </article>
