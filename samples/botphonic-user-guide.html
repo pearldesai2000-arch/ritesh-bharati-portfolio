@@ -1,1 +1,657 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botphonic AI Voice Agent User Guide | Ritesh Bharati</title>
+<meta name="description" content="An independent product user guide to creating, configuring and testing an AI voice agent using Botphonic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #102b49;
+    --blue: #3978b8;
+    --text: #263648;
+    --muted: #68788a;
+    --border: #e2e8f0;
+    --light: #f4f7fb;
+    --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--light);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: .4px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 23px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.container {
+    width: min(1080px, 90%);
+    margin: 42px auto 70px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.hero {
+    background: var(--navy);
+    color: white;
+    padding: 48px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: #b9d6f5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #e0eaf5;
+    max-width: 760px;
+    margin-bottom: 0;
+}
+
+.meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.meta span {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.notice {
+    background: #edf4fb;
+    border-left: 4px solid var(--blue);
+    padding: 17px 20px;
+    border-radius: 5px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.sidebar, .content-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.sidebar {
+    padding: 22px;
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin: 0 0 14px;
+}
+
+.sidebar a {
+    display: block;
+    color: #526477;
+    font-size: 13px;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.content-card {
+    padding: 35px;
+    margin-bottom: 22px;
+}
+
+h2 {
+    color: var(--navy);
+    font-size: 23px;
+    line-height: 1.35;
+    margin: 0 0 17px;
+}
+
+h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin: 25px 0 9px;
+}
+
+p { margin: 0 0 15px; }
+ul, ol { padding-left: 23px; }
+li { margin-bottom: 8px; }
+
+.step {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 18px 0;
+}
+
+.step-number {
+    display: inline-block;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.step h3 { margin-top: 0; }
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 18px 0;
+    font-size: 13px;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #edf3f9;
+    color: var(--navy);
+}
+
+.tip {
+    background: #f5f8fc;
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+    border-radius: 7px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.warning {
+    background: #fff8ed;
+    border-left: 4px solid #c58a32;
+    padding: 15px 18px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+footer {
+    background: var(--navy);
+    color: #dce6f0;
+    padding: 25px 7%;
+    text-align: center;
+    font-size: 12px;
+}
+
+@media(max-width: 760px) {
+    nav { padding: 16px 5%; }
+    .nav-links { gap: 12px; }
+    .nav-links a { font-size: 12px; }
+    .container { width: 92%; margin-top: 25px; }
+    .hero { padding: 30px 23px; }
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .content-card { padding: 23px 19px; }
+    table { display: block; overflow-x: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a class="brand" href="../index.html">RITESH BHARATI</a>
+    <div class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../samples.html">Samples</a>
+        <a href="../index.html#api-docs">API Docs</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../about.html">About</a>
+        <a href="../index.html#blogs">Blogs</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="breadcrumb">
+        <a href="../index.html">Home</a> /
+        <a href="../samples.html">Samples</a> /
+        Botphonic Product User Guide
+    </div>
+
+    <header class="hero">
+        <div class="eyebrow">Product Documentation · AI / SaaS</div>
+        <h1>Creating and Configuring an AI Voice Agent Using Botphonic</h1>
+        <p>
+            A practical user guide covering assistant creation, configuration,
+            conversation scripting, call actions, phone number setup and testing.
+        </p>
+        <div class="meta">
+            <span>Product User Guide</span>
+            <span>AI / SaaS</span>
+            <span>Independent Demonstration Sample</span>
+        </div>
+    </header>
+
+    <div class="notice">
+        <strong>About this sample:</strong> This is an independently created
+        portfolio demonstration based on publicly available Botphonic resources.
+        It is not an official Botphonic publication. Dashboard labels and
+        available settings may vary by account and product version.
+    </div>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h3>In this guide</h3>
+            <a href="#overview">1. Overview</a>
+            <a href="#prerequisites">2. Before You Begin</a>
+            <a href="#creation">3. Create an Assistant</a>
+            <a href="#configuration">4. Configure the Assistant</a>
+            <a href="#script">5. Create a Call Script</a>
+            <a href="#actions">6. Add Call Actions</a>
+            <a href="#number">7. Configure the Phone Number</a>
+            <a href="#testing">8. Test the Assistant</a>
+            <a href="#troubleshooting">9. Troubleshooting</a>
+            <a href="#checklist">10. Pre-launch Checklist</a>
+            <a href="#references">11. References</a>
+        </aside>
+
+        <div>
+
+            <section class="content-card" id="overview">
+                <h2>1. Overview</h2>
+                <p>
+                    An AI voice agent can handle incoming or outgoing phone
+                    conversations based on its instructions, conversation
+                    flow and configured actions. Businesses can use voice
+                    agents to answer common questions, qualify leads,
+                    schedule appointments and route calls to the appropriate team.
+                </p>
+                <p>
+                    Botphonic provides tools for creating and configuring
+                    AI assistants, defining call scripts, adding actions and
+                    testing the resulting agent.
+                </p>
+                <h3>What you will configure</h3>
+                <ul>
+                    <li>An AI assistant for a selected business use case.</li>
+                    <li>General, voice-related and call-related settings.</li>
+                    <li>A conversation script with a greeting and closing.</li>
+                    <li>Actions that the assistant should perform.</li>
+                    <li>A phone number and a test call.</li>
+                </ul>
+            </section>
+
+            <section class="content-card" id="prerequisites">
+                <h2>2. Before You Begin</h2>
+                <p>
+                    Prepare the information the assistant will need before
+                    starting the configuration process.
+                </p>
+                <table>
+                    <thead>
+                        <tr><th>Requirement</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Botphonic account</td><td>Access the platform and its assistant configuration options.</td></tr>
+                        <tr><td>Business information</td><td>Provide the context required for the assistant.</td></tr>
+                        <tr><td>Call objective</td><td>Define what the assistant should achieve during a call.</td></tr>
+                        <tr><td>Conversation requirements</td><td>Prepare greetings, questions, responses and escalation rules.</td></tr>
+                        <tr><td>Phone number</td><td>Prepare the number or telephony connection required for testing and deployment.</td></tr>
+                    </tbody>
+                </table>
+                <div class="tip">
+                    <strong>Planning tip:</strong> Define the assistant's
+                    purpose before writing its script. A clear objective helps
+                    keep the conversation focused.
+                </div>
+            </section>
+
+            <section class="content-card" id="creation">
+                <h2>3. Create an AI Assistant</h2>
+                <p>
+                    Start by creating an assistant in your Botphonic account.
+                    Follow the options currently available in your dashboard.
+                </p>
+
+                <div class="step">
+                    <span class="step-number">STEP 01</span>
+                    <h3>Sign in to Botphonic</h3>
+                    <p>
+                        Open Botphonic and sign in using your account
+                        credentials. Complete the account setup if you are
+                        accessing the platform for the first time.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">STEP 02</span>
+                    <h3>Open the assistant creation option</h3>
+                    <p>
+                        Locate the assistant creation option in the dashboard
+                        and select it to begin creating an assistant.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">STEP 03</span>
+                    <h3>Choose how to start</h3>
+                    <p>Select the available starting option that suits your requirements:</p>
+                    <ul>
+                        <li><strong>Start from scratch:</strong> Build the assistant configuration yourself.</li>
+                        <li><strong>Use a pre-built template:</strong> Start with an available template suited to your use case.</li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">STEP 04</span>
+                    <h3>Select the assistant type</h3>
+                    <p>
+                        Choose whether the assistant will handle inbound
+                        calls or make outbound calls. Select the option
+                        that matches your business requirement.
+                    </p>
+                </div>
+
+                <div class="tip">
+                    <strong>Example:</strong> A clinic that wants an AI
+                    receptionist to answer patient calls would typically
+                    begin with an inbound calling use case.
+                </div>
+            </section>
+
+            <section class="content-card" id="configuration">
+                <h2>4. Configure the Assistant</h2>
+                <p>
+                    After selecting the assistant, review its configuration
+                    options. Public Botphonic setup material describes
+                    general, voice-related and call-related settings.
+                </p>
+
+                <h3>General settings</h3>
+                <p>
+                    Enter the information required to identify and configure
+                    the assistant. Keep the configuration aligned with its
+                    intended business purpose.
+                </p>
+
+                <h3>Voice settings</h3>
+                <p>
+                    Review the available voice options and select a voice
+                    suitable for the intended audience. Consider clarity,
+                    language and the tone expected during conversations.
+                </p>
+
+                <h3>Call settings</h3>
+                <p>
+                    Review the available call-related settings and configure
+                    them according to the calling requirements. Confirm
+                    how the assistant should handle the conversation and
+                    when a call should be routed or escalated, where supported.
+                </p>
+
+                <div class="warning">
+                    Available configuration fields may depend on the assistant
+                    type, account and current Botphonic version. Follow the
+                    options displayed in your account rather than assuming
+                    every setting is available.
+                </div>
+            </section>
+
+            <section class="content-card" id="script">
+                <h2>5. Create a Call Script</h2>
+                <p>
+                    A call script defines how the assistant should begin
+                    a conversation, collect information, respond to
+                    questions and close the call.
+                </p>
+
+                <h3>Recommended script structure</h3>
+                <table>
+                    <thead>
+                        <tr><th>Stage</th><th>What to define</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Greeting</td><td>Introduce the assistant and business.</td><td>Welcome to ABC Clinic. How may I help you?</td></tr>
+                        <tr><td>Intent identification</td><td>Understand why the caller is contacting the business.</td><td>Are you calling to book an appointment or ask a question?</td></tr>
+                        <tr><td>Information collection</td><td>Ask only for information needed to complete the task.</td><td>May I know your preferred appointment date?</td></tr>
+                        <tr><td>Action</td><td>Perform the configured task or transfer the caller.</td><td>Check availability or route the call as configured.</td></tr>
+                        <tr><td>Closing</td><td>Confirm the outcome and close politely.</td><td>Thank you for calling. Have a good day.</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Writing effective responses</h3>
+                <ul>
+                    <li>Use short, natural sentences that are easy to understand when spoken.</li>
+                    <li>Ask one question at a time where practical.</li>
+                    <li>Define what the assistant should do when it does not understand a response.</li>
+                    <li>Include an appropriate route to human assistance for situations the assistant cannot handle.</li>
+                    <li>Avoid asking callers for unnecessary personal information.</li>
+                </ul>
+            </section>
+
+            <section class="content-card" id="actions">
+                <h2>6. Add Call Actions</h2>
+                <p>
+                    Configure the actions the assistant needs to perform
+                    during or after a conversation. The available actions
+                    depend on the selected setup and integrations.
+                </p>
+                <ul>
+                    <li>Capture caller details when required.</li>
+                    <li>Check availability before confirming an appointment.</li>
+                    <li>Connect the assistant to supported calendar or CRM systems.</li>
+                    <li>Route a caller to a human team member when necessary.</li>
+                    <li>Record the outcome of the conversation where supported.</li>
+                </ul>
+                <div class="tip">
+                    <strong>Configuration tip:</strong> For every action,
+                    define its trigger, required information and expected
+                    outcome. This makes the conversation easier to test.
+                </div>
+            </section>
+
+            <section class="content-card" id="number">
+                <h2>7. Configure the Phone Number</h2>
+                <p>
+                    Review the phone number options available in your account
+                    and follow the platform's instructions to assign or
+                    connect the required number.
+                </p>
+                <ol>
+                    <li>Review the phone number options available in your account.</li>
+                    <li>Follow the platform's instructions to assign or connect the required number.</li>
+                    <li>Check the relevant telephony settings.</li>
+                    <li>Confirm that the number is associated with the intended assistant.</li>
+                </ol>
+                <div class="warning">
+                    Do not assume that every existing phone number can be
+                    connected in the same way. Follow the supported
+                    telephony setup for your account and provider.
+                </div>
+            </section>
+
+            <section class="content-card" id="testing">
+                <h2>8. Test the Assistant</h2>
+                <p>
+                    Test the assistant before making it available to
+                    customers. Review the conversation flow and confirm
+                    that configured actions work as expected.
+                </p>
+
+                <h3>Suggested test scenarios</h3>
+                <table>
+                    <thead>
+                        <tr><th>Test scenario</th><th>Expected result</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Caller asks a common question.</td><td>The assistant provides a relevant response based on its configured information.</td></tr>
+                        <tr><td>Caller requests an appointment.</td><td>The assistant follows the configured appointment workflow.</td></tr>
+                        <tr><td>Caller gives an unclear response.</td><td>The assistant asks for clarification or follows the configured fallback.</td></tr>
+                        <tr><td>Caller requests human assistance.</td><td>The assistant follows the configured hand-off process, where available.</td></tr>
+                        <tr><td>Caller asks something outside the assistant's scope.</td><td>The assistant follows the configured fallback instead of inventing an answer.</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Review the test results</h3>
+                <ul>
+                    <li>Check whether the greeting is clear and appropriate.</li>
+                    <li>Confirm that the assistant follows the intended conversation flow.</li>
+                    <li>Check whether configured actions produce the expected results.</li>
+                    <li>Identify incorrect, incomplete or confusing responses.</li>
+                    <li>Update the script or settings and test again.</li>
+                </ul>
+            </section>
+
+            <section class="content-card" id="troubleshooting">
+                <h2>9. Troubleshooting</h2>
+                <p>
+                    Use these checks when the assistant does not behave
+                    as expected during testing.
+                </p>
+                <table>
+                    <thead>
+                        <tr><th>Issue</th><th>What to check</th><th>Recommended action</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Assistant gives an unclear response.</td>
+                            <td>Review the script and information supplied to the assistant.</td>
+                            <td>Rewrite ambiguous instructions and repeat the test.</td>
+                        </tr>
+                        <tr>
+                            <td>Assistant does not follow the expected flow.</td>
+                            <td>Review the conversation instructions and configured actions.</td>
+                            <td>Check the relevant conditions and test the affected scenario again.</td>
+                        </tr>
+                        <tr>
+                            <td>Expected action is not completed.</td>
+                            <td>Review the action configuration and connected service.</td>
+                            <td>Check required inputs, permissions and integration settings.</td>
+                        </tr>
+                        <tr>
+                            <td>Call does not connect as expected.</td>
+                            <td>Review the assigned number and telephony configuration.</td>
+                            <td>Check the number setup and contact the provider if the issue continues.</td>
+                        </tr>
+                        <tr>
+                            <td>Assistant cannot handle an unusual request.</td>
+                            <td>Review fallback and escalation instructions.</td>
+                            <td>Add an appropriate response or human hand-off path.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="content-card" id="checklist">
+                <h2>10. Pre-launch Checklist</h2>
+                <p>Complete this review before using the assistant with actual callers.</p>
+                <ul>
+                    <li>Assistant type matches the intended calling requirement.</li>
+                    <li>General, voice and call settings have been reviewed.</li>
+                    <li>Greeting and conversation script have been tested.</li>
+                    <li>Required call actions have been configured.</li>
+                    <li>Phone number and telephony connection have been checked.</li>
+                    <li>Fallback and human hand-off behaviour have been reviewed.</li>
+                    <li>Test scenarios have been completed successfully.</li>
+                    <li>Issues found during testing have been addressed.</li>
+                </ul>
+                <div class="tip">
+                    <strong>Final recommendation:</strong> Keep a record of
+                    test scenarios and their results. This helps the team
+                    review configuration changes and repeat important checks.
+                </div>
+            </section>
+
+            <section class="content-card" id="references">
+                <h2>11. References</h2>
+                <p>
+                    Consult the following Botphonic resources for current
+                    product information and setup instructions:
+                </p>
+                <ul>
+                    <li><a href="https://botphonic.ai/" target="_blank" rel="noopener noreferrer">Botphonic Official Website</a></li>
+                    <li><a href="https://docs.botphonic.ai/" target="_blank" rel="noopener noreferrer">Botphonic Documentation</a></li>
+                </ul>
+                <p>
+                    Product names and platform references belong to their
+                    respective owners. This is an independent portfolio
+                    demonstration and is not affiliated with or endorsed
+                    by Botphonic.
+                </p>
+            </section>
+
+        </div>
+    </div>
+</main>
+
+<footer>
+    © 2026 RITESH BHARATI. All rights reserved.
+</footer>
+
+</body>
+</html>
