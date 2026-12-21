@@ -4,10 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ritesh Bharati - Technical Writer creating software documentation and product content for enterprise SaaS and AI products.">
   <title>RITESH BHARATI | Technical Writer</title>
+  <meta name="description" content="Ritesh Bharati - Technical Writer with 4 years of experience in software documentation, enterprise SaaS and AI product content.">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
     * {
@@ -16,279 +20,232 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behaviour: smooth;
+    }
+
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f5f8fc;
-      color: #263449;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #26364a;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
     }
 
     /* Navigation */
-    nav {
+
+    .navbar {
       width: 100%;
-      padding: 22px 8%;
+      padding: 20px 8%;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e8edf3;
       background: #ffffff;
-      border-bottom: 1px solid #e7edf5;
-      box-shadow: 0 2px 12px rgba(23, 43, 77, 0.04);
-      position: relative;
-      z-index: 10;
     }
 
-    .nav-name {
-      font-size: 21px;
-      font-weight: 700;
-      color: #172b4d;
-      text-decoration: none;
-      letter-spacing: 0.7px;
+    .logo {
+      color: #102b49;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
       white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      flex-wrap: wrap;
+      gap: 27px;
+      list-style: none;
     }
 
     .nav-links a {
-      display: inline-block;
-      color: #35445a;
-      text-decoration: none;
       font-size: 15px;
       font-weight: 700;
-      cursor: pointer;
-      position: relative;
-      z-index: 11;
-      transition: color 0.2s ease;
+      color: #26364a;
+      transition: color 0.3s ease;
     }
 
     .nav-links a:hover {
-      color: #2878c8;
+      color: #4382c2;
     }
 
-    /* Main section */
-    main {
-      flex: 1;
+    /* Main Profile Section */
+
+    .main-section {
+      min-height: calc(100vh - 145px);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: 65px 20px;
       text-align: center;
-      padding: 75px 20px 85px;
-      position: relative;
-      overflow: hidden;
     }
 
-    main::before {
-      content: "";
-      position: absolute;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      background: #e8f1fc;
-      top: 40px;
-      left: -250px;
-      pointer-events: none;
-    }
-
-    main::after {
-      content: "";
-      position: absolute;
-      width: 350px;
-      height: 350px;
-      border-radius: 50%;
-      background: #eaf2fb;
-      bottom: 10px;
-      right: -210px;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .profile-container {
+      width: 100%;
       max-width: 760px;
+      margin: 0 auto;
     }
 
     .profile-photo {
-      width: 185px;
-      height: 185px;
+      width: 175px;
+      height: 175px;
       border-radius: 50%;
       object-fit: contain;
       object-position: center;
-      background: #ffffff;
-      border: 6px solid #ffffff;
-      outline: 2px solid #d7e5f5;
-      box-shadow: 0 8px 28px rgba(23, 43, 77, 0.12);
-      margin-bottom: 30px;
+      border: 5px solid #edf3f9;
+      background: #f4f7fa;
+      margin-bottom: 25px;
     }
 
-    h1 {
-      font-size: 39px;
-      color: #172b4d;
-      margin-bottom: 16px;
-      letter-spacing: 1.2px;
-      font-weight: 700;
+    .profile-container h1 {
+      color: #102b49;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 13px;
     }
 
     .tagline {
       max-width: 650px;
-      font-size: 18px;
+      margin: 0 auto;
+      color: #52647a;
+      font-size: 17px;
       line-height: 1.8;
-      color: #58677c;
-      margin-bottom: 28px;
+      font-weight: 500;
     }
 
-    /* Social links */
+    /* Social Links */
+
     .social-links {
       display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 18px;
-      margin-bottom: 38px;
+      align-items: center;
+      gap: 25px;
+      margin: 28px 0 32px;
     }
 
     .social-links a {
-      width: 45px;
-      height: 45px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid #dce6f2;
-      color: #172b4d;
-      font-size: 20px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      box-shadow: 0 3px 10px rgba(23, 43, 77, 0.05);
+      color: #193d61;
+      font-size: 23px;
+      transition: transform 0.3s ease, color 0.3s ease;
     }
 
     .social-links a:hover {
-      background: #172b4d;
-      color: #ffffff;
+      color: #4382c2;
       transform: translateY(-3px);
     }
 
-    /* Quick links */
+    /* Quick Links */
+
     .quick-links {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 15px;
       flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
     }
 
     .quick-links a {
-      display: inline-block;
-      padding: 13px 23px;
-      border: 1px solid #172b4d;
-      border-radius: 6px;
-      background: #ffffff;
-      color: #172b4d;
-      text-decoration: none;
-      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 21px;
+      border: 1px solid #dce6f0;
+      border-radius: 7px;
+      background: #f7f9fc;
+      color: #193d61;
+      font-size: 14px;
       font-weight: 700;
-      cursor: pointer;
-      position: relative;
-      z-index: 5;
-      transition: all 0.25s ease;
+      transition: all 0.3s ease;
     }
 
     .quick-links a:hover {
-      background: #172b4d;
+      background: #102b49;
       color: #ffffff;
-      box-shadow: 0 5px 14px rgba(23, 43, 77, 0.15);
+      border-color: #102b49;
       transform: translateY(-2px);
     }
 
     /* Footer */
+
     footer {
+      padding: 20px;
       text-align: center;
-      padding: 22px 15px;
-      background: #ffffff;
-      border-top: 1px solid #e7edf5;
-      color: #68768a;
-      font-size: 13px;
-      letter-spacing: 0.6px;
+      border-top: 1px solid #e8edf3;
+      color: #718096;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
     }
 
-    /* Tablet */
-    @media (max-width: 900px) {
-      nav {
+    /* Responsive Design */
+
+    @media (max-width: 850px) {
+      .navbar {
+        padding: 18px 5%;
         flex-direction: column;
-        gap: 22px;
+        gap: 17px;
       }
 
       .nav-links {
         justify-content: center;
-        gap: 20px;
+        flex-wrap: wrap;
+        gap: 15px 22px;
       }
     }
 
-    /* Mobile */
     @media (max-width: 600px) {
-      nav {
-        padding: 20px 5%;
+      .navbar {
+        padding: 17px 15px;
       }
 
-      .nav-name {
-        font-size: 19px;
+      .logo {
+        font-size: 17px;
       }
 
       .nav-links {
-        gap: 15px;
+        gap: 12px 17px;
       }
 
       .nav-links a {
-        font-size: 14px;
+        font-size: 13px;
       }
 
-      main {
-        padding: 60px 20px 70px;
+      .main-section {
+        min-height: auto;
+        padding: 55px 18px 65px;
       }
 
       .profile-photo {
-        width: 155px;
-        height: 155px;
+        width: 150px;
+        height: 150px;
       }
 
-      h1 {
-        font-size: 29px;
+      .profile-container h1 {
+        font-size: 27px;
       }
 
       .tagline {
-        font-size: 16px;
-        line-height: 1.7;
+        font-size: 15px;
       }
 
       .quick-links {
-        gap: 11px;
+        gap: 10px;
       }
 
       .quick-links a {
-        padding: 11px 16px;
-        font-size: 14px;
+        padding: 11px 15px;
+        font-size: 13px;
       }
 
-      main::before {
-        width: 250px;
-        height: 250px;
-        left: -180px;
-      }
-
-      main::after {
-        width: 220px;
-        height: 220px;
-        right: -160px;
+      footer {
+        font-size: 10px;
       }
     }
   </style>
@@ -296,23 +253,29 @@
 
 <body>
 
-  <nav>
-    <a href="./index.html" class="nav-name">RITESH BHARATI</a>
+  <header class="navbar">
+    <a href="./index.html" class="logo">RITESH BHARATI</a>
 
-    <div class="nav-links">
-      <a href="./index.html">Home</a>
-      <a href="./samples.html">Samples</a>
-      <a href="./index.html#api-docs">API Docs</a>
-      <a href="./resume.html">Resume</a>
-      <a href="./about.html">About</a>
-      <a href="./index.html#blogs">Blogs</a>
-    </div>
-  </nav>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./samples.html">Samples</a></li>
+        <li><a href="./index.html#api-docs">API Docs</a></li>
+        <li><a href="./resume.html">Resume</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./index.html#blogs">Blogs</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <main>
-    <div class="hero-content">
+  <main class="main-section">
+    <div class="profile-container">
 
-      <img class="profile-photo" src="./photo.png" alt="RITESH BHARATI">
+      <img
+        class="profile-photo"
+        src="./photo.png"
+        alt="RITESH BHARATI"
+      >
 
       <h1>RITESH BHARATI</h1>
 
@@ -321,24 +284,31 @@
       </p>
 
       <div class="social-links">
-        <a href="https://www.linkedin.com/in/ritesh-bharati-8a130826b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <i class="fab fa-linkedin-in"></i>
+        <a href="https://www.linkedin.com/in/ritesh-bharati-8a130826b/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LinkedIn">
+          <i class="fab fa-linkedin"></i>
         </a>
 
-        <a href="https://github.com/pearldesai2000-arch" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <a href="https://github.com/pearldesai2000-arch"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="GitHub">
           <i class="fab fa-github"></i>
         </a>
 
-        <a href="mailto:riteshbharati1999@gmail.com" aria-label="Email">
+        <a href="mailto:riteshbharati1999@gmail.com"
+           aria-label="Email">
           <i class="fas fa-envelope"></i>
         </a>
       </div>
 
       <div class="quick-links">
         <a href="./resume.html">📄 View Resume</a>
-        <a href="./about.html">👤 About Me</a>
         <a href="./samples.html">📁 Samples</a>
         <a href="./index.html#blogs">✍️ Blogs</a>
+        <a href="./about.html">👤 About Me</a>
       </div>
 
     </div>
