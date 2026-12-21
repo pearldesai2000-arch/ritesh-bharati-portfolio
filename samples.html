@@ -1,1 +1,1238 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writing Samples | Ritesh Bharati</title>
+  <meta name="description" content="Explore technical writing demonstration samples by Ritesh Bharati, including software user guides, product documentation, technical manuals, release notes and troubleshooting guides.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #26364a;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navigation */
+
+    .navbar {
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e8edf3;
+      background: #ffffff;
+    }
+
+    .logo {
+      color: #102b49;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 700;
+      color: #26364a;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #4382c2;
+    }
+
+    /* Page Introduction */
+
+    .page-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 65px 25px 80px;
+    }
+
+    .eyebrow {
+      color: #4382c2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .page-heading {
+      color: #102b49;
+      font-size: 38px;
+      font-weight: 800;
+      margin-bottom: 17px;
+    }
+
+    .intro {
+      max-width: 790px;
+      color: #52647a;
+      font-size: 16px;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .sample-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 850px;
+      padding: 15px 18px;
+      margin: 25px 0 42px;
+      background: #f4f8fc;
+      border-left: 3px solid #4382c2;
+      border-radius: 4px;
+      color: #52647a;
+      font-size: 13px;
+    }
+
+    .sample-note i {
+      color: #4382c2;
+      margin-top: 3px;
+    }
+
+    .sample-note strong {
+      color: #193d61;
+    }
+
+    /* Sample Grid */
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .sample-card {
+      border: 1px solid #e3eaf1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sample-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(16, 43, 73, 0.09);
+    }
+
+    /* Visual Document Previews */
+
+    .preview {
+      height: 255px;
+      padding: 25px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .document {
+      width: 100%;
+      max-width: 390px;
+      min-height: 205px;
+      padding: 20px;
+      background: #ffffff;
+      border: 1px solid #dce5ee;
+      border-radius: 5px;
+      box-shadow: 0 5px 18px rgba(16, 43, 73, 0.08);
+    }
+
+    .doc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e8edf3;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .doc-brand {
+      font-size: 11px;
+      font-weight: 800;
+      color: #193d61;
+      letter-spacing: 0.5px;
+    }
+
+    .doc-label {
+      font-size: 8px;
+      font-weight: 700;
+      color: #4382c2;
+      background: #edf4fb;
+      padding: 4px 7px;
+      border-radius: 3px;
+    }
+
+    .doc-title {
+      font-size: 16px;
+      line-height: 1.35;
+      color: #102b49;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .doc-subtitle {
+      font-size: 9px;
+      color: #718096;
+      margin-bottom: 14px;
+    }
+
+    .doc-heading {
+      font-size: 10px;
+      font-weight: 800;
+      color: #193d61;
+      margin: 11px 0 5px;
+    }
+
+    .doc-line {
+      height: 5px;
+      background: #e7edf3;
+      border-radius: 4px;
+      margin: 6px 0;
+    }
+
+    .doc-line.short {
+      width: 55%;
+    }
+
+    .doc-line.medium {
+      width: 75%;
+    }
+
+    .doc-line.long {
+      width: 95%;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 9px 0;
+    }
+
+    .step-number {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #193d61;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 9px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      flex: 1;
+    }
+
+    /* Product Preview */
+
+    .feature-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .feature-menu {
+      border-right: 1px solid #e8edf3;
+      padding-right: 9px;
+    }
+
+    .feature-item {
+      font-size: 8px;
+      padding: 6px;
+      margin-bottom: 5px;
+      color: #52647a;
+      border-radius: 3px;
+    }
+
+    .feature-item.selected {
+      background: #edf4fb;
+      color: #193d61;
+      font-weight: 700;
+    }
+
+    .feature-panel {
+      background: #f6f8fb;
+      border-radius: 4px;
+      padding: 10px;
+    }
+
+    .feature-panel h4 {
+      font-size: 10px;
+      color: #193d61;
+      margin-bottom: 8px;
+    }
+
+    .feature-panel p {
+      font-size: 8px;
+      color: #718096;
+      line-height: 1.6;
+    }
+
+    /* Technical Manual Preview */
+
+    .system-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .diagram-box {
+      min-width: 72px;
+      padding: 10px 5px;
+      border: 1px solid #b8cce0;
+      background: #f2f7fc;
+      color: #193d61;
+      border-radius: 4px;
+      font-size: 8px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .diagram-arrow {
+      color: #4382c2;
+      font-size: 13px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8px;
+      margin-top: 12px;
+    }
+
+    .spec-table td {
+      padding: 6px;
+      border: 1px solid #e5ebf1;
+      color: #52647a;
+    }
+
+    .spec-table td:first-child {
+      font-weight: 700;
+      color: #193d61;
+      background: #f6f8fb;
+    }
+
+    /* Release Notes Preview */
+
+    .version-tag {
+      display: inline-block;
+      background: #edf4fb;
+      color: #193d61;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 3px;
+      margin-bottom: 12px;
+    }
+
+    .release-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .release-item i {
+      font-size: 9px;
+      margin-top: 4px;
+      color: #4382c2;
+    }
+
+    .release-item strong {
+      display: block;
+      font-size: 9px;
+      color: #193d61;
+    }
+
+    .release-item span {
+      display: block;
+      font-size: 8px;
+      color: #718096;
+    }
+
+    /* Troubleshooting Preview */
+
+    .issue-box {
+      border: 1px solid #dce5ee;
+      border-radius: 4px;
+      padding: 9px;
+      margin: 10px 0;
+      background: #f8fafc;
+    }
+
+    .issue-box strong {
+      display: block;
+      font-size: 9px;
+      color: #193d61;
+      margin-bottom: 4px;
+    }
+
+    .issue-box span {
+      font-size: 8px;
+      color: #718096;
+    }
+
+    .solution-box {
+      background: #edf4fb;
+      border-left: 3px solid #4382c2;
+      padding: 10px;
+      margin-top: 12px;
+      font-size: 8px;
+      color: #193d61;
+    }
+
+    /* Card Content */
+
+    .card-content {
+      padding: 24px;
+    }
+
+    .category {
+      color: #4382c2;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .card-content h2 {
+      color: #102b49;
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .card-description {
+      color: #617186;
+      font-size: 13px;
+      line-height: 1.8;
+      min-height: 70px;
+      margin-bottom: 16px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .skills span {
+      background: #f1f5f9;
+      color: #52647a;
+      padding: 5px 9px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* Expandable Samples */
+
+    details.sample-details {
+      border-top: 1px solid #e8edf3;
+      padding-top: 15px;
+    }
+
+    details.sample-details summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      color: #193d61;
+      font-size: 13px;
+      font-weight: 800;
+      list-style: none;
+    }
+
+    details.sample-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.sample-details summary i {
+      font-size: 11px;
+      transition: transform 0.2s ease;
+    }
+
+    details.sample-details[open] summary i {
+      transform: rotate(90deg);
+    }
+
+    .sample-body {
+      padding-top: 20px;
+      color: #52647a;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .sample-body h3 {
+      color: #193d61;
+      font-size: 15px;
+      margin: 17px 0 7px;
+    }
+
+    .sample-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .sample-body p {
+      margin-bottom: 10px;
+    }
+
+    .sample-body ol,
+    .sample-body ul {
+      padding-left: 20px;
+      margin: 8px 0 14px;
+    }
+
+    .sample-body li {
+      margin-bottom: 6px;
+    }
+
+    .sample-body code {
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 3px;
+      color: #193d61;
+      font-size: 12px;
+    }
+
+    .sample-callout {
+      background: #f4f8fc;
+      border-left: 3px solid #4382c2;
+      padding: 12px 14px;
+      margin: 14px 0;
+      color: #52647a;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      border-top: 1px solid #e8edf3;
+      color: #718096;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 850px) {
+      .navbar {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 17px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px 22px;
+      }
+
+      .sample-grid {
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .page-container {
+        padding: 45px 17px 60px;
+      }
+
+      .page-heading {
+        font-size: 30px;
+      }
+
+      .intro {
+        font-size: 14px;
+      }
+
+      .sample-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .preview {
+        height: 230px;
+        padding: 18px;
+      }
+
+      .card-content {
+        padding: 20px;
+      }
+
+      .card-description {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 17px 15px;
+      }
+
+      .logo {
+        font-size: 17px;
+      }
+
+      .nav-links {
+        gap: 12px 17px;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="./index.html" class="logo">RITESH BHARATI</a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./samples.html" class="active">Samples</a></li>
+        <li><a href="./index.html#api-docs">API Docs</a></li>
+        <li><a href="./resume.html">Resume</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./index.html#blogs">Blogs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-container">
+
+    <p class="eyebrow">Selected Writing Work</p>
+
+    <h1 class="page-heading">Writing Samples</h1>
+
+    <p class="intro">
+      A selection of technical writing examples demonstrating how I organise
+      information, explain software functionality and create documentation
+      that helps users understand and work with technical products.
+    </p>
+
+    <div class="sample-note">
+      <i class="fas fa-circle-info"></i>
+      <p>
+        <strong>About these samples:</strong>
+        The examples below are independently created demonstrations using a
+        fictional software product. They are intended to showcase my
+        documentation approach and writing skills.
+      </p>
+    </div>
+
+    <section class="sample-grid">
+
+      <!-- Sample 1: Software User Guide -->
+
+      <article class="sample-card">
+
+        <div class="preview">
+          <div class="document">
+            <div class="doc-top">
+              <span class="doc-brand">NEXADESK</span>
+              <span class="doc-label">USER GUIDE</span>
+            </div>
+
+            <h3 class="doc-title">Getting Started with Your Workspace</h3>
+            <p class="doc-subtitle">Workspace setup and team administration</p>
+
+            <p class="doc-heading">Set Up Your Workspace</p>
+
+            <div class="step-row">
+              <span class="step-number">1</span>
+              <div class="step-text">
+                <div class="doc-line long"></div>
+                <div class="doc-line medium"></div>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <span class="step-number">2</span>
+              <div class="step-text">
+                <div class="doc-line long"></div>
+                <div class="doc-line short"></div>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <span class="step-number">3</span>
+              <div class="step-text">
+                <div class="doc-line medium"></div>
+                <div class="doc-line short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <p class="category">01 / User Documentation</p>
+          <h2>Software User Guide</h2>
+
+          <p class="card-description">
+            A practical guide explaining how users can create a workspace,
+            configure basic settings and invite team members. Demonstrates
+            task-based instructions and clear step-by-step procedures.
+          </p>
+
+          <div class="skills">
+            <span>User Instructions</span>
+            <span>Step-by-step Procedures</span>
+            <span>Task-based Writing</span>
+          </div>
+
+          <details class="sample-details">
+            <summary>
+              <i class="fas fa-chevron-right"></i>
+              View Sample
+            </summary>
+
+            <div class="sample-body">
+              <h3>Getting Started with Your Workspace</h3>
+
+              <p>
+                This guide explains how to configure a new NexaDesk workspace
+                and invite team members. Complete the initial setup before
+                adding users.
+              </p>
+
+              <h3>1. Create Your Workspace</h3>
+
+              <ol>
+                <li>Sign in to your NexaDesk account.</li>
+                <li>Open the workspace menu.</li>
+                <li>Select <strong>Create Workspace</strong>.</li>
+                <li>Enter a workspace name and select Create.</li>
+              </ol>
+
+              <div class="sample-callout">
+                <strong>Note:</strong> Choose a name that helps team members
+                identify the workspace.
+              </div>
+
+              <h3>2. Configure Workspace Settings</h3>
+
+              <ol>
+                <li>Open Workspace Settings.</li>
+                <li>Review the available configuration options.</li>
+                <li>Update the required settings.</li>
+                <li>Select Save Changes.</li>
+              </ol>
+
+              <h3>3. Invite Team Members</h3>
+
+              <ol>
+                <li>Open the Members section.</li>
+                <li>Select Invite Member.</li>
+                <li>Enter the member's email address.</li>
+                <li>Choose the appropriate role.</li>
+                <li>Select Send Invitation.</li>
+              </ol>
+
+              <p>
+                The invited member can use the invitation link to access
+                the workspace.
+              </p>
+            </div>
+          </details>
+        </div>
+
+      </article>
+
+      <!-- Sample 2: Product Documentation -->
+
+      <article class="sample-card">
+
+        <div class="preview">
+          <div class="document">
+            <div class="doc-top">
+              <span class="doc-brand">NEXADESK</span>
+              <span class="doc-label">PRODUCT GUIDE</span>
+            </div>
+
+            <h3 class="doc-title">User Roles and Permissions</h3>
+            <p class="doc-subtitle">Understanding access levels</p>
+
+            <div class="feature-layout">
+              <div class="feature-menu">
+                <div class="feature-item selected">Administrator</div>
+                <div class="feature-item">Manager</div>
+                <div class="feature-item">Standard User</div>
+              </div>
+
+              <div class="feature-panel">
+                <h4>Administrator</h4>
+                <p>
+                  Manage workspace settings, users and access permissions.
+                </p>
+                <div class="doc-line long" style="margin-top: 12px;"></div>
+                <div class="doc-line medium"></div>
+                <div class="doc-line short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <p class="category">02 / Product Documentation</p>
+          <h2>Product Feature Documentation</h2>
+
+          <p class="card-description">
+            Explains a software feature, its purpose, available options
+            and user permissions. Demonstrates how to break down product
+            functionality into structured, easy-to-follow information.
+          </p>
+
+          <div class="skills">
+            <span>Feature Explanation</span>
+            <span>Product Workflows</span>
+            <span>Functional Documentation</span>
+          </div>
+
+          <details class="sample-details">
+            <summary>
+              <i class="fas fa-chevron-right"></i>
+              View Sample
+            </summary>
+
+            <div class="sample-body">
+              <h3>User Roles and Permissions</h3>
+
+              <p>
+                NexaDesk uses role-based access to control which workspace
+                features members can use. Assign a role according to the
+                responsibilities of each member.
+              </p>
+
+              <h3>Available Roles</h3>
+
+              <ul>
+                <li>
+                  <strong>Administrator:</strong> Can manage workspace
+                  settings, invite members and update permissions.
+                </li>
+                <li>
+                  <strong>Manager:</strong> Can manage assigned team activities
+                  and view workspace information.
+                </li>
+                <li>
+                  <strong>Standard User:</strong> Can access assigned workspace
+                  features and perform permitted tasks.
+                </li>
+              </ul>
+
+              <h3>Change a Member's Role</h3>
+
+              <ol>
+                <li>Open Workspace Settings.</li>
+                <li>Select Members.</li>
+                <li>Find the member whose role you want to change.</li>
+                <li>Open the role selector.</li>
+                <li>Choose the required role and save the change.</li>
+              </ol>
+
+              <div class="sample-callout">
+                <strong>Important:</strong> Available actions depend on the
+                permissions assigned to the selected role.
+              </div>
+            </div>
+          </details>
+        </div>
+
+      </article>
+
+      <!-- Sample 3: Technical Manual -->
+
+      <article class="sample-card">
+
+        <div class="preview">
+          <div class="document">
+            <div class="doc-top">
+              <span class="doc-brand">NEXADESK</span>
+              <span class="doc-label">TECHNICAL MANUAL</span>
+            </div>
+
+            <h3 class="doc-title">Application Deployment Overview</h3>
+            <p class="doc-subtitle">Illustrative system configuration</p>
+
+            <div class="system-diagram">
+              <div class="diagram-box">User</div>
+              <i class="fas fa-arrow-right diagram-arrow"></i>
+              <div class="diagram-box">Web App</div>
+              <i class="fas fa-arrow-right diagram-arrow"></i>
+              <div class="diagram-box">Service</div>
+            </div>
+
+            <table class="spec-table">
+              <tr>
+                <td>Component</td>
+                <td>Purpose</td>
+              </tr>
+              <tr>
+                <td>Web App</td>
+                <td>User interface</td>
+              </tr>
+              <tr>
+                <td>Service</td>
+                <td>Application logic</td>
+              </tr>
+              <tr>
+                <td>Database</td>
+                <td>Data storage</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <p class="category">03 / Technical Documentation</p>
+          <h2>Technical Manual</h2>
+
+          <p class="card-description">
+            Demonstrates how technical information can be organised into
+            system components, configuration requirements and deployment
+            procedures, supported by a simple architecture diagram.
+          </p>
+
+          <div class="skills">
+            <span>Technical Procedures</span>
+            <span>System Components</span>
+            <span>Technical Diagrams</span>
+          </div>
+
+          <details class="sample-details">
+            <summary>
+              <i class="fas fa-chevron-right"></i>
+              View Sample
+            </summary>
+
+            <div class="sample-body">
+              <h3>Application Deployment Overview</h3>
+
+              <p>
+                This illustrative manual describes the main components
+                involved in deploying a web-based application. It explains
+                their roles and the general configuration sequence.
+              </p>
+
+              <h3>1. System Components</h3>
+
+              <ul>
+                <li>
+                  <strong>Web Application:</strong> Provides the interface
+                  through which users access the application.
+                </li>
+                <li>
+                  <strong>Application Service:</strong> Processes application
+                  requests and executes business logic.
+                </li>
+                <li>
+                  <strong>Database:</strong> Stores application data.
+                </li>
+              </ul>
+
+              <h3>2. Pre-deployment Checks</h3>
+
+              <ol>
+                <li>Review the deployment requirements.</li>
+                <li>Confirm that the required environment is available.</li>
+                <li>Verify application configuration values.</li>
+                <li>Check database connectivity.</li>
+                <li>Confirm that the deployment package is available.</li>
+              </ol>
+
+              <h3>3. Deployment Sequence</h3>
+
+              <ol>
+                <li>Prepare the target environment.</li>
+                <li>Apply the required configuration.</li>
+                <li>Deploy the application package.</li>
+                <li>Verify application and database connectivity.</li>
+                <li>Perform the required functional checks.</li>
+              </ol>
+
+              <div class="sample-callout">
+                <strong>Note:</strong> Actual deployment commands,
+                infrastructure requirements and configuration values must
+                be defined for the target application and environment.
+              </div>
+            </div>
+          </details>
+        </div>
+
+      </article>
+
+      <!-- Sample 4: Release Notes -->
+
+      <article class="sample-card">
+
+        <div class="preview">
+          <div class="document">
+            <div class="doc-top">
+              <span class="doc-brand">NEXADESK</span>
+              <span class="doc-label">RELEASE NOTES</span>
+            </div>
+
+            <h3 class="doc-title">Product Update</h3>
+            <p class="doc-subtitle">Illustrative release announcement</p>
+
+            <span class="version-tag">Version 2.4.0</span>
+
+            <div class="release-item">
+              <i class="fas fa-plus-circle"></i>
+              <div>
+                <strong>New Features</strong>
+                <span>Updated workspace invitation options</span>
+              </div>
+            </div>
+
+            <div class="release-item">
+              <i class="fas fa-wand-magic-sparkles"></i>
+              <div>
+                <strong>Improvements</strong>
+                <span>Clearer member management controls</span>
+              </div>
+            </div>
+
+            <div class="release-item">
+              <i class="fas fa-bug"></i>
+              <div>
+                <strong>Bug Fixes</strong>
+                <span>Corrected an illustrative display issue</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <p class="category">04 / Product Updates</p>
+          <h2>Software Release Notes</h2>
+
+          <p class="card-description">
+            A structured release note example covering new features,
+            improvements and resolved issues. Demonstrates concise update
+            writing and clear communication of product changes.
+          </p>
+
+          <div class="skills">
+            <span>Release Documentation</span>
+            <span>Feature Updates</span>
+            <span>Bug Fixes</span>
+          </div>
+
+          <details class="sample-details">
+            <summary>
+              <i class="fas fa-chevron-right"></i>
+              View Sample
+            </summary>
+
+            <div class="sample-body">
+              <h3>NexaDesk – Version 2.4.0</h3>
+
+              <p>
+                This illustrative release introduces changes to workspace
+                administration and member management.
+              </p>
+
+              <h3>New Features</h3>
+
+              <ul>
+                <li>
+                  <strong>Invitation options:</strong> Workspace
+                  administrators can review invitation details before
+                  sending an invitation.
+                </li>
+              </ul>
+
+              <h3>Improvements</h3>
+
+              <ul>
+                <li>
+                  <strong>Member management:</strong> Role information is
+                  presented more clearly in the member list.
+                </li>
+                <li>
+                  <strong>Workspace settings:</strong> Configuration options
+                  are organised into clearer sections.
+                </li>
+              </ul>
+
+              <h3>Bug Fixes</h3>
+
+              <ul>
+                <li>
+                  Corrected an illustrative issue in the member list display.
+                </li>
+                <li>
+                  Improved the validation message shown when a required
+                  workspace field is left empty.
+                </li>
+              </ul>
+
+              <div class="sample-callout">
+                <strong>Note:</strong> This is a demonstration release note.
+                The described changes are illustrative and are not claims
+                about an actual software release.
+              </div>
+            </div>
+          </details>
+        </div>
+
+      </article>
+
+      <!-- Sample 5: Troubleshooting Guide -->
+
+      <article class="sample-card">
+
+        <div class="preview">
+          <div class="document">
+            <div class="doc-top">
+              <span class="doc-brand">NEXADESK</span>
+              <span class="doc-label">TROUBLESHOOTING</span>
+            </div>
+
+            <h3 class="doc-title">Unable to Sign In?</h3>
+            <p class="doc-subtitle">Common login issues and solutions</p>
+
+            <div class="issue-box">
+              <strong>Problem</strong>
+              <span>The sign-in page does not accept your credentials.</span>
+            </div>
+
+            <div class="issue-box">
+              <strong>Possible Cause</strong>
+              <span>Incorrect password or an expired session.</span>
+            </div>
+
+            <div class="solution-box">
+              <strong>Recommended Action</strong><br>
+              Check your email address and reset your password if required.
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <p class="category">05 / Support Documentation</p>
+          <h2>Troubleshooting Guide</h2>
+
+          <p class="card-description">
+            A problem-oriented guide that helps users identify common
+            sign-in issues, understand possible causes and follow
+            appropriate resolution steps.
+          </p>
+
+          <div class="skills">
+            <span>Problem Resolution</span>
+            <span>Diagnostic Steps</span>
+            <span>User Support</span>
+          </div>
+
+          <details class="sample-details">
+            <summary>
+              <i class="fas fa-chevron-right"></i>
+              View Sample
+            </summary>
+
+            <div class="sample-body">
+              <h3>Issue: Unable to Sign In</h3>
+
+              <p>
+                Use the following checks if you cannot access your NexaDesk
+                account.
+              </p>
+
+              <h3>Possible Causes</h3>
+
+              <ul>
+                <li>The email address or password is incorrect.</li>
+                <li>The password needs to be reset.</li>
+                <li>The current browser session has expired.</li>
+                <li>The account may require administrator assistance.</li>
+              </ul>
+
+              <h3>Resolution Steps</h3>
+
+              <ol>
+                <li>Check that you entered the correct email address.</li>
+                <li>Verify that Caps Lock is not enabled.</li>
+                <li>Select Forgot Password if you cannot remember your password.</li>
+                <li>Follow the password reset instructions.</li>
+                <li>Return to the sign-in page and try again.</li>
+              </ol>
+
+              <h3>When the Issue Continues</h3>
+
+              <p>
+                If you still cannot sign in after completing these steps,
+                contact your workspace administrator. Provide the error
+                message displayed on the screen and the steps you have
+                already tried.
+              </p>
+
+              <div class="sample-callout">
+                <strong>Security reminder:</strong> Never share your password
+                or password reset link with another person.
+              </div>
+            </div>
+          </details>
+        </div>
+
+      </article>
+
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 RITESH BHARATI. All rights reserved.
+  </footer>
+
+</body>
+</html>
