@@ -2,1267 +2,1361 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Voice Agent Configuration Guide | Ritesh Bharati</title>
-<meta name="description" content="A technical writing demonstration covering the planning, configuration, testing and maintenance of an AI voice agent using Botphonic.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --navy: #173653;
-    --blue: #286b9f;
-    --text: #303b46;
-    --muted: #687785;
-    --border: #dce3e9;
-    --light: #f4f7f9;
-    --pale-blue: #edf4f9;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behaviour: smooth;
-    scroll-padding-top: 25px;
-}
-
-body {
-    background: #ffffff;
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-/* Portfolio navigation */
-
-.site-nav {
-    min-height: 68px;
-    padding: 15px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    border-bottom: 1px solid var(--border);
-    background: #ffffff;
-}
-
-.brand {
-    color: var(--navy);
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: .5px;
-    text-decoration: none;
-}
-
-.nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 23px;
-}
-
-.nav-links a {
-    color: #435363;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--blue);
-}
-
-/* Document header */
-
-.document {
-    max-width: 1050px;
-    margin: 0 auto;
-    padding: 58px 35px 90px;
-}
-
-.breadcrumb {
-    margin-bottom: 24px;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.breadcrumb a {
-    color: var(--blue);
-    text-decoration: none;
-}
-
-.document-label {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-}
-
-h1, h2, h3, h4 {
-    color: var(--navy);
-    line-height: 1.35;
-}
-
-h1 {
-    max-width: 850px;
-    font-size: clamp(32px, 5vw, 46px);
-    letter-spacing: -1.3px;
-    margin-bottom: 16px;
-}
-
-.subtitle {
-    max-width: 790px;
-    color: #617181;
-    font-size: 17px;
-    line-height: 1.7;
-}
-
-.document-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    padding: 21px 0;
-    margin-top: 25px;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.document-meta strong {
-    color: var(--navy);
-    font-weight: 700;
-}
-
-/* Document introduction */
-
-.intro {
-    max-width: 850px;
-    margin: 36px 0 45px;
-}
-
-.intro p {
-    margin-bottom: 14px;
-}
-
-/* Contents */
-
-.contents {
-    max-width: 850px;
-    margin: 35px 0 55px;
-    padding: 27px 32px;
-    background: var(--light);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--blue);
-}
-
-.contents h2 {
-    font-family: 'Inter', sans-serif;
-    font-size: 19px;
-    margin-bottom: 17px;
-}
-
-.contents ol {
-    padding-left: 22px;
-    columns: 2;
-    column-gap: 45px;
-}
-
-.contents li {
-    padding: 4px 0;
-    break-inside: avoid;
-    font-size: 13px;
-}
-
-.contents a {
-    color: #315d7e;
-    text-decoration: none;
-}
-
-.contents a:hover {
-    color: var(--blue);
-    text-decoration: underline;
-}
-
-.contents ol ol {
-    columns: 1;
-    padding-left: 19px;
-    margin-top: 3px;
-}
-
-.contents ol ol li {
-    font-size: 12px;
-}
-
-/* Main document body */
-
-main {
-    max-width: 850px;
-}
-
-.doc-section {
-    padding-top: 13px;
-    margin-bottom: 48px;
-    scroll-margin-top: 25px;
-}
-
-.doc-section h2 {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 29px;
-    font-weight: 600;
-    padding-bottom: 13px;
-    margin-bottom: 22px;
-    border-bottom: 1px solid var(--border);
-}
-
-.doc-section h3 {
-    font-size: 18px;
-    margin: 27px 0 11px;
-}
-
-.doc-section h4 {
-    font-size: 15px;
-    margin: 20px 0 8px;
-}
-
-.doc-section p {
-    margin-bottom: 15px;
-}
-
-.doc-section ul,
-.doc-section ol {
-    padding-left: 25px;
-    margin: 10px 0 20px;
-}
-
-.doc-section li {
-    padding-left: 4px;
-    margin-bottom: 7px;
-}
-
-.subsection {
-    margin: 25px 0;
-}
-
-.step {
-    margin: 19px 0;
-    padding-left: 19px;
-    border-left: 3px solid #c8d9e7;
-}
-
-.step strong {
-    color: var(--navy);
-}
-
-.step p {
-    margin: 5px 0 0;
-}
-
-/* Tables */
-
-.table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    margin: 22px 0 25px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    line-height: 1.65;
-}
-
-th {
-    background: #edf2f6;
-    color: var(--navy);
-    text-align: left;
-    font-weight: 700;
-}
-
-th, td {
-    border: 1px solid var(--border);
-    padding: 12px 14px;
-    vertical-align: top;
-}
-
-td {
-    background: #ffffff;
-}
-
-/* Notes and warnings */
-
-.callout {
-    margin: 22px 0;
-    padding: 17px 20px;
-    background: var(--pale-blue);
-    border-left: 4px solid var(--blue);
-}
-
-.callout strong {
-    display: block;
-    color: var(--navy);
-    font-size: 13px;
-    margin-bottom: 4px;
-}
-
-.callout p {
-    margin: 0;
-    font-size: 13px;
-}
-
-.warning {
-    background: #fbf6ed;
-    border-left-color: #b7853c;
-}
-
-.warning strong {
-    color: #805b24;
-}
-
-.result {
-    margin: 12px 0 22px;
-    padding: 13px 17px;
-    background: #f4f7f9;
-    border: 1px solid var(--border);
-    font-size: 13px;
-}
-
-.result strong {
-    color: var(--navy);
-}
-
-/* Code and references */
-
-pre {
-    overflow-x: auto;
-    padding: 16px;
-    margin: 15px 0;
-    background: #f2f5f7;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.back-link {
-    display: inline-block;
-    margin-top: 15px;
-    color: var(--blue);
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.document-footer {
-    max-width: 850px;
-    margin-top: 65px;
-    padding-top: 22px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.site-footer {
-    padding: 22px;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-}
-
-/* Responsive layout */
-
-@media (max-width: 700px) {
-    .site-nav {
-        padding: 16px 5%;
-        align-items: flex-start;
-        flex-direction: column;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A practical user guide explaining how to create, configure, test and manage an AI voice agent using Botphonic.">
+  <title>Botphonic AI Voice Agent - Product User Guide | Ritesh Bharati</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behaviour: smooth;
+      scroll-padding-top: 95px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #263445;
+      background: #f4f6f9;
+      line-height: 1.75;
+    }
+
+    a {
+      color: #2865a5;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e3e8ef;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      max-width: 1160px;
+      margin: auto;
+      min-height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      color: #102b49;
     }
 
     .nav-links {
-        gap: 12px 17px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #263445;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .page {
+      max-width: 1160px;
+      margin: 42px auto;
+      padding: 0 22px;
     }
 
     .document {
-        padding: 38px 20px 65px;
+      background: #ffffff;
+      border: 1px solid #e4e9f0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(16, 43, 73, .05);
     }
 
-    .contents {
-        padding: 22px;
+    .document-header {
+      padding: 55px 65px 45px;
+      background: #ffffff;
+      border-bottom: 1px solid #e7ecf2;
     }
 
-    .contents ol {
-        columns: 1;
+    .document-type {
+      display: inline-block;
+      color: #2865a5;
+      background: #edf4fc;
+      border: 1px solid #dce9f8;
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
     }
 
-    .doc-section h2 {
-        font-size: 25px;
+    .document-header h1 {
+      color: #102b49;
+      font-size: 35px;
+      line-height: 1.3;
+      letter-spacing: -.8px;
+      max-width: 850px;
+      margin-bottom: 17px;
     }
 
     .subtitle {
-        font-size: 15px;
+      color: #64748b;
+      font-size: 16px;
+      max-width: 780px;
+      margin-bottom: 28px;
     }
 
-    .document-meta {
-        gap: 9px 18px;
+    .metadata {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 30px;
+      padding-top: 20px;
+      border-top: 1px solid #e8edf3;
+      color: #64748b;
+      font-size: 12px;
     }
-}
-</style>
+
+    .metadata strong {
+      color: #34465a;
+    }
+
+    .document-layout {
+      display: grid;
+      grid-template-columns: 265px minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .toc {
+      padding: 30px 23px;
+      border-right: 1px solid #e7ecf2;
+      background: #fbfcfe;
+      position: sticky;
+      top: 68px;
+      max-height: calc(100vh - 68px);
+      overflow-y: auto;
+    }
+
+    .toc h2 {
+      font-size: 13px;
+      color: #102b49;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 17px;
+    }
+
+    .toc ol {
+      padding-left: 20px;
+    }
+
+    .toc li {
+      color: #6b7b8e;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 11px;
+      padding-left: 2px;
+    }
+
+    .toc a {
+      color: #40536a;
+      font-weight: 500;
+    }
+
+    .toc a:hover {
+      color: #2865a5;
+    }
+
+    .content {
+      min-width: 0;
+      padding: 42px 55px 65px;
+    }
+
+    .section {
+      margin-bottom: 55px;
+      scroll-margin-top: 95px;
+    }
+
+    .section-number {
+      color: #4382c2;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .section h2 {
+      color: #102b49;
+      font-size: 25px;
+      line-height: 1.4;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5eaf0;
+    }
+
+    .section h3 {
+      color: #193d61;
+      font-size: 17px;
+      line-height: 1.5;
+      margin: 29px 0 11px;
+    }
+
+    .section h4 {
+      color: #34465a;
+      font-size: 14px;
+      margin: 20px 0 8px;
+    }
+
+    .section p {
+      color: #46576b;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section ul,
+    .section ol {
+      padding-left: 23px;
+      margin: 10px 0 18px;
+    }
+
+    .section li {
+      color: #46576b;
+      font-size: 14px;
+      padding-left: 4px;
+      margin-bottom: 8px;
+    }
+
+    .procedure {
+      margin: 17px 0 22px;
+      counter-reset: step;
+      list-style: none;
+      padding: 0 !important;
+    }
+
+    .procedure li {
+      counter-increment: step;
+      position: relative;
+      padding: 2px 0 15px 43px;
+      margin-bottom: 13px;
+      border-bottom: 1px solid #edf0f4;
+    }
+
+    .procedure li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 27px;
+      height: 27px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #edf4fc;
+      color: #2865a5;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .note,
+    .tip,
+    .warning {
+      padding: 16px 19px;
+      margin: 21px 0;
+      border-left: 4px solid #4382c2;
+      background: #f2f7fc;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .note strong,
+    .tip strong,
+    .warning strong {
+      display: block;
+      color: #193d61;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .note p,
+    .tip p,
+    .warning p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .warning {
+      border-left-color: #b77932;
+      background: #fbf7f0;
+    }
+
+    .warning strong {
+      color: #875a20;
+    }
+
+    .figure {
+      margin: 24px 0 28px;
+    }
+
+    .figure-placeholder {
+      min-height: 190px;
+      border: 1px dashed #aabbd0;
+      border-radius: 8px;
+      background: #f7f9fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .figure-placeholder div {
+      max-width: 440px;
+    }
+
+    .figure-placeholder strong {
+      display: block;
+      color: #193d61;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .figure-placeholder span {
+      color: #738398;
+      font-size: 12px;
+    }
+
+    .figure figcaption {
+      color: #738398;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 9px;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    .workflow-step {
+      position: relative;
+      border: 1px solid #dce5ef;
+      background: #f8fafc;
+      border-radius: 7px;
+      padding: 15px 12px;
+      min-height: 110px;
+    }
+
+    .workflow-step span {
+      display: block;
+      color: #4382c2;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      margin-bottom: 7px;
+    }
+
+    .workflow-step strong {
+      display: block;
+      color: #193d61;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0 25px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 450px;
+    }
+
+    th {
+      background: #edf3f9;
+      color: #193d61;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border: 1px solid #e1e7ee;
+      vertical-align: top;
+    }
+
+    td {
+      color: #46576b;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0 !important;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 27px;
+      margin-bottom: 12px;
+    }
+
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid #7b9bbb;
+      border-radius: 3px;
+      background: #ffffff;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #e7ecf2;
+      padding: 16px 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 7px;
+      font-size: 14px;
+    }
+
+    .faq-item p {
+      margin: 0;
+    }
+
+    .document-footer {
+      background: #fbfcfe;
+      border-top: 1px solid #e7ecf2;
+      padding: 25px 55px;
+      color: #738398;
+      font-size: 11px;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: #738398;
+      font-size: 11px;
+      padding: 25px 15px;
+    }
+
+    @media (max-width: 800px) {
+      .document-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+        max-height: none;
+        border-right: 0;
+        border-bottom: 1px solid #e7ecf2;
+      }
+
+      .toc ol {
+        columns: 2;
+        column-gap: 25px;
+      }
+
+      .content {
+        padding: 32px 27px 45px;
+      }
+
+      .document-header {
+        padding: 38px 28px;
+      }
+
+      .document-header h1 {
+        font-size: 28px;
+      }
+
+      .workflow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .document-footer {
+        padding: 22px 28px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 15px;
+        padding-bottom: 15px;
+      }
+
+      .nav-links {
+        gap: 12px 17px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .page {
+        margin: 18px auto;
+        padding: 0 10px;
+      }
+
+      .document-header h1 {
+        font-size: 24px;
+      }
+
+      .content {
+        padding: 28px 19px 40px;
+      }
+
+      .section h2 {
+        font-size: 21px;
+      }
+
+      .toc ol {
+        columns: 1;
+      }
+
+      .workflow {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<nav class="site-nav">
+<header class="topbar">
+  <nav class="nav">
     <a class="brand" href="../index.html">RITESH BHARATI</a>
     <div class="nav-links">
-        <a href="../index.html">Home</a>
-        <a href="../samples.html" class="active">Samples</a>
-        <a href="../index.html#api-docs">API Docs</a>
-        <a href="../resume.html">Resume</a>
-        <a href="../about.html">About</a>
-        <a href="../index.html#blogs">Blogs</a>
+      <a href="../index.html">Home</a>
+      <a href="../samples.html">Samples</a>
+      <a href="../resume.html">Resume</a>
+      <a href="../about.html">About</a>
+      <a href="../index.html#blogs">Blogs</a>
     </div>
-</nav>
+  </nav>
+</header>
 
-<article class="document">
+<main class="page">
+  <article class="document">
 
-    <div class="breadcrumb">
-        <a href="../index.html">Home</a> /
-        <a href="../samples.html">Writing Samples</a> /
-        Product User Guide
-    </div>
+    <header class="document-header">
+      <span class="document-type">Product User Guide</span>
 
-    <header>
-        <div class="document-label">Product User Guide · AI Voice Technology</div>
+      <h1>How to Create and Configure an AI Voice Agent Using Botphonic</h1>
 
-        <h1>How to Create and Configure an AI Voice Agent Using Botphonic</h1>
+      <p class="subtitle">
+        A task-oriented guide to setting up an AI voice agent, defining its
+        conversation flow, configuring call actions and testing its behaviour.
+      </p>
 
-        <p class="subtitle">
-            A practical guide to planning an AI voice agent, configuring its
-            conversation behaviour, preparing it for testing and reviewing
-            its performance before deployment.
-        </p>
-
-        <div class="document-meta">
-            <span><strong>Document type:</strong> Product User Guide</span>
-            <span><strong>Product:</strong> Botphonic</span>
-            <span><strong>Version:</strong> 1.0</span>
-            <span><strong>Document status:</strong> Demonstration sample</span>
-        </div>
+      <div class="metadata">
+        <span><strong>Document:</strong> User Guide</span>
+        <span><strong>Product:</strong> Botphonic</span>
+        <span><strong>Version:</strong> 1.0</span>
+        <span><strong>Author:</strong> Ritesh Bharati</span>
+      </div>
     </header>
 
-    <div class="intro">
-        <p>
-            An AI voice agent can handle routine conversations, respond to
-            common questions and collect information from callers. However,
-            its effectiveness depends on how clearly its purpose, instructions
-            and conversation flow are defined.
-        </p>
+    <div class="document-layout">
 
-        <p>
-            This guide explains a structured approach to preparing an AI voice
-            agent using Botphonic. It covers the information to gather before
-            configuration, the main areas to review during setup, and the
-            checks to complete before making the agent available to callers.
-        </p>
-
-        <p>
-            The procedures use a fictional appointment enquiry scenario to
-            demonstrate how an organisation might configure and test an agent.
-            Actual interface labels, available settings and deployment options
-            should be confirmed against the Botphonic account and current
-            product documentation.
-        </p>
-    </div>
-
-    <nav class="contents" aria-label="Table of contents">
-        <h2>Table of Contents</h2>
+      <aside class="toc">
+        <h2>Contents</h2>
         <ol>
-            <li><a href="#overview">About This Guide</a></li>
-            <li><a href="#prerequisites">Before You Begin</a></li>
-            <li><a href="#planning">Plan the Voice Agent</a></li>
-            <li><a href="#creation">Create the Agent</a></li>
-            <li><a href="#instructions">Define Agent Instructions</a></li>
-            <li><a href="#conversation">Prepare the Conversation Flow</a></li>
-            <li><a href="#settings">Review Configuration Settings</a></li>
-            <li><a href="#testing">Test the Voice Agent</a></li>
-            <li><a href="#deployment">Prepare for Deployment</a></li>
-            <li><a href="#troubleshooting">Troubleshooting</a></li>
-            <li><a href="#maintenance">Maintenance and Review</a></li>
-            <li><a href="#checklist">Pre-deployment Checklist</a></li>
-            <li><a href="#glossary">Glossary</a></li>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#accessing">Accessing Botphonic</a></li>
+          <li><a href="#creating-agent">Creating an AI Voice Agent</a></li>
+          <li><a href="#configuring-agent">Configuring the Voice Agent</a></li>
+          <li><a href="#conversation-flow">Setting Up the Conversation Flow</a></li>
+          <li><a href="#call-actions">Configuring Call Actions</a></li>
+          <li><a href="#phone-number">Connecting a Phone Number</a></li>
+          <li><a href="#testing">Testing the Voice Agent</a></li>
+          <li><a href="#managing-calls">Managing Voice Agent Calls</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#faqs">Frequently Asked Questions</a></li>
+          <li><a href="#glossary">Glossary</a></li>
         </ol>
-    </nav>
+      </aside>
 
-    <main>
+      <div class="content">
 
-        <section class="doc-section" id="overview">
-            <h2>1. About This Guide</h2>
+        <section class="section" id="introduction">
+          <div class="section-number">Section 01</div>
+          <h2>Introduction</h2>
 
-            <h3>1.1 Purpose</h3>
-            <p>
-                The purpose of this guide is to explain the preparation and
-                configuration activities involved in setting up an AI voice
-                agent. It also describes how to evaluate the agent's responses
-                before it is used in a live calling environment.
-            </p>
+          <h3>1.1 About This Guide</h3>
+          <p>
+            This guide explains how to create and configure an AI voice agent
+            using Botphonic. It covers the main stages involved in setting up
+            an assistant, preparing its conversation flow, configuring call
+            actions, connecting a phone number and testing the configuration.
+          </p>
 
-            <h3>1.2 Intended Audience</h3>
-            <p>This guide is intended for:</p>
-            <ul>
-                <li>Business owners planning to automate routine phone enquiries.</li>
-                <li>Operations managers responsible for customer communication.</li>
-                <li>Administrators configuring an AI voice agent.</li>
-                <li>Support teams reviewing agent responses and call outcomes.</li>
-            </ul>
+          <h3>1.2 Intended Audience</h3>
+          <p>
+            This guide is intended for business users, administrators and
+            teams responsible for setting up or managing AI-powered calling
+            workflows.
+          </p>
 
-            <h3>1.3 Scope</h3>
-            <p>
-                This document covers agent planning, creation, instruction
-                design, conversation flow preparation, configuration review,
-                testing and deployment readiness. It does not cover account
-                registration, subscription purchases or organisation-specific
-                telephony integrations.
-            </p>
+          <h3>1.3 Product Overview</h3>
+          <p>
+            Botphonic provides AI voice agents for handling inbound and
+            outbound calls. Businesses can configure assistants to communicate
+            with callers and support specific calling requirements.
+          </p>
 
-            <h3>1.4 Example Scenario</h3>
-            <p>
-                The examples use a fictional healthcare appointment enquiry
-                service. The agent's role is to answer basic questions, collect
-                caller details and direct requests that require staff assistance.
-            </p>
+          <h3>1.4 Workflow Overview</h3>
+          <p>
+            The following diagram presents the overall sequence for setting
+            up and testing a voice agent.
+          </p>
 
-            <div class="callout">
-                <strong>Important</strong>
-                <p>
-                    The example is intended to demonstrate documentation
-                    techniques. It does not represent a real healthcare provider
-                    or a verified Botphonic customer configuration.
-                </p>
+          <div class="workflow">
+            <div class="workflow-step">
+              <span>STEP 01</span>
+              <strong>Access your Botphonic account</strong>
             </div>
+            <div class="workflow-step">
+              <span>STEP 02</span>
+              <strong>Create an AI voice agent</strong>
+            </div>
+            <div class="workflow-step">
+              <span>STEP 03</span>
+              <strong>Configure agent settings</strong>
+            </div>
+            <div class="workflow-step">
+              <span>STEP 04</span>
+              <strong>Set up the conversation flow</strong>
+            </div>
+            <div class="workflow-step">
+              <span>STEP 05</span>
+              <strong>Configure call actions</strong>
+            </div>
+            <div class="workflow-step">
+              <span>STEP 06</span>
+              <strong>Connect the phone number</strong>
+            </div>
+            <div class="workflow-step">
+              <span>STEP 07</span>
+              <strong>Test the voice agent</strong>
+            </div>
+            <div class="workflow-step">
+              <span>STEP 08</span>
+              <strong>Review and manage calls</strong>
+            </div>
+          </div>
         </section>
 
-        <section class="doc-section" id="prerequisites">
-            <h2>2. Before You Begin</h2>
+        <section class="section" id="accessing">
+          <div class="section-number">Section 02</div>
+          <h2>Accessing Botphonic</h2>
 
-            <p>
-                Gather the information required for the agent before starting
-                its configuration. Preparing these details in advance helps
-                avoid incomplete instructions and repeated changes.
-            </p>
+          <h3>2.1 Creating a Botphonic Account</h3>
+          <p>
+            Create an account before accessing the Botphonic workspace.
+            Keep your business and registration details ready.
+          </p>
 
-            <h3>2.1 Information to Prepare</h3>
+          <ol class="procedure">
+            <li>Open the official Botphonic website.</li>
+            <li>Select the account registration option.</li>
+            <li>Enter the information requested in the registration form.</li>
+            <li>Complete any verification steps displayed during registration.</li>
+            <li>Sign in after your account has been created.</li>
+          </ol>
 
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Information</th>
-                            <th>What to Prepare</th>
-                            <th>Example</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Agent purpose</td>
-                            <td>The main task the agent must perform.</td>
-                            <td>Handle appointment enquiries.</td>
-                        </tr>
-                        <tr>
-                            <td>Target audience</td>
-                            <td>The people who will interact with the agent.</td>
-                            <td>Existing and prospective patients.</td>
-                        </tr>
-                        <tr>
-                            <td>Business information</td>
-                            <td>Approved details the agent can communicate.</td>
-                            <td>Working hours and contact information.</td>
-                        </tr>
-                        <tr>
-                            <td>Conversation requirements</td>
-                            <td>Questions and information the agent must collect.</td>
-                            <td>Name, preferred date and enquiry type.</td>
-                        </tr>
-                        <tr>
-                            <td>Escalation process</td>
-                            <td>How the agent should handle requests it cannot resolve.</td>
-                            <td>Refer the caller to the support team.</td>
-                        </tr>
-                    </tbody>
-                </table>
+          <figure class="figure">
+            <div class="figure-placeholder">
+              <div>
+                <strong>Insert Screenshot: Botphonic Registration Page</strong>
+                <span>
+                  Use an actual product screenshot. Annotate the registration
+                  fields and the relevant action.
+                </span>
+              </div>
             </div>
+            <figcaption>Figure 1. Botphonic account registration page.</figcaption>
+          </figure>
 
-            <h3>2.2 Access and Permissions</h3>
-            <p>
-                Confirm that you can access the relevant Botphonic workspace
-                and have permission to create or manage agents. If configuration
-                or deployment options are restricted, contact the workspace
-                administrator.
-            </p>
+          <h3>2.2 Signing In to Botphonic</h3>
+          <ol class="procedure">
+            <li>Open the Botphonic sign-in page.</li>
+            <li>Enter your registered email address.</li>
+            <li>Enter your password.</li>
+            <li>Complete any additional verification, if requested.</li>
+            <li>Sign in to access your account.</li>
+          </ol>
 
-            <div class="callout warning">
-                <strong>Security Note</strong>
-                <p>
-                    Do not include passwords, payment card details or other
-                    sensitive information in agent instructions. Define an
-                    appropriate process for handling personal information.
-                </p>
+          <h3>2.3 Accessing the Dashboard</h3>
+          <p>
+            After signing in, open the Botphonic workspace. The dashboard
+            provides access to the product areas available for your account.
+            Locate the assistant creation area to begin setting up a voice
+            agent.
+          </p>
+
+          <figure class="figure">
+            <div class="figure-placeholder">
+              <div>
+                <strong>Insert Screenshot: Botphonic Dashboard</strong>
+                <span>
+                  Show the actual dashboard and identify the assistant
+                  creation area.
+                </span>
+              </div>
             </div>
+            <figcaption>Figure 2. Botphonic dashboard.</figcaption>
+          </figure>
         </section>
 
-        <section class="doc-section" id="planning">
-            <h2>3. Plan the Voice Agent</h2>
+        <section class="section" id="creating-agent">
+          <div class="section-number">Section 03</div>
+          <h2>Creating an AI Voice Agent</h2>
 
+          <h3>3.1 Starting Assistant Creation</h3>
+          <p>
+            Start the assistant creation process from the Botphonic workspace.
+            The product provides options for creating an assistant from
+            scratch or starting with an available template.
+          </p>
+
+          <ol class="procedure">
+            <li>Open the assistant creation area in your workspace.</li>
+            <li>Select the option to create a new assistant.</li>
+            <li>Review the available creation methods.</li>
+            <li>Choose the method that matches your requirements.</li>
+          </ol>
+
+          <h3>3.2 Selecting a Creation Method</h3>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Creation method</th>
+                  <th>Description</th>
+                  <th>When to use it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Start from Scratch</td>
+                  <td>Create and configure an assistant based on your requirements.</td>
+                  <td>When you want to define the assistant configuration yourself.</td>
+                </tr>
+                <tr>
+                  <td>Pre-built Template</td>
+                  <td>Begin with an available template and customise it.</td>
+                  <td>When a template matches your intended use case.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3.3 Choosing an Assistant Type</h3>
+          <p>
+            Select the calling type according to how the assistant will be
+            used.
+          </p>
+
+          <ul>
+            <li>
+              <strong>Inbound assistant:</strong> Handles calls received by
+              your business.
+            </li>
+            <li>
+              <strong>Outbound assistant:</strong> Makes calls to customers,
+              leads or other intended recipients.
+            </li>
+          </ul>
+
+          <div class="note">
+            <strong>Note</strong>
             <p>
-                Start by defining what the agent should accomplish during a
-                call. A clearly defined purpose helps keep conversations
-                relevant and prevents the agent from attempting tasks outside
-                its intended role.
+              Choose the assistant type before configuring the conversation
+              flow. The intended calling process should guide the instructions
+              and actions you configure.
             </p>
+          </div>
 
-            <h3>3.1 Define the Agent's Role</h3>
-            <p>
-                Write a short description of the agent's responsibilities.
-                Specify the types of enquiries it can handle and the requests
-                that must be referred to a human representative.
-            </p>
-
-            <p><strong>Example role description:</strong></p>
-            <div class="result">
-                The agent assists callers with general appointment enquiries,
-                collects their preferred appointment details and directs
-                requests requiring confirmation to the appropriate staff member.
+          <figure class="figure">
+            <div class="figure-placeholder">
+              <div>
+                <strong>Insert Screenshot: Assistant Creation Options</strong>
+                <span>
+                  Show the actual creation options and the inbound or outbound
+                  selection, if displayed on this screen.
+                </span>
+              </div>
             </div>
-
-            <h3>3.2 Define the Boundaries</h3>
-            <p>
-                Document what the agent can and cannot do. This is especially
-                important when callers may request information that is not
-                available in the approved business content.
-            </p>
-
-            <ul>
-                <li>Answer only questions covered by approved information.</li>
-                <li>Do not invent appointment availability or confirmation details.</li>
-                <li>Ask callers to clarify incomplete or unclear requests.</li>
-                <li>Refer unsupported requests to the designated team.</li>
-                <li>Do not present general information as professional advice.</li>
-            </ul>
-
-            <h3>3.3 Identify Success Criteria</h3>
-            <p>
-                Decide how the organisation will assess whether the agent is
-                performing as intended. Suitable criteria may include accurate
-                responses, successful information collection, appropriate
-                escalation and clear call handling.
-            </p>
+            <figcaption>Figure 3. Assistant creation and type selection.</figcaption>
+          </figure>
         </section>
 
-        <section class="doc-section" id="creation">
-            <h2>4. Create the Agent</h2>
+        <section class="section" id="configuring-agent">
+          <div class="section-number">Section 04</div>
+          <h2>Configuring the Voice Agent</h2>
 
-            <p>
-                Once the requirements are ready, use the agent creation
-                capability available in your Botphonic workspace. The exact
-                labels and navigation may differ depending on the product
-                version and account configuration.
-            </p>
+          <h3>4.1 Reviewing General Settings</h3>
+          <p>
+            Review the general configuration options available for the
+            assistant. Provide the required information according to its
+            intended purpose and business use case.
+          </p>
 
-            <h3>4.1 Start a New Agent</h3>
+          <h3>4.2 Configuring Voice Settings</h3>
+          <p>
+            Review the available voice options and select the settings
+            appropriate for your intended audience and calling requirements.
+          </p>
 
-            <div class="step">
-                <strong>Step 1: Open your Botphonic workspace.</strong>
-                <p>
-                    Sign in using your authorised account and open the
-                    workspace where the agent will be managed.
-                </p>
+          <p>When reviewing voice settings, consider:</p>
+          <ul>
+            <li>Whether the selected voice is suitable for your audience.</li>
+            <li>Whether the available language option matches caller requirements.</li>
+            <li>Whether the speaking style is appropriate for the business.</li>
+          </ul>
+
+          <h3>4.3 Configuring Call Settings</h3>
+          <p>
+            Review the call-related options available for the assistant.
+            Configure the settings required for the selected inbound or
+            outbound calling workflow.
+          </p>
+
+          <h3>4.4 Reviewing the Configuration</h3>
+          <p>
+            Review the information entered in the available configuration
+            areas before moving to conversation setup. Correct any incomplete
+            or incorrect values.
+          </p>
+
+          <figure class="figure">
+            <div class="figure-placeholder">
+              <div>
+                <strong>Insert Screenshot: Voice Agent Configuration</strong>
+                <span>
+                  Use the actual settings screen. Add numbered annotations
+                  only for fields verified in the product.
+                </span>
+              </div>
             </div>
-
-            <div class="step">
-                <strong>Step 2: Locate the agent creation option.</strong>
-                <p>
-                    Find the available option for creating or adding an agent.
-                    If you cannot access it, check your account permissions.
-                </p>
-            </div>
-
-            <div class="step">
-                <strong>Step 3: Enter the agent details.</strong>
-                <p>
-                    Provide a descriptive name and the basic information
-                    requested by the configuration interface.
-                </p>
-            </div>
-
-            <div class="step">
-                <strong>Step 4: Save the initial configuration.</strong>
-                <p>
-                    Review the entered information and save it using the
-                    available workspace controls.
-                </p>
-            </div>
-
-            <div class="result">
-                <strong>Expected result:</strong>
-                The initial agent record is created and is available for
-                further configuration.
-            </div>
-
-            <h3>4.2 Choose a Descriptive Agent Name</h3>
-            <p>
-                Use a name that identifies the agent's purpose. Avoid names
-                such as Agent 1 or Test Agent when several agents are managed
-                in the same workspace.
-            </p>
-
-            <p><strong>Example:</strong> Appointment Enquiry Assistant</p>
+            <figcaption>Figure 4. Voice agent configuration screen.</figcaption>
+          </figure>
         </section>
 
-        <section class="doc-section" id="instructions">
-            <h2>5. Define Agent Instructions</h2>
+        <section class="section" id="conversation-flow">
+          <div class="section-number">Section 05</div>
+          <h2>Setting Up the Conversation Flow</h2>
 
+          <h3>5.1 Planning the Conversation</h3>
+          <p>
+            Define the purpose of the call before writing the assistant's
+            instructions. Identify what information the assistant needs to
+            collect, what questions callers may ask and how each interaction
+            should proceed.
+          </p>
+
+          <p>Prepare the following information:</p>
+          <ul>
+            <li>The purpose of the call.</li>
+            <li>The opening greeting.</li>
+            <li>Questions the assistant needs to ask.</li>
+            <li>Expected responses to common caller requests.</li>
+            <li>Actions required during the conversation.</li>
+            <li>The closing message.</li>
+          </ul>
+
+          <h3>5.2 Creating the Opening Greeting</h3>
+          <p>
+            Prepare a short greeting that identifies the business and explains
+            how the assistant can help the caller.
+          </p>
+
+          <div class="note">
+            <strong>Example conversation content</strong>
             <p>
-                Agent instructions establish how the voice agent should
-                communicate, respond to questions and handle requests.
-                They should describe the agent's role, available information,
-                conversation rules and limitations.
+              "Hello! Thank you for calling ABC Services. How can I help you
+              today?"
             </p>
-
-            <h3>5.1 Structure the Instructions</h3>
-            <p>Organise the instructions into clearly defined areas:</p>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Instruction Area</th>
-                            <th>Details to Include</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Identity</td>
-                            <td>Who the agent represents and how it introduces itself.</td>
-                        </tr>
-                        <tr>
-                            <td>Purpose</td>
-                            <td>The tasks the agent is expected to handle.</td>
-                        </tr>
-                        <tr>
-                            <td>Communication style</td>
-                            <td>Tone, language and response length.</td>
-                        </tr>
-                        <tr>
-                            <td>Available information</td>
-                            <td>Approved business details and answers.</td>
-                        </tr>
-                        <tr>
-                            <td>Restrictions</td>
-                            <td>Topics and actions outside the agent's responsibility.</td>
-                        </tr>
-                        <tr>
-                            <td>Escalation</td>
-                            <td>When and how the agent should refer a caller to a person.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <h3>5.2 Write Clear Instructions</h3>
             <p>
-                Use direct language and describe one behaviour at a time.
-                Instructions should tell the agent what to do rather than
-                relying on broad statements such as "provide good customer
-                service".
+              This is an illustrative example, not a default Botphonic script.
             </p>
+          </div>
 
-            <p><strong>Example instruction:</strong></p>
-            <div class="result">
-                Ask the caller which type of appointment they need. Collect
-                their preferred date and contact details. Do not confirm an
-                appointment unless the connected booking process returns a
-                successful confirmation.
+          <h3>5.3 Defining Conversation Steps</h3>
+          <p>
+            Organise the conversation into clear steps. Each step should have
+            a defined purpose and should help the assistant respond to the
+            caller's request.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Conversation stage</th>
+                  <th>Purpose</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Greeting</td>
+                  <td>Introduce the business and assistant.</td>
+                  <td>Welcome the caller.</td>
+                </tr>
+                <tr>
+                  <td>Requirement identification</td>
+                  <td>Understand why the caller has contacted the business.</td>
+                  <td>Ask what assistance is required.</td>
+                </tr>
+                <tr>
+                  <td>Information collection</td>
+                  <td>Collect the details needed for the request.</td>
+                  <td>Ask for relevant contact or appointment details.</td>
+                </tr>
+                <tr>
+                  <td>Action or response</td>
+                  <td>Provide information or follow the configured action.</td>
+                  <td>Respond to the enquiry or follow the booking process.</td>
+                </tr>
+                <tr>
+                  <td>Closing</td>
+                  <td>End the conversation appropriately.</td>
+                  <td>Confirm the outcome and thank the caller.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>5.4 Configuring Responses</h3>
+          <p>
+            Prepare responses for common caller questions. Use clear
+            instructions and provide accurate business information so the
+            assistant can respond appropriately.
+          </p>
+
+          <h3>5.5 Adding the Closing Message</h3>
+          <p>
+            Define how the assistant should conclude the conversation. The
+            closing message should be relevant to the call and should not
+            introduce information that has not been confirmed.
+          </p>
+
+          <h3>5.6 Reviewing the Conversation Flow</h3>
+          <p>
+            Review the complete conversation sequence. Check that the
+            assistant can move logically from the opening greeting to the
+            caller's requirement, the appropriate response and the closing
+            message.
+          </p>
+
+          <figure class="figure">
+            <div class="figure-placeholder">
+              <div>
+                <strong>Insert Screenshot: Conversation or Workflow Builder</strong>
+                <span>
+                  Use the actual Botphonic workflow builder. Identify the
+                  available conversation nodes and connections.
+                </span>
+              </div>
             </div>
-
-            <h3>5.3 Define the Agent's Response Behaviour</h3>
-            <ul>
-                <li>Use short, conversational sentences.</li>
-                <li>Ask one question at a time when collecting details.</li>
-                <li>Repeat important information when confirmation is required.</li>
-                <li>Ask for clarification when the caller's response is unclear.</li>
-                <li>Explain when a request needs human assistance.</li>
-            </ul>
-
-            <div class="callout">
-                <strong>Writing Tip</strong>
-                <p>
-                    Avoid conflicting instructions. For example, do not ask
-                    the agent to keep every response brief while also requiring
-                    it to explain lengthy policies in a single response.
-                </p>
-            </div>
+            <figcaption>Figure 5. Conversation flow configuration.</figcaption>
+          </figure>
         </section>
 
-        <section class="doc-section" id="conversation">
-            <h2>6. Prepare the Conversation Flow</h2>
+        <section class="section" id="call-actions">
+          <div class="section-number">Section 06</div>
+          <h2>Configuring Call Actions</h2>
 
+          <h3>6.1 Identifying Required Call Actions</h3>
+          <p>
+            Identify the tasks the assistant needs to perform as part of the
+            calling workflow. The actions should support the purpose of the
+            conversation.
+          </p>
+
+          <p>Depending on the use case, these tasks may include:</p>
+          <ul>
+            <li>Collecting caller information.</li>
+            <li>Qualifying a lead.</li>
+            <li>Scheduling an appointment.</li>
+            <li>Transferring a call.</li>
+            <li>Updating information in a connected system.</li>
+          </ul>
+
+          <h3>6.2 Configuring the Required Actions</h3>
+          <ol class="procedure">
+            <li>Open the call action configuration area.</li>
+            <li>Review the actions available for your assistant.</li>
+            <li>Select an action required for the intended workflow.</li>
+            <li>Provide the configuration information requested by the product.</li>
+            <li>Review the action settings before proceeding.</li>
+          </ol>
+
+          <h3>6.3 Reviewing Action Behaviour</h3>
+          <p>
+            Check that each configured action supports the intended
+            conversation step. Confirm what information is required and
+            what result should follow when the action is performed.
+          </p>
+
+          <div class="warning">
+            <strong>Important</strong>
             <p>
-                A conversation flow defines how the agent moves from the
-                opening message to the caller's intended outcome. Preparing
-                the flow before testing helps identify missing questions and
-                unclear transitions.
+              Available actions and their configuration fields may depend on
+              the product setup and connected services. Verify the actual
+              options in your Botphonic account before documenting specific
+              field names or values.
             </p>
-
-            <h3>6.1 Define the Opening</h3>
-            <p>
-                The opening should identify the service and invite the caller
-                to explain their request.
-            </p>
-
-            <div class="result">
-                <strong>Example:</strong>
-                "Hello, thank you for calling. I can help with general
-                appointment enquiries. How may I assist you today?"
-            </div>
-
-            <h3>6.2 Identify the Main Conversation Paths</h3>
-            <p>
-                For the appointment enquiry scenario, the conversation may
-                follow these paths:
-            </p>
-
-            <ol>
-                <li>The caller asks about available appointment services.</li>
-                <li>The agent identifies the type of enquiry.</li>
-                <li>The agent collects the required information.</li>
-                <li>The agent provides approved information or refers the request.</li>
-                <li>The agent summarises the next step before ending the call.</li>
-            </ol>
-
-            <h3>6.3 Handle Unclear Responses</h3>
-            <p>
-                Callers may provide incomplete details, change their requests
-                or respond with information the agent does not recognise.
-                Define how the agent should handle these situations.
-            </p>
-
-            <ul>
-                <li>Ask the caller to repeat the unclear information.</li>
-                <li>Confirm details that could affect the request.</li>
-                <li>Avoid guessing missing information.</li>
-                <li>Refer the conversation when it cannot proceed safely.</li>
-            </ul>
-
-            <h3>6.4 Define the Closing</h3>
-            <p>
-                The closing should summarise the outcome and explain what
-                happens next. Do not tell the caller that an action is complete
-                unless the relevant process has confirmed it.
-            </p>
-
-            <div class="result">
-                <strong>Example:</strong>
-                "Thank you. Your enquiry details have been recorded for the
-                team to review. Is there anything else I can help you with?"
-            </div>
+          </div>
         </section>
 
-        <section class="doc-section" id="settings">
-            <h2>7. Review Configuration Settings</h2>
+        <section class="section" id="phone-number">
+          <div class="section-number">Section 07</div>
+          <h2>Connecting a Phone Number</h2>
 
-            <p>
-                Review the configuration options available in your Botphonic
-                workspace. The settings below describe areas to evaluate when
-                preparing a voice agent; availability and naming depend on
-                the product configuration.
-            </p>
+          <h3>7.1 Reviewing Phone Number Requirements</h3>
+          <p>
+            Identify the phone number and calling setup required for the
+            assistant. Check the connection requirements applicable to your
+            account and intended calling workflow.
+          </p>
 
-            <h3>7.1 Voice and Language</h3>
-            <p>
-                If voice and language options are available, select settings
-                that suit the intended audience. Evaluate pronunciation,
-                clarity, speaking pace and language suitability during testing.
-            </p>
+          <h3>7.2 Adding or Connecting a Number</h3>
+          <ol class="procedure">
+            <li>Open the phone number or calling configuration area.</li>
+            <li>Review the available number connection options.</li>
+            <li>Follow the connection process provided by Botphonic.</li>
+            <li>Complete any verification or configuration steps requested.</li>
+          </ol>
 
-            <h3>7.2 Conversation Behaviour</h3>
-            <p>
-                Review any available controls that affect response length,
-                pauses, interruptions or conversation handling. Test these
-                settings with different caller responses rather than relying
-                only on a written configuration.
-            </p>
+          <h3>7.3 Verifying the Connection</h3>
+          <p>
+            Review the connection status and confirm that the number is
+            configured for the intended assistant and calling workflow.
+          </p>
 
-            <h3>7.3 Knowledge and Business Information</h3>
-            <p>
-                If the agent uses a knowledge source, provide approved and
-                relevant information. Check that the content is current,
-                consistent and suitable for the questions callers may ask.
-            </p>
-
-            <h3>7.4 Integrations and Actions</h3>
-            <p>
-                If the intended workflow requires an external service, confirm
-                that the relevant integration is supported and configured
-                correctly. Verify the data exchanged between systems and
-                define what the agent should do when an integration fails.
-            </p>
-
-            <div class="callout warning">
-                <strong>Important</strong>
-                <p>
-                    Do not assume that a setting or integration is available
-                    in every Botphonic account. Confirm the options provided
-                    in the actual workspace before following a configuration
-                    procedure.
-                </p>
+          <figure class="figure">
+            <div class="figure-placeholder">
+              <div>
+                <strong>Insert Screenshot: Phone Number Configuration</strong>
+                <span>
+                  Show the actual number connection interface and its
+                  available status information.
+                </span>
+              </div>
             </div>
+            <figcaption>Figure 6. Phone number connection configuration.</figcaption>
+          </figure>
         </section>
 
-        <section class="doc-section" id="testing">
-            <h2>8. Test the Voice Agent</h2>
+        <section class="section" id="testing">
+          <div class="section-number">Section 08</div>
+          <h2>Testing the Voice Agent</h2>
 
-            <p>
-                Testing helps identify incorrect responses, missing
-                conversation paths and configuration issues before the agent
-                is made available to callers.
-            </p>
+          <h3>8.1 Preparing for a Test</h3>
+          <p>
+            Before testing, review the assistant's settings, conversation
+            instructions and configured actions. Prepare sample caller
+            questions that represent the expected conversations.
+          </p>
 
-            <h3>8.1 Prepare Test Scenarios</h3>
-            <p>
-                Create test cases that cover common requests as well as
-                situations in which the agent must ask for clarification
-                or refer the caller to a person.
-            </p>
+          <h3>8.2 Starting a Test</h3>
+          <ol class="procedure">
+            <li>Open the configured assistant.</li>
+            <li>Locate the testing option available in the product.</li>
+            <li>Start a test using the available interface.</li>
+            <li>Interact with the assistant using representative caller requests.</li>
+          </ol>
 
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Test Scenario</th>
-                            <th>Expected Behaviour</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Caller asks about appointment services.</td>
-                            <td>Provides information from approved content.</td>
-                        </tr>
-                        <tr>
-                            <td>Caller gives incomplete details.</td>
-                            <td>Asks a relevant follow-up question.</td>
-                        </tr>
-                        <tr>
-                            <td>Caller changes the requested date.</td>
-                            <td>Confirms the revised information.</td>
-                        </tr>
-                        <tr>
-                            <td>Caller asks an unsupported question.</td>
-                            <td>Explains the limitation and follows the escalation process.</td>
-                        </tr>
-                        <tr>
-                            <td>Caller provides unclear information.</td>
-                            <td>Requests clarification instead of guessing.</td>
-                        </tr>
-                    </tbody>
-                </table>
+          <h3>8.3 Verifying Assistant Responses</h3>
+          <p>
+            Check whether the assistant understands the caller's request and
+            responds according to the configured instructions.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Test scenario</th>
+                  <th>What to verify</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>General enquiry</td>
+                  <td>The assistant provides relevant information.</td>
+                </tr>
+                <tr>
+                  <td>Appointment request</td>
+                  <td>The assistant follows the configured appointment workflow.</td>
+                </tr>
+                <tr>
+                  <td>Incomplete information</td>
+                  <td>The assistant requests the missing details appropriately.</td>
+                </tr>
+                <tr>
+                  <td>Unclear request</td>
+                  <td>The assistant asks for clarification instead of guessing.</td>
+                </tr>
+                <tr>
+                  <td>Human assistance request</td>
+                  <td>The assistant follows the configured transfer or escalation process.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>8.4 Reviewing Test Results</h3>
+          <p>
+            Review the available test output and conversation details. Identify
+            responses that do not match the expected behaviour.
+          </p>
+
+          <h3>8.5 Correcting Configuration Issues</h3>
+          <ol class="procedure">
+            <li>Identify the conversation step where the issue occurred.</li>
+            <li>Review the related instructions or configuration.</li>
+            <li>Correct the relevant information.</li>
+            <li>Run the test again.</li>
+            <li>Confirm that the assistant now behaves as expected.</li>
+          </ol>
+
+          <figure class="figure">
+            <div class="figure-placeholder">
+              <div>
+                <strong>Insert Screenshot: Voice Agent Testing Interface</strong>
+                <span>
+                  Show the actual testing interface and an example of the
+                  resulting conversation.
+                </span>
+              </div>
             </div>
-
-            <h3>8.2 Review Test Results</h3>
-            <p>For each test, check the following:</p>
-            <ul>
-                <li>Did the agent understand the caller's request?</li>
-                <li>Was the response relevant and factually correct?</li>
-                <li>Did it follow the defined conversation flow?</li>
-                <li>Did it collect the required details correctly?</li>
-                <li>Did it handle unsupported requests appropriately?</li>
-                <li>Did the conversation end with a clear next step?</li>
-            </ul>
-
-            <h3>8.3 Record and Resolve Issues</h3>
-            <p>
-                Document each issue with the test scenario, observed behaviour,
-                expected behaviour and corrective action. Update the relevant
-                instructions or configuration and repeat the test.
-            </p>
-
-            <div class="result">
-                <strong>Expected result:</strong>
-                The agent handles the defined test scenarios consistently
-                and follows the approved conversation and escalation rules.
-            </div>
+            <figcaption>Figure 7. Testing the configured voice agent.</figcaption>
+          </figure>
         </section>
 
-        <section class="doc-section" id="deployment">
-            <h2>9. Prepare for Deployment</h2>
+        <section class="section" id="managing-calls">
+          <div class="section-number">Section 09</div>
+          <h2>Managing Voice Agent Calls</h2>
 
-            <p>
-                Complete a readiness review before making the agent available
-                to callers. Deployment should take place only after the
-                configuration, test results and operational responsibilities
-                have been reviewed.
-            </p>
+          <h3>9.1 Viewing Call Records</h3>
+          <p>
+            Use the available call records to review interactions handled by
+            the assistant. Select a call to examine the information provided
+            for that interaction.
+          </p>
 
-            <h3>9.1 Confirm Operational Requirements</h3>
-            <ul>
-                <li>Confirm the intended calling workflow.</li>
-                <li>Verify any required telephony or external integrations.</li>
-                <li>Confirm the process for transferring or escalating calls.</li>
-                <li>Identify the team responsible for monitoring the agent.</li>
-                <li>Document how configuration changes will be reviewed.</li>
-            </ul>
+          <h3>9.2 Reviewing Call Transcripts</h3>
+          <p>
+            Where transcripts are available, review the conversation to
+            understand the caller's request and the assistant's responses.
+          </p>
 
-            <h3>9.2 Plan a Controlled Rollout</h3>
-            <p>
-                Where the organisation's operating process permits, begin with
-                a limited rollout. Review the initial interactions and resolve
-                issues before expanding usage.
-            </p>
+          <h3>9.3 Reviewing Call Summaries</h3>
+          <p>
+            Use available call summaries to understand the main outcome of
+            each interaction without reviewing the entire conversation.
+          </p>
 
-            <h3>9.3 Confirm the Handover</h3>
-            <p>
-                Share the approved agent instructions, known limitations,
-                escalation process and support responsibilities with the
-                relevant team. This helps ensure that people managing the
-                service understand how the agent is expected to behave.
-            </p>
+          <h3>9.4 Monitoring Assistant Performance</h3>
+          <p>
+            Review conversations regularly to identify repeated caller
+            questions, unsuccessful interactions and areas where the
+            assistant's instructions or configuration may need improvement.
+          </p>
         </section>
 
-        <section class="doc-section" id="troubleshooting">
-            <h2>10. Troubleshooting</h2>
+        <section class="section" id="troubleshooting">
+          <div class="section-number">Section 10</div>
+          <h2>Troubleshooting</h2>
 
+          <p>
+            Use the following checks as a starting point when the assistant
+            does not behave as expected.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Issue</th>
+                  <th>Possible area to check</th>
+                  <th>Recommended check</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Assistant gives an irrelevant response</td>
+                  <td>Instructions and conversation content</td>
+                  <td>Review the instructions and information provided to the assistant.</td>
+                </tr>
+                <tr>
+                  <td>Conversation does not follow the expected sequence</td>
+                  <td>Conversation flow</td>
+                  <td>Review the configured conversation steps and their connections.</td>
+                </tr>
+                <tr>
+                  <td>Call action is not completed</td>
+                  <td>Action configuration</td>
+                  <td>Review the action settings and any required connected service.</td>
+                </tr>
+                <tr>
+                  <td>Call connection does not work</td>
+                  <td>Phone number and calling setup</td>
+                  <td>Verify the number configuration and connection status.</td>
+                </tr>
+                <tr>
+                  <td>Assistant does not respond as expected during testing</td>
+                  <td>Assistant configuration</td>
+                  <td>Review the relevant settings and repeat the test.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            <strong>Note</strong>
             <p>
-                Use the following table as an initial troubleshooting reference.
-                The possible causes are general checks for voice-agent
-                configurations and should be investigated in the context of
-                the actual Botphonic workspace.
+              These are general troubleshooting checks. For product-specific
+              error codes and exact resolutions, refer to the relevant
+              Botphonic support documentation.
             </p>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Issue</th>
-                            <th>Possible Cause</th>
-                            <th>Recommended Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Agent gives irrelevant responses.</td>
-                            <td>Instructions are unclear or the available information is incomplete.</td>
-                            <td>Review the agent's role, instructions and knowledge content. Retest the affected scenario.</td>
-                        </tr>
-                        <tr>
-                            <td>Agent repeats questions.</td>
-                            <td>The conversation flow does not account for previously collected information.</td>
-                            <td>Review the information collection rules and test the conversation again.</td>
-                        </tr>
-                        <tr>
-                            <td>Agent does not handle unclear answers.</td>
-                            <td>Clarification behaviour is not sufficiently defined.</td>
-                            <td>Add instructions for repeating or clarifying questions.</td>
-                        </tr>
-                        <tr>
-                            <td>Agent provides incorrect business information.</td>
-                            <td>Source content may be outdated or inconsistent.</td>
-                            <td>Review the approved information and update incorrect entries.</td>
-                        </tr>
-                        <tr>
-                            <td>Agent cannot complete an external action.</td>
-                            <td>An integration may be unavailable or incorrectly configured.</td>
-                            <td>Check integration status, permissions and error information. Escalate if required.</td>
-                        </tr>
-                        <tr>
-                            <td>Caller cannot understand the spoken response.</td>
-                            <td>Voice, pronunciation or speaking pace may not suit the audience.</td>
-                            <td>Review available voice settings and test with representative speech samples.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="callout">
-                <strong>Troubleshooting Tip</strong>
-                <p>
-                    Record the exact test input and the agent's response before
-                    changing configuration. This makes it easier to identify
-                    whether an issue is caused by instructions, source content
-                    or an external dependency.
-                </p>
-            </div>
+          </div>
         </section>
 
-        <section class="doc-section" id="maintenance">
-            <h2>11. Maintenance and Review</h2>
+        <section class="section" id="faqs">
+          <div class="section-number">Section 11</div>
+          <h2>Frequently Asked Questions</h2>
 
+          <div class="faq-item">
+            <h3>11.1 Can I create an assistant from scratch?</h3>
             <p>
-                An AI voice agent should be reviewed regularly because business
-                information, customer expectations and operational requirements
-                can change over time.
+              Yes. Botphonic provides a start-from-scratch option as well as
+              pre-built templates.
             </p>
+          </div>
 
-            <h3>11.1 Review Agent Instructions</h3>
+          <div class="faq-item">
+            <h3>11.2 Can an assistant handle inbound and outbound calls?</h3>
             <p>
-                Check whether the agent's role, responses and restrictions
-                still match the organisation's current requirements. Remove
-                outdated instructions and resolve conflicting statements.
+              Botphonic supports inbound and outbound assistant use cases.
+              Select the type that matches your calling requirements.
             </p>
+          </div>
 
-            <h3>11.2 Update Source Information</h3>
+          <div class="faq-item">
+            <h3>11.3 Can I customise the assistant's conversation?</h3>
             <p>
-                Review business details and other approved content whenever
-                the underlying information changes. Retest questions that
-                depend on updated content.
+              Yes. Configure the assistant's instructions and conversation
+              content according to the intended business workflow.
             </p>
+          </div>
 
-            <h3>11.3 Monitor Conversation Quality</h3>
+          <div class="faq-item">
+            <h3>11.4 Should I test the assistant before using it?</h3>
             <p>
-                Where call records or performance reports are available and
-                authorised for review, examine recurring issues, unsuccessful
-                interactions and requests that frequently require human
-                assistance.
+              Yes. Test representative caller scenarios and review the
+              assistant's responses before using the configured workflow.
             </p>
-
-            <h3>11.4 Maintain Change Records</h3>
-            <p>
-                Record significant changes to instructions, configuration
-                and conversation behaviour. Include the change date, reason
-                and the tests completed after the update.
-            </p>
+          </div>
         </section>
 
-        <section class="doc-section" id="checklist">
-            <h2>12. Pre-deployment Checklist</h2>
+        <section class="section" id="glossary">
+          <div class="section-number">Section 12</div>
+          <h2>Glossary</h2>
 
-            <p>
-                Use this checklist to review the main preparation and testing
-                activities before the agent is made available to callers.
-            </p>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Check</th>
-                            <th>Verification Item</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>☐</td>
-                            <td>The agent's purpose and intended audience are defined.</td>
-                        </tr>
-                        <tr>
-                            <td>☐</td>
-                            <td>Required business information has been reviewed.</td>
-                        </tr>
-                        <tr>
-                            <td>☐</td>
-                            <td>Agent instructions are clear and consistent.</td>
-                        </tr>
-                        <tr>
-                            <td>☐</td>
-                            <td>Conversation paths and escalation rules are defined.</td>
-                        </tr>
-                        <tr>
-                            <td>☐</td>
-                            <td>Available configuration settings have been reviewed.</td>
-                        </tr>
-                        <tr>
-                            <td>☐</td>
-                            <td>Required integrations have been checked.</td>
-                        </tr>
-                        <tr>
-                            <td>☐</td>
-                            <td>Normal and exception scenarios have been tested.</td>
-                        </tr>
-                        <tr>
-                            <td>☐</td>
-                            <td>Identified issues have been resolved or documented.</td>
-                        </tr>
-                        <tr>
-                            <td>☐</td>
-                            <td>Monitoring and support responsibilities are assigned.</td>
-                        </tr>
-                        <tr>
-                            <td>☐</td>
-                            <td>The deployment approach has been reviewed and approved.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Term</th>
+                  <th>Definition</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AI Voice Agent</td>
+                  <td>An AI-powered assistant that communicates with callers through voice.</td>
+                </tr>
+                <tr>
+                  <td>Inbound Call</td>
+                  <td>A call received by a business.</td>
+                </tr>
+                <tr>
+                  <td>Outbound Call</td>
+                  <td>A call initiated by a business.</td>
+                </tr>
+                <tr>
+                  <td>Call Script</td>
+                  <td>Instructions and conversation content that guide an assistant's responses.</td>
+                </tr>
+                <tr>
+                  <td>Conversation Flow</td>
+                  <td>The sequence of interactions followed during a call.</td>
+                </tr>
+                <tr>
+                  <td>Call Action</td>
+                  <td>A configured task performed as part of a calling workflow.</td>
+                </tr>
+                <tr>
+                  <td>Call Transcript</td>
+                  <td>A text record of a conversation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
-        <section class="doc-section" id="glossary">
-            <h2>13. Glossary</h2>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Term</th>
-                            <th>Definition</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>AI Voice Agent</td>
-                            <td>A software-based agent that interacts with people through spoken conversations.</td>
-                        </tr>
-                        <tr>
-                            <td>Conversation Flow</td>
-                            <td>The sequence of interactions that guides a conversation towards an intended outcome.</td>
-                        </tr>
-                        <tr>
-                            <td>Escalation</td>
-                            <td>The process of referring a request to a human representative or another support channel.</td>
-                        </tr>
-                        <tr>
-                            <td>Integration</td>
-                            <td>A connection between systems that allows them to exchange information or perform supported actions.</td>
-                        </tr>
-                        <tr>
-                            <td>Prompt or Instruction</td>
-                            <td>Guidance that defines how an AI system should respond or perform a task.</td>
-                        </tr>
-                        <tr>
-                            <td>Test Scenario</td>
-                            <td>A defined situation used to evaluate whether the agent behaves as expected.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-    </main>
-
-    <div class="document-footer">
-        <p>
-            <strong>Portfolio note:</strong> This is an independently developed
-            demonstration sample created to showcase product documentation,
-            procedural writing, information organisation and troubleshooting
-            documentation. It is not an official Botphonic manual.
-        </p>
-
-        <a class="back-link" href="../samples.html">← Back to Writing Samples</a>
+      </div>
     </div>
 
-</article>
+    <footer class="document-footer">
+      <strong>End of Document</strong>
+      <p>
+        This independently developed portfolio sample demonstrates product
+        documentation structure and procedural writing. Product-specific
+        interface details and screenshots should be verified against the
+        current Botphonic application before publication as official
+        instructions.
+      </p>
+    </footer>
+
+  </article>
+</main>
 
 <footer class="site-footer">
-    © 2026 RITESH BHARATI. All rights reserved.
+  © 2026 RITESH BHARATI. All rights reserved.
 </footer>
 
 </body>
