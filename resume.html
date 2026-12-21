@@ -4,17 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RITESH KUMAR DEEPAK BHARATI | Technical Writer Resume</title>
+  <meta name="description" content="Resume of Ritesh Kumar Deepak Bharati, Technical Writer with 4 years of experience.">
+  <title>Ritesh Kumar Deepak Bharati | Technical Writer</title>
 
   <style>
     :root {
-      --navy: #10243e;
-      --navy-light: #1c3858;
-      --blue: #3976b9;
-      --text: #263548;
-      --muted: #617084;
-      --light: #f2f5f9;
-      --border: #dce3eb;
+      --navy: #122b49;
+      --navy-light: #1c4168;
+      --blue: #3c79b8;
+      --blue-pale: #e8f0f8;
+      --ink: #26364a;
+      --muted: #617186;
+      --line: #dce4ed;
+      --sidebar: #f3f6fa;
       --white: #ffffff;
     }
 
@@ -25,137 +27,176 @@
     }
 
     body {
-      background: #e9edf3;
-      color: var(--text);
+      background: #e9edf2;
+      color: var(--ink);
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 13px;
-      line-height: 1.6;
-      padding: 35px 15px;
+      font-size: 12px;
+      line-height: 1.65;
+      padding: 30px 16px;
+    }
+
+    a {
+      color: inherit;
     }
 
     .resume {
       width: 100%;
       max-width: 1050px;
-      margin: auto;
+      margin: 0 auto;
       background: var(--white);
-      box-shadow: 0 12px 40px rgba(16, 36, 62, 0.13);
+      box-shadow: 0 14px 45px rgba(18, 43, 73, 0.12);
       overflow: hidden;
     }
 
+    /* Header */
+
     .header {
+      position: relative;
       background: var(--navy);
       color: var(--white);
-      text-align: center;
-      padding: 34px 40px 30px;
+      padding: 35px 42px 30px;
       border-bottom: 5px solid var(--blue);
+      text-align: center;
     }
 
     .header h1 {
-      font-size: 29px;
+      font-size: 27px;
       line-height: 1.3;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.2px;
       font-weight: 800;
       margin-bottom: 5px;
     }
 
     .designation {
-      color: #c7d9ed;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      margin-bottom: 17px;
+      color: #bcd3eb;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 19px;
     }
 
     .contact {
       display: flex;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px 22px;
-      font-size: 12px;
-      color: #e4ebf4;
+      gap: 8px 20px;
+      color: #e3ebf5;
+      font-size: 11px;
     }
 
     .contact a {
-      color: #e4ebf4;
+      color: #e3ebf5;
       text-decoration: none;
     }
 
     .contact a:hover {
-      color: #ffffff;
       text-decoration: underline;
     }
 
+    /* Main layout */
+
     .content {
       display: grid;
-      grid-template-columns: 310px 1fr;
+      grid-template-columns: 295px minmax(0, 1fr);
       align-items: stretch;
     }
 
     .sidebar {
-      background: var(--light);
-      padding: 30px 25px;
-      border-right: 1px solid var(--border);
+      background: var(--sidebar);
+      padding: 29px 24px;
+      border-right: 1px solid var(--line);
     }
 
     .main-content {
+      min-width: 0;
       padding: 30px 34px;
     }
 
+    /* Section headings */
+
     .section {
       margin-bottom: 25px;
-      break-inside: avoid;
     }
 
     .section:last-child {
       margin-bottom: 0;
     }
 
-    .section-title {
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       color: var(--navy);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
-      text-transform: uppercase;
       letter-spacing: 0.8px;
-      padding-bottom: 8px;
+      text-transform: uppercase;
       margin-bottom: 13px;
-      border-bottom: 2px solid var(--blue);
     }
 
-    .sidebar .section-title {
-      font-size: 13px;
+    .section-heading::before {
+      content: "";
+      display: block;
+      width: 4px;
+      height: 19px;
+      flex-shrink: 0;
+      background: var(--blue);
+      border-radius: 3px;
+    }
+
+    .sidebar .section-heading {
+      font-size: 12px;
       margin-bottom: 12px;
     }
 
-    .objective {
-      font-size: 13px;
-      line-height: 1.75;
-      color: #405168;
+    .section-rule {
+      height: 1px;
+      background: var(--line);
+      margin-top: -5px;
+      margin-bottom: 14px;
     }
 
-    .skill-list {
+    /* Objective */
+
+    .objective {
+      color: #405168;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* Skills */
+
+    .skill-list,
+    .personal-list {
       list-style: none;
     }
 
-    .skill-list li {
+    .skill-list li,
+    .personal-list li {
       position: relative;
-      padding-left: 15px;
-      margin-bottom: 10px;
-      line-height: 1.65;
+      padding-left: 16px;
+      margin-bottom: 9px;
+      line-height: 1.7;
     }
 
-    .skill-list li::before {
+    .skill-list li::before,
+    .personal-list li::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 9px;
+      top: 8px;
       width: 6px;
       height: 6px;
-      background: var(--blue);
       border-radius: 50%;
+      background: var(--blue);
     }
 
+    /* Tools */
+
     .tool-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .tool-group:last-child {
@@ -163,20 +204,22 @@
     }
 
     .tool-group h3 {
-      font-size: 12px;
       color: var(--navy);
+      font-size: 11px;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .tool-group p {
-      font-size: 12px;
-      color: #536276;
+      color: var(--muted);
+      font-size: 11px;
       line-height: 1.65;
     }
 
+    /* Education */
+
     .education-item {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .education-item:last-child {
@@ -184,19 +227,25 @@
     }
 
     .education-item h3 {
-      font-size: 12px;
       color: var(--navy);
-      margin-bottom: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 2px;
     }
 
     .education-item p {
-      font-size: 12px;
-      color: #536276;
+      color: var(--muted);
+      font-size: 11px;
       line-height: 1.55;
     }
 
+    /* Professional experience */
+
     .experience {
+      position: relative;
+      padding-left: 17px;
       margin-bottom: 23px;
+      border-left: 2px solid var(--line);
       break-inside: avoid;
     }
 
@@ -204,32 +253,47 @@
       margin-bottom: 0;
     }
 
+    .experience::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      background: var(--blue);
+      border: 2px solid var(--white);
+      border-radius: 50%;
+    }
+
     .job-heading {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .job-heading h3 {
       color: var(--navy);
       font-size: 14px;
       font-weight: 800;
+      line-height: 1.5;
     }
 
     .job-date {
       color: var(--blue);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       white-space: nowrap;
-      padding-top: 2px;
+      padding: 3px 8px;
+      background: var(--blue-pale);
+      border-radius: 4px;
     }
 
     .company {
-      color: #536276;
-      font-size: 12px;
-      font-weight: 600;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
       margin-bottom: 9px;
     }
 
@@ -239,7 +303,7 @@
 
     .experience li {
       position: relative;
-      padding-left: 15px;
+      padding-left: 14px;
       margin-bottom: 7px;
       line-height: 1.65;
     }
@@ -248,69 +312,57 @@
       content: "";
       position: absolute;
       left: 0;
-      top: 9px;
-      width: 6px;
-      height: 6px;
-      background: var(--blue);
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      background: #8198b1;
       border-radius: 50%;
     }
+
+    /* Documentation expertise */
 
     .expertise-list {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px 20px;
+      gap: 8px 17px;
       list-style: none;
     }
 
     .expertise-list li {
       position: relative;
-      padding-left: 15px;
-      line-height: 1.55;
+      padding: 5px 8px 5px 19px;
+      background: #f5f8fb;
+      border: 1px solid #e7edf4;
+      border-radius: 4px;
+      color: #405168;
+      font-size: 11px;
+      line-height: 1.5;
     }
 
     .expertise-list li::before {
       content: "";
       position: absolute;
-      left: 0;
-      top: 8px;
-      width: 6px;
-      height: 6px;
-      background: var(--blue);
+      left: 8px;
+      top: 11px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-    }
-
-    .personal-skills {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 20px;
-      list-style: none;
-    }
-
-    .personal-skills li {
-      position: relative;
-      padding-left: 15px;
-      line-height: 1.6;
-    }
-
-    .personal-skills li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 8px;
-      width: 6px;
-      height: 6px;
       background: var(--blue);
-      border-radius: 50%;
     }
+
+    /* Footer */
 
     .footer {
       background: var(--navy);
-      color: #c7d9ed;
+      color: #c6d6e8;
       text-align: center;
-      padding: 12px;
+      padding: 11px 15px;
       font-size: 10px;
-      letter-spacing: 0.7px;
+      letter-spacing: 1px;
+      font-weight: 600;
     }
+
+    /* Mobile */
 
     @media (max-width: 720px) {
       body {
@@ -322,11 +374,15 @@
       }
 
       .header {
-        padding: 28px 18px;
+        padding: 27px 18px;
       }
 
       .header h1 {
-        font-size: 23px;
+        font-size: 21px;
+      }
+
+      .designation {
+        font-size: 13px;
       }
 
       .contact {
@@ -340,7 +396,7 @@
 
       .sidebar {
         border-right: none;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--line);
         padding: 25px 22px;
       }
 
@@ -350,29 +406,31 @@
 
       .job-heading {
         flex-direction: column;
-        gap: 0;
+        gap: 4px;
       }
 
       .job-date {
         white-space: normal;
+        align-self: flex-start;
       }
 
-      .expertise-list,
-      .personal-skills {
+      .expertise-list {
         grid-template-columns: 1fr;
       }
     }
 
+    /* Printing */
+
     @media print {
       @page {
         size: A4;
-        margin: 10mm;
+        margin: 9mm;
       }
 
       body {
         background: #ffffff;
         padding: 0;
-        font-size: 10px;
+        font-size: 9.5px;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -387,7 +445,7 @@
       }
 
       .header h1 {
-        font-size: 23px;
+        font-size: 22px;
       }
 
       .content {
@@ -396,23 +454,26 @@
 
       .sidebar,
       .main-content {
-        padding: 20px 18px;
+        padding: 19px 17px;
       }
 
       .section {
-        margin-bottom: 18px;
+        margin-bottom: 17px;
       }
 
       .experience {
-        margin-bottom: 17px;
+        margin-bottom: 15px;
+      }
+
+      .section,
+      .experience,
+      .education-item,
+      .tool-group {
+        break-inside: avoid;
       }
 
       a {
         text-decoration: none;
-      }
-
-      .footer {
-        padding: 8px;
       }
     }
   </style>
@@ -423,12 +484,16 @@
 
     <header class="header">
       <h1>RITESH KUMAR DEEPAK BHARATI</h1>
-      <p class="designation">TECHNICAL WRITER</p>
+      <p class="designation">Technical Writer</p>
 
       <div class="contact">
         <span>Surat, Gujarat, India</span>
         <span>+91 9428950953</span>
-        <span><a href="mailto:riteshbharati1999@gmail.com">riteshbharati1999@gmail.com</a></span>
+        <span>
+          <a href="mailto:riteshbharati1999@gmail.com">
+            riteshbharati1999@gmail.com
+          </a>
+        </span>
         <span>
           <a href="https://www.linkedin.com/in/ritesh-bharati-8a130826b/" target="_blank" rel="noopener noreferrer">
             LinkedIn Profile
@@ -442,7 +507,7 @@
       <aside class="sidebar">
 
         <section class="section">
-          <h2 class="section-title">Technical Writing Tools</h2>
+          <h2 class="section-heading">Technical Writing Tools</h2>
 
           <div class="tool-group">
             <h3>Authoring Tools</h3>
@@ -486,17 +551,21 @@
         </section>
 
         <section class="section">
-          <h2 class="section-title">AI Tools</h2>
-          <p class="objective">ChatGPT, Claude, Grok, Microsoft Copilot, Perplexity, Kiro</p>
+          <h2 class="section-heading">AI Tools</h2>
+          <p class="objective">
+            ChatGPT, Claude, Grok, Microsoft Copilot, Perplexity, Kiro
+          </p>
         </section>
 
         <section class="section">
-          <h2 class="section-title">SEO Tools</h2>
-          <p class="objective">Google Search Console, Ahrefs, Ubersuggest, Keyword Planner</p>
+          <h2 class="section-heading">SEO Tools</h2>
+          <p class="objective">
+            Google Search Console, Ahrefs, Ubersuggest, Keyword Planner
+          </p>
         </section>
 
         <section class="section">
-          <h2 class="section-title">Education</h2>
+          <h2 class="section-heading">Education</h2>
 
           <div class="education-item">
             <h3>B.Sc. (AME)</h3>
@@ -519,18 +588,19 @@
       <main class="main-content">
 
         <section class="section">
-          <h2 class="section-title">Career Objective</h2>
+          <h2 class="section-heading">Career Objective</h2>
           <p class="objective">
-            Technical Writer with 4 years of experience creating clear, accurate and user-focused
-            technical documentation and product content. Skilled in translating complex technical
-            information into accessible documentation for software products, enterprise SaaS and
-            AI-based solutions. Experienced in working with cross-functional teams and following
-            structured documentation processes.
+            Technical Writer with 4 years of experience creating software documentation
+            and technical content. Skilled in developing user guides, technical manuals,
+            product documentation, release notes, troubleshooting guides and tutorials.
+            Experienced in translating complex technical information into clear,
+            accurate and user-focused content for software products.
           </p>
         </section>
 
         <section class="section">
-          <h2 class="section-title">Key Skills</h2>
+          <h2 class="section-heading">Key Skills</h2>
+
           <ul class="skill-list">
             <li>Experience in developing high-quality technical documentation by collaborating with developers, network engineers, architects and project managers to understand requirements, gather feedback and communicate documentation updates.</li>
 
@@ -547,7 +617,8 @@
         </section>
 
         <section class="section">
-          <h2 class="section-title">Documentation Expertise</h2>
+          <h2 class="section-heading">Documentation Expertise</h2>
+
           <ul class="expertise-list">
             <li>User Manuals</li>
             <li>Technical Manuals</li>
@@ -569,7 +640,7 @@
         </section>
 
         <section class="section">
-          <h2 class="section-title">Professional Experience</h2>
+          <h2 class="section-heading">Professional Experience</h2>
 
           <div class="experience">
             <div class="job-heading">
@@ -586,11 +657,11 @@
 
               <li>Explain software features, product capabilities and workflows in clear, accessible language.</li>
 
-              <li>Work with internal teams to gather product information, clarify technical details and ensure content accuracy.</li>
+              <li>Collaborate with internal teams to gather product information, clarify technical details and ensure content accuracy.</li>
 
               <li>Review and update existing content to maintain accuracy, relevance, readability and consistency.</li>
 
-              <li>Conduct keyword research and search intent analysis to develop SEO-focused content and improve content relevance.</li>
+              <li>Conduct keyword research and search intent analysis to develop SEO-focused content.</li>
             </ul>
           </div>
 
@@ -611,7 +682,7 @@
 
               <li>Used hyperlinks, bookmarks, styles, templates, cross-references, topics, glossaries, indexes, tables of contents, figures, conditional tags, snippets and captions while preparing documentation.</li>
 
-              <li>Worked with subject matter experts (SMEs) to understand technical requirements, clarify information and incorporate feedback.</li>
+              <li>Collaborated with subject matter experts (SMEs) to understand technical requirements, clarify information and incorporate feedback.</li>
 
               <li>Reviewed functional requirements and maintained documentation in line with project requirements.</li>
 
@@ -621,8 +692,9 @@
         </section>
 
         <section class="section">
-          <h2 class="section-title">Personal Skills</h2>
-          <ul class="personal-skills">
+          <h2 class="section-heading">Personal Skills</h2>
+
+          <ul class="personal-list">
             <li>Good written and verbal communication skills.</li>
             <li>Willingness to learn and take on new challenges.</li>
             <li>Ability to adapt to changing requirements and situations.</li>
