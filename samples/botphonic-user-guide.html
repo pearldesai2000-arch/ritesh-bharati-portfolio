@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A practical guide to creating and configuring an AI voice assistant using Botphonic.">
-  <title>Botphonic AI Voice Assistant – User Guide | Ritesh Bharati</title>
+  <meta name="description" content="Learn how to create and configure an AI voice assistant using Botphonic, from account setup to testing and deployment.">
+  <title>How to Create and Configure an AI Voice Assistant Using Botphonic | Ritesh Bharati</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,9 +22,13 @@
       --soft: #edf3f8;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behaviour: smooth; }
+    html {
+      scroll-behaviour: smooth;
+    }
 
     body {
       margin: 0;
@@ -34,12 +39,18 @@
       line-height: 1.7;
     }
 
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
 
     .topbar {
       background: var(--navy);
-      color: white;
+      color: #fff;
       padding: 13px 6%;
     }
 
@@ -53,7 +64,7 @@
     }
 
     .brand {
-      color: white;
+      color: #fff;
       font-weight: 700;
       font-size: 17px;
     }
@@ -70,7 +81,7 @@
     }
 
     .page-header {
-      background: white;
+      background: #fff;
       border-bottom: 1px solid var(--border);
       padding: 45px 6% 35px;
     }
@@ -125,7 +136,7 @@
     .sidebar {
       position: sticky;
       top: 20px;
-      background: white;
+      background: #fff;
       border: 1px solid var(--border);
       padding: 22px 18px;
     }
@@ -142,7 +153,9 @@
       margin: 0;
     }
 
-    .toc li { margin: 0; }
+    .toc li {
+      margin: 0;
+    }
 
     .toc a {
       display: block;
@@ -160,7 +173,7 @@
 
     main {
       min-width: 0;
-      background: white;
+      background: #fff;
       border: 1px solid var(--border);
       padding: 34px 40px;
     }
@@ -190,10 +203,17 @@
       margin: 25px 0 9px;
     }
 
-    p { margin: 10px 0 14px; }
+    p {
+      margin: 10px 0 14px;
+    }
 
-    ul, ol { padding-left: 23px; }
-    li { margin-bottom: 7px; }
+    ul, ol {
+      padding-left: 23px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
 
     .figure {
       margin: 24px 0;
@@ -222,7 +242,6 @@
     }
 
     .workflow-step {
-      position: relative;
       background: var(--soft);
       border: 1px solid var(--border);
       padding: 15px 10px;
@@ -246,7 +265,9 @@
       margin: 20px 0;
     }
 
-    .note strong { color: var(--navy); }
+    .note strong {
+      color: var(--navy);
+    }
 
     .example {
       background: #f7f9fb;
@@ -300,26 +321,6 @@
       font-weight: 700;
     }
 
-    .resource-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .resource-links a {
-      display: inline-block;
-      border: 1px solid var(--border);
-      padding: 9px 13px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .resource-links a:hover {
-      background: var(--soft);
-      text-decoration: none;
-    }
-
     .faq {
       padding: 15px 0;
       border-bottom: 1px solid var(--border);
@@ -330,7 +331,9 @@
       font-size: 15px;
     }
 
-    .faq p { margin: 0; }
+    .faq p {
+      margin: 0;
+    }
 
     footer {
       background: var(--navy);
@@ -340,7 +343,9 @@
       font-size: 12px;
     }
 
-    footer a { color: white; }
+    footer a {
+      color: #fff;
+    }
 
     @media (max-width: 850px) {
       .layout {
@@ -348,20 +353,53 @@
         margin-top: 20px;
       }
 
-      .sidebar { position: static; }
-      .toc { columns: 2; }
-      main { padding: 26px 22px; }
+      .sidebar {
+        position: static;
+      }
+
+      .toc {
+        columns: 2;
+      }
+
+      main {
+        padding: 26px 22px;
+      }
     }
 
     @media (max-width: 560px) {
-      .nav { align-items: flex-start; flex-direction: column; }
-      .nav-links { gap: 12px; }
-      .page-header { padding: 32px 6%; }
-      .layout { padding: 0 12px; }
-      main { padding: 23px 17px; }
-      .workflow { grid-template-columns: repeat(2, 1fr); }
-      .toc { columns: 1; }
-      table { display: block; overflow-x: auto; }
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .page-header {
+        padding: 32px 6%;
+      }
+
+      .layout {
+        padding: 0 12px;
+      }
+
+      main {
+        padding: 23px 17px;
+      }
+
+      .workflow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .toc {
+        columns: 1;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
     }
   </style>
 </head>
@@ -371,6 +409,7 @@
 <header class="topbar">
   <nav class="nav">
     <a class="brand" href="../index.html">Ritesh Bharati</a>
+
     <div class="nav-links">
       <a href="../index.html">Home</a>
       <a href="../samples.html">Writing Samples</a>
@@ -384,11 +423,14 @@
 <header class="page-header">
   <div class="page-header-inner">
     <div class="eyebrow">Product User Guide</div>
+
     <h1>How to Create and Configure an AI Voice Assistant Using Botphonic</h1>
+
     <p class="subtitle">
-      Follow the setup process to create an AI assistant, configure its conversation,
-      add call actions, connect a phone number and test its behaviour.
+      Follow the setup process to create an AI assistant, configure its
+      conversation, add call actions, connect a phone number and test its behaviour.
     </p>
+
     <div class="meta">
       <span>Author: Ritesh Bharati</span>
       <span>Version: 1.0</span>
@@ -401,6 +443,7 @@
 
   <aside class="sidebar">
     <h2>Table of Contents</h2>
+
     <ol class="toc">
       <li><a href="#introduction">1. Introduction</a></li>
       <li><a href="#before-you-begin">2. Before You Begin</a></li>
@@ -421,18 +464,21 @@
 
     <section id="introduction">
       <h2>1. Introduction</h2>
+
       <p>
         Botphonic allows businesses to create AI voice assistants that handle
         inbound and outbound calls. An assistant can respond to callers, follow
         a defined conversation flow and perform configured actions during or
         after a call.
       </p>
+
       <p>
         This guide explains the main steps involved in creating and configuring
         an assistant, from account access to testing.
       </p>
 
       <h3>Setup Process at a Glance</h3>
+
       <div class="workflow">
         <div class="workflow-step"><span>01</span>Set up account</div>
         <div class="workflow-step"><span>02</span>Create assistant</div>
@@ -442,13 +488,14 @@
       </div>
 
       <p>
-        The setup sequence follows the steps in Botphonic's
-        <a href="https://botphonic.ai/ai-call-centre/" target="_blank" rel="noopener noreferrer">AI call centre setup guide</a>.
+        The steps in this guide follow the process described in
+        <a href="https://botphonic.ai/ai-call-centre/" target="_blank" rel="noopener noreferrer">Botphonic's AI call centre setup walkthrough</a>.
       </p>
     </section>
 
     <section id="before-you-begin">
       <h2>2. Before You Begin</h2>
+
       <p>
         Prepare the information your assistant will need before starting the
         configuration. Having these details ready makes it easier to define
@@ -456,6 +503,7 @@
       </p>
 
       <h3>Information to Prepare</h3>
+
       <ul>
         <li>Business name and a brief description of its services.</li>
         <li>The purpose of the assistant, such as answering enquiries or following up with leads.</li>
@@ -474,22 +522,25 @@
 
     <section id="accessing-botphonic">
       <h2>3. Accessing Botphonic</h2>
+
       <p>
-        Open the
-        <a href="https://app.botphonic.ai/" target="_blank" rel="noopener noreferrer">Botphonic sign-in page</a>
-        to access your account. If you are a new user, choose the sign-up option
-        and complete the account registration process.
+        Open the <a href="https://app.botphonic.ai/" target="_blank" rel="noopener noreferrer">Botphonic application</a>
+        to access your account. If you are a new user, select the sign-up
+        option and complete the registration process. You can also visit the
+        <a href="https://botphonic.ai/" target="_blank" rel="noopener noreferrer">Botphonic website</a>
+        to learn more about the platform.
       </p>
 
       <div class="figure">
         <img
           src="https://botphonic.ai/wp-content/uploads/2025/08/0.webp"
-          alt="Botphonic account registration page showing the account creation form"
+          alt="Botphonic account registration page"
           loading="lazy">
         <div class="caption">Figure 1. Botphonic account registration page.</div>
       </div>
 
       <h3>Sign In to Your Account</h3>
+
       <ol>
         <li>Open the Botphonic application.</li>
         <li>Enter your registered email address and password.</li>
@@ -504,24 +555,26 @@
 
     <section id="creating-assistant">
       <h2>4. Creating an AI Assistant</h2>
+
       <p>
-        After signing in, start creating an assistant. Botphonic's setup
-        walkthrough identifies the Create Assistant option in the upper-right
-        area of the assistant screen.
+        After signing in, start creating an assistant. Follow the
+        <a href="https://botphonic.ai/ai-call-centre/" target="_blank" rel="noopener noreferrer">Botphonic setup walkthrough</a>
+        to understand the assistant creation process. The Create Assistant
+        option is available in the assistant dashboard.
       </p>
 
       <div class="figure">
         <img
           src="https://botphonic.ai/wp-content/uploads/2025/08/1.webp"
-          alt="Botphonic assistant dashboard showing the Create Assistant option"
+          alt="Botphonic dashboard showing the assistant creation option"
           loading="lazy">
         <div class="caption">Figure 2. Creating an assistant from the Botphonic dashboard.</div>
       </div>
 
       <h3>Choose How to Start</h3>
-      <p>
-        Botphonic provides two starting options:
-      </p>
+
+      <p>Botphonic provides two starting options:</p>
+
       <ul>
         <li><strong>Start from Scratch:</strong> Build an assistant based on your requirements.</li>
         <li><strong>Pre-built Template:</strong> Start with an available template and adapt it to your business needs.</li>
@@ -534,12 +587,14 @@
 
     <section id="assistant-type">
       <h2>5. Selecting the Assistant Type</h2>
+
       <p>
         Select the assistant type according to the direction of the calls it
         needs to handle.
       </p>
 
       <h3>Inbound Assistant</h3>
+
       <p>
         An inbound assistant handles calls received from customers or other
         callers. It can respond to enquiries and follow the configured
@@ -547,6 +602,7 @@
       </p>
 
       <h3>Outbound Assistant</h3>
+
       <p>
         An outbound assistant makes calls to contacts for purposes such as
         lead follow-ups, reminders or other business communication.
@@ -560,12 +616,14 @@
             <th>Example use case</th>
           </tr>
         </thead>
+
         <tbody>
           <tr>
             <td>Inbound</td>
             <td>Handles incoming calls.</td>
             <td>Responding to customer enquiries.</td>
           </tr>
+
           <tr>
             <td>Outbound</td>
             <td>Makes calls to selected contacts.</td>
@@ -581,6 +639,7 @@
 
     <section id="assistant-settings">
       <h2>6. Configuring Assistant Settings</h2>
+
       <p>
         Once you select an assistant, review the available configuration
         options. Botphonic's setup walkthrough groups these settings into
@@ -588,12 +647,14 @@
       </p>
 
       <h3>General Settings</h3>
+
       <p>
         Review the assistant's basic information and configuration. Keep its
         purpose and business context consistent with the tasks it is expected to perform.
       </p>
 
       <h3>Voice Settings</h3>
+
       <p>
         Choose the voice characteristics that suit your audience and the type
         of calls the assistant will handle. Consider whether the voice should
@@ -601,6 +662,7 @@
       </p>
 
       <h3>Call Settings</h3>
+
       <p>
         Review the available call-related options and configure them according
         to the intended calling workflow.
@@ -614,6 +676,7 @@
 
     <section id="assistant-prompt">
       <h2>7. Configuring the Assistant Prompt</h2>
+
       <p>
         The assistant prompt defines how the AI should communicate with callers.
         It provides the context, instructions and conversation structure that
@@ -621,6 +684,7 @@
       </p>
 
       <h3>Define the Assistant's Role</h3>
+
       <p>
         Explain who the assistant represents and what it is expected to do.
         For example, an assistant for a service business may answer common
@@ -628,6 +692,7 @@
       </p>
 
       <h3>Write the Greeting</h3>
+
       <p>
         Start with a short greeting that identifies the business and invites
         the caller to explain their requirement.
@@ -641,6 +706,7 @@
       </div>
 
       <h3>Define the Main Conversation</h3>
+
       <p>
         Describe how the assistant should respond to common questions and
         handle different caller requirements. Include instructions for
@@ -648,6 +714,7 @@
       </p>
 
       <h3>Define the Closing Message</h3>
+
       <p>
         Add a suitable closing message so the assistant can end the
         conversation politely after addressing the caller's requirement.
@@ -669,18 +736,21 @@
 
     <section id="call-actions">
       <h2>8. Adding Call Actions</h2>
+
       <p>
         Call actions allow the assistant to perform tasks as part of the
         calling workflow. Botphonic supports actions before, during and after calls.
       </p>
 
       <h3>Before a Call</h3>
+
       <p>
         Configure any required preparation or workflow actions that need to
         take place before the conversation begins.
       </p>
 
       <h3>During a Call</h3>
+
       <p>
         Define actions that may be triggered while speaking with a caller.
         Depending on the configured workflow, these may include collecting
@@ -688,6 +758,7 @@
       </p>
 
       <h3>After a Call</h3>
+
       <p>
         Configure follow-up activities that should take place after the
         conversation, such as recording information or triggering a connected workflow.
@@ -700,15 +771,18 @@
             <th>Action examples</th>
           </tr>
         </thead>
+
         <tbody>
           <tr>
             <td>Before the call</td>
             <td>Prepare the required calling workflow.</td>
           </tr>
+
           <tr>
             <td>During the call</td>
             <td>Collect details, respond to enquiries or transfer the caller.</td>
           </tr>
+
           <tr>
             <td>After the call</td>
             <td>Record details and initiate follow-up activities.</td>
@@ -717,13 +791,15 @@
       </table>
 
       <p>
-        For additional information about connected workflows, refer to
-        <a href="https://docs.botphonic.ai/integrations/getting-started" target="_blank" rel="noopener noreferrer">Botphonic's integration documentation</a>.
+        If an action requires information from another application, check the
+        <a href="https://docs.botphonic.ai/integrations/getting-started" target="_blank" rel="noopener noreferrer">Botphonic integration setup documentation</a>
+        for the relevant connection requirements.
       </p>
     </section>
 
     <section id="deployment">
       <h2>9. Configuring Deployment</h2>
+
       <p>
         After configuring the assistant and its call behaviour, prepare it
         for deployment. This includes connecting the required phone number
@@ -731,6 +807,7 @@
       </p>
 
       <h3>Connect the Assistant Number</h3>
+
       <p>
         Follow the available number configuration process to connect the
         assistant with the phone number used for the intended calling workflow.
@@ -738,6 +815,7 @@
       </p>
 
       <h3>Review External Integrations</h3>
+
       <p>
         If the assistant needs to work with another business application,
         review the relevant integration requirements. For example, a calendar
@@ -747,11 +825,12 @@
 
       <p>
         Refer to the
-        <a href="https://docs.botphonic.ai/integrations/getting-started" target="_blank" rel="noopener noreferrer">Botphonic integration guide</a>
-        for supported integration workflows.
+        <a href="https://docs.botphonic.ai/integrations/getting-started" target="_blank" rel="noopener noreferrer">integration setup guide</a>
+        when configuring a connected application.
       </p>
 
       <h3>Understand Webhooks</h3>
+
       <p>
         Webhooks can be used when a configured external workflow needs to
         exchange information with another application. They are an optional
@@ -761,12 +840,14 @@
 
     <section id="testing">
       <h2>10. Testing the Assistant</h2>
+
       <p>
         Test the assistant before using it for live calls. Botphonic's setup
         walkthrough includes a Test Your Live Agent step after configuration.
       </p>
 
       <h3>What to Check During Testing</h3>
+
       <ul>
         <li>Does the assistant introduce itself correctly?</li>
         <li>Does it understand common caller questions?</li>
@@ -790,6 +871,7 @@
 
     <section id="review">
       <h2>11. Reviewing Your Assistant Configuration</h2>
+
       <p>
         Before putting the assistant into regular use, review the complete
         configuration. Check that the assistant's purpose, conversation,
@@ -797,6 +879,7 @@
       </p>
 
       <h3>Final Review Checklist</h3>
+
       <ul class="checklist">
         <li>Account access is working.</li>
         <li>The assistant has been created.</li>
@@ -858,21 +941,6 @@
           flow and issues with configured actions before the assistant handles
           live calls.
         </p>
-      </div>
-
-      <h3>Official Botphonic Resources</h3>
-      <p>
-        Use the following resources for account access, product information
-        and feature-specific guidance.
-      </p>
-
-      <div class="resource-links">
-        <a href="https://botphonic.ai/" target="_blank" rel="noopener noreferrer">Botphonic Website</a>
-        <a href="https://app.botphonic.ai/" target="_blank" rel="noopener noreferrer">Sign In to Botphonic</a>
-        <a href="https://botphonic.ai/ai-call-centre/" target="_blank" rel="noopener noreferrer">Setup Walkthrough</a>
-        <a href="https://docs.botphonic.ai/" target="_blank" rel="noopener noreferrer">Documentation</a>
-        <a href="https://docs.botphonic.ai/integrations/getting-started" target="_blank" rel="noopener noreferrer">Integration Guide</a>
-        <a href="https://docs.botphonic.ai/docs/build/knowledge-base" target="_blank" rel="noopener noreferrer">Knowledge Base Guide</a>
       </div>
     </section>
 
