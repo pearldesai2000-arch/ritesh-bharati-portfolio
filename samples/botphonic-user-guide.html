@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -49,14 +50,12 @@
     table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px}
     th,td{border:1px solid var(--border);padding:11px 13px;text-align:left;vertical-align:top}
     th{background:var(--soft);color:var(--navy);font-weight:600}
-    .checklist{list-style:none;padding:0}.checklist li{padding:9px 0 9px 28px;border-bottom:1px solid #edf0f3;position:relative}
-    .checklist li::before{content:"✓";position:absolute;left:3px;color:var(--blue);font-weight:700}
     .faq{padding:15px 0;border-bottom:1px solid var(--border)}.faq h3{margin:0 0 7px;font-size:15px}.faq p{margin:0}
     .step-list li{margin-bottom:11px}.small{font-size:13px;color:var(--muted)}
     footer{background:var(--navy);color:#dce6ef;padding:25px 6%;text-align:center;font-size:12px}
     footer a{color:#fff}
     @media(max-width:850px){.layout{grid-template-columns:1fr;margin-top:20px}.sidebar{position:static}.toc{columns:2}main{padding:26px 22px}}
-    @media(max-width:560px){.nav{align-items:flex-start;flex-direction:column}.nav-links{gap:12px}.page-header{padding:32px 6%}.layout{padding:0 12px}main{padding:23px 17px}.toc{columns:1}table{display:block;overflow-x:auto}.figure{padding:10px}}
+    @media(max-width:560px){.nav{align-items:flex-start;flex-direction:column}.nav-links{gap:12px}.page-header{padding:32px 6%}.layout{padding:0 12px}main{padding:23px 17px}.toc{columns:1}table{display:block;overflow-x:auto}}
 
     .toc>li>a{font-weight:600}.toc ul{list-style:none;margin:0 0 7px 12px;padding:0 0 0 9px;border-left:1px solid var(--border)}.toc ul a{font-size:11px;padding:4px 7px}.result{margin:17px 0 22px;padding:12px 16px;background:#f3f7fa;border-left:3px solid #5b8db8}.result strong{color:var(--navy)}.ui-shot{max-width:100%;overflow:hidden}.ui-shot img{max-width:100%;height:auto;object-fit:contain}.ui-shot figcaption{line-height:1.5}.ui-shot + .ui-shot{margin-top:52px;padding-top:8px}
     @media(max-width:560px){.toc ul{margin-left:7px}.toc ul a{font-size:11px}.ui-shot{margin-left:-2px;margin-right:-2px}}
@@ -97,11 +96,11 @@
 </div>
 </header>
 <div class="layout">
-<aside class="sidebar">
+<aside class="sidebar" aria-label="Table of Contents">
 <h2>
      Table of Contents
     </h2>
-<ol class="toc"><li><a href="#introduction">1. Introduction</a></li><li><a href="#before-you-begin">2. Pre-Setup Requirements</a><ul><li><a href="#before-you-begin-information-to-prepare">Information to prepare</a></li></ul></li><li><a href="#accessing-botphonic">3. Accessing Botphonic</a><ul><li><a href="#accessing-botphonic-sign-in-or-create-an-account">Sign in or create an account</a></li></ul></li><li><a href="#creating-assistant">4. Creating an AI Assistant</a><ul><li><a href="#creating-assistant-create-the-assistant">Create the assistant</a></li></ul></li><li><a href="#assistant-type">5. Selecting the Assistant Type</a><ul><li><a href="#assistant-type-select-the-type">Select the type</a></li></ul></li><li><a href="#assistant-settings">6. Configuring Assistant Settings</a><ul><li><a href="#assistant-settings-review-general-settings">6.1. Review general settings</a></li><li><a href="#assistant-settings-review-voice-settings">6.2. Review voice settings</a></li><li><a href="#assistant-settings-review-call-settings">6.3. Review call settings</a></li></ul></li><li><a href="#assistant-prompt">7. Configuring the Assistant Prompt</a><ul><li><a href="#assistant-prompt-build-the-prompt-around-the-call">7.1. Build the prompt around the call</a></li><li><a href="#assistant-prompt-check-the-prompt-before-saving">7.2. Check the prompt before saving</a></li></ul></li><li><a href="#call-actions">8. Adding Call Actions</a><ul><li><a href="#call-actions-plan-and-configure-an-action">Plan and configure an action</a></li></ul></li><li><a href="#deployment">9. Configuring Deployment</a><ul><li><a href="#deployment-connect-a-phone-number">9.1. Connect a phone number</a></li><li><a href="#deployment-review-connected-applications">9.2. Review connected applications</a></li><li><a href="#deployment-consider-webhooks-only-when-required">Configure the Inbound Call Webhook</a></li></ul></li><li><a href="#testing">10. Testing the Assistant</a><ul><li><a href="#testing-run-a-structured-test">10.1. Run a structured test</a></li><li><a href="#testing-test-the-assistant-with-different-call-scenarios">10.2. Test the Assistant with Different Call Scenarios</a></li><li><a href="#testing-troubleshooting">Troubleshoot Assistant Test Failures</a></li></ul></li><li><a href="#frequently-asked-questions">11. Frequently Asked Questions</a></li></ol>
+<ol class="toc"><li><a href="#introduction">1. Introduction</a></li><li><a href="#before-you-begin">2. Pre-Setup Requirements</a><ul><li><a href="#before-you-begin-information-to-prepare">Information to prepare</a></li></ul></li><li><a href="#accessing-botphonic">3. Accessing Botphonic</a><ul><li><a href="#accessing-botphonic-sign-in-or-create-an-account">Sign in or create an account</a></li></ul></li><li><a href="#creating-assistant">4. Creating an AI Assistant</a><ul><li><a href="#creating-assistant-create-the-assistant">Create the assistant</a></li></ul></li><li><a href="#assistant-type">5. Selecting the Assistant Type</a><ul><li><a href="#assistant-type-select-the-type">Select the type</a></li></ul></li><li><a href="#assistant-settings">6. Configuring Assistant Settings</a><ul><li><a href="#assistant-settings-review-general-settings">6.1. Review general settings</a></li><li><a href="#assistant-settings-review-voice-settings">6.2. Review voice settings</a></li><li><a href="#assistant-settings-review-call-settings">6.3. Review call settings</a></li></ul></li><li><a href="#assistant-prompt">7. Configuring the Assistant Prompt</a><ul><li><a href="#assistant-prompt-build-the-prompt-around-the-call">7.1. Build the prompt around the call</a></li><li><a href="#assistant-prompt-check-the-prompt-before-saving">7.2. Check the prompt before saving</a></li></ul></li><li><a href="#call-actions">8. Adding Call Actions</a><ul><li><a href="#call-actions-plan-and-configure-an-action">Plan and configure an action</a></li></ul></li><li><a href="#deployment">9. Configuring Deployment</a><ul><li><a href="#deployment-connect-a-phone-number">9.1. Connect a phone number</a></li><li><a href="#deployment-review-connected-applications">9.2. Review connected applications</a></li><li><a href="#deployment-configure-webhooks-when-required">9.3. Configure webhooks when required</a></li></ul></li><li><a href="#testing">10. Testing the Assistant</a><ul><li><a href="#testing-run-a-structured-test">10.1. Run a structured test</a></li><li><a href="#testing-test-the-assistant-with-different-call-scenarios">10.2. Test the Assistant with Different Call Scenarios</a></li><li><a href="#testing-troubleshooting">Troubleshoot Assistant Test Failures</a></li></ul></li><li><a href="#frequently-asked-questions">11. Frequently Asked Questions</a></li></ol>
 </aside>
 <main>
 <section id="introduction">
@@ -206,61 +205,35 @@
 <h2>
       3. Accessing Botphonic
      </h2>
-     <p>
+<p>
       Open the Botphonic application and access your workspace before creating an assistant.
-     </p>
-<h3 id="accessing-botphonic-sign-in-or-create-an-account">
+</p>
+</p>
+<h3 class="numbered-subsection" data-section-number="3.1." id="accessing-botphonic-sign-in-or-create-an-account">
       Sign in or create an account
      </h3>
 <ol class="step-list">
 <li>
-       Open the <a href="https://app.botphonic.ai/" rel="noopener noreferrer" target="_blank">Botphonic application</a>.
+       Open the <a href="https://botphonic.ai/" rel="noopener noreferrer" target="_blank">Botphonic website</a>.
       </li>
 <li>
-       If you already have an account, choose the sign-in option and enter the credentials associated with it.
+       Select the sign-in or account registration option.
       </li>
 <li>
-       If you are a new user, choose the sign-up option and complete the requested business and personal information.
+       If you already have an account, enter your registered credentials and sign in.
       </li>
 <li>
-       Submit the form and follow any verification or confirmation instructions shown by Botphonic.
+       If you are a new user, complete the account registration process using the details requested on screen.
       </li>
 <li>
-       After registration, sign in and confirm that the workspace or assistant dashboard opens.
+       After signing in, open your workspace and check that you can access the assistant dashboard.
       </li>
 </ol>
-<div class="note">
-<strong>
-       If you cannot access the workspace:
-      </strong>
-      Check that you are using the account associated with your registration. Use the account recovery option shown on the sign-in page if you cannot access your credentials.
-     </div>
-<p class="small">
-      The registration fields and verification steps may change. Follow the current instructions displayed in the application rather than relying on a fixed list of field names.
-     </p>
-     <figure class="ui-shot">
-<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/1.webp" rel="noopener noreferrer" target="_blank">
-<img alt="Botphonic assistant dashboard with the Create Assistant button highlighted" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/1.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/>
-</a>
-<figcaption class="caption">
-<strong>
-        Botphonic interface:
-       </strong>
-       Assistant dashboard displayed after sign-in. The Create Assistant control is highlighted as the next step in the setup process.
-       <span>
-        Screenshot from Botphonic's published setup walkthrough; the live interface may change.
-       </span>
-<span class="small">
-        Select the screenshot to open the source image at full size.
-       </span>
-</figcaption>
-</figure>
-
 <div class="result">
 <strong>
        Expected result:
       </strong>
-      You are ready to create an assistant when the Botphonic workspace or dashboard opens successfully. If it does not, check that you used the correct sign-in details and complete any verification prompt shown by the application.
+      You can access the Botphonic workspace and the area used to create and manage assistants.
      </div>
 </section>
 <section id="creating-assistant">
@@ -268,59 +241,37 @@
       4. Creating an AI Assistant
      </h2>
 <p>
-      After signing in, open the assistant dashboard and locate the
-      <strong>
-       Create Assistant
-      </strong>
-      option. Botphonic's setup walkthrough places assistant creation after account setup. The creation flow then lets you start from scratch or use a pre-built template.
+      Create an assistant for the business task you identified during preparation. Keep its name and purpose clear so that you can recognise it when managing multiple assistants.
      </p>
-<h3 id="creating-assistant-create-the-assistant">
+<h3 class="numbered-subsection" data-section-number="4.1." id="creating-assistant-create-the-assistant">
       Create the assistant
      </h3>
 <ol class="step-list">
 <li>
-       From the assistant dashboard, select
-       <strong>
-        Create Assistant
-       </strong>
-       .
+       Open the assistant dashboard from your Botphonic workspace.
       </li>
 <li>
-       Review the available starting options.
+       Select the option to create a new assistant. The button label may vary with the current interface.
       </li>
 <li>
-       Choose
-       <strong>
-        Start from Scratch
-       </strong>
-       if you want to define the assistant around your own requirements.
+       Enter a name that identifies the assistant's business purpose, such as "Appointment Enquiry Assistant".
       </li>
 <li>
-       Choose a
-       <strong>
-        Pre-built Template
-       </strong>
-       if an available template matches your use case. Review its starting configuration before adapting it.
+       Add a short description if the workspace provides a description field.
       </li>
 <li>
-       Continue to the assistant-type selection and choose the call direction described in Section 5.
+       Save or continue to open the assistant configuration screen.
       </li>
 </ol>
-<div class="note">
-<strong>
-       Choosing a starting point:
-      </strong>
-      Starting from scratch gives you a blank starting point. A template can reduce initial setup, but you should still review its instructions and settings to ensure they match your business.
-     </div>
 <figure class="ui-shot">
-<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/2.webp" rel="noopener noreferrer" target="_blank">
-<img alt="Botphonic Create New Assistant dialog showing Start from Scratch and Browse our Templates" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/2.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/>
+<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/1.webp" rel="noopener noreferrer" target="_blank">
+<img alt="Botphonic assistant dashboard showing the area to create and manage AI assistants" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/1.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/>
 </a>
 <figcaption class="caption">
 <strong>
         Botphonic interface:
        </strong>
-       Creation dialog showing the two documented starting options.
+       Assistant dashboard used to access and manage assistants.
        <span>
         Screenshot from Botphonic's published setup walkthrough; the live interface may change.
        </span>
@@ -329,12 +280,28 @@
        </span>
 </figcaption>
 </figure>
-
+<figure class="ui-shot">
+<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/2.webp" rel="noopener noreferrer" target="_blank">
+<img alt="Botphonic create assistant screen showing assistant creation options" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/2.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/>
+</a>
+<figcaption class="caption">
+<strong>
+        Botphonic interface:
+       </strong>
+       Assistant creation screen.
+       <span>
+        Screenshot from Botphonic's published setup walkthrough; the live interface may change.
+       </span>
+<span class="small">
+        Select the screenshot to open the source image at full size.
+       </span>
+</figcaption>
+</figure>
 <div class="result">
 <strong>
        Expected result:
       </strong>
-      You should now have a new assistant entry or be taken to the next assistant setup screen. If the creation dialog remains open, check that you selected one of the available starting options and completed the required fields.
+      A new assistant is created and is available in your workspace for configuration.
      </div>
 </section>
 <section id="assistant-type">
@@ -342,103 +309,37 @@
       5. Selecting the Assistant Type
      </h2>
 <p>
-      Choose the assistant type according to whether it needs to receive calls or make calls. This decision affects the purpose of the prompt, the information the assistant needs and the way you test it.
+      Choose the assistant type according to how the business needs to communicate with callers. The selection determines whether the assistant receives incoming calls or makes outgoing calls.
      </p>
-<table>
-<thead>
-<tr>
-<th>
-         Type
-        </th>
-<th>
-         Call direction
-        </th>
-<th>
-         Example use case
-        </th>
-<th>
-         What to prepare
-        </th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<strong>
-          Inbound
-         </strong>
-</td>
-<td>
-         Receives incoming calls.
-        </td>
-<td>
-         Answering customer enquiries or routing callers.
-        </td>
-<td>
-         Common questions, approved answers, routing rules and hand-off conditions.
-        </td>
-</tr>
-<tr>
-<td>
-<strong>
-          Outbound
-         </strong>
-</td>
-<td>
-         Makes calls to selected contacts.
-        </td>
-<td>
-         Following up with leads or communicating reminders.
-        </td>
-<td>
-         Call purpose, contact context, opening message, questions and call-ending rules.
-        </td>
-</tr>
-</tbody>
-</table>
-<h3 id="assistant-type-select-the-type">
+<h3 class="numbered-subsection" data-section-number="5.1." id="assistant-type-select-the-type">
       Select the type
      </h3>
-<ol class="step-list">
+<ul>
 <li>
-       Review the inbound and outbound options presented in the assistant creation flow.
-      </li>
-<li>
-       Select
-       <strong>
-        Inbound
-       </strong>
-       if the assistant is intended to handle calls coming into your business.
-      </li>
-<li>
-       Select
-       <strong>
-        Outbound
-                 </strong>
-       if the assistant is intended to call contacts for a defined business purpose.
-      </li>
-<li>
-       Continue with the selected assistant and open its configuration.
-      </li>
-<li>
-       Check that the selected type matches the phone-number and calling workflow you plan to use.
-      </li>
-</ol>
-<div class="note">
 <strong>
-       Example:
-      </strong>
-      An assistant that answers questions from people calling a service desk is inbound. An assistant that calls a lead after an enquiry is submitted is outbound.
-     </div>
+        Inbound:
+       </strong>
+       Choose this option when the assistant needs to receive and respond to calls initiated by customers or other callers.
+      </li>
+<li>
+<strong>
+        Outbound:
+       </strong>
+       Choose this option when the assistant is intended to call contacts for a defined business purpose.
+      </li>
+</ul>
+<p>
+      Select the appropriate option in the assistant setup screen. If you need both inbound and outbound calling, check whether your workspace requires separate assistants or configurations for each call direction.
+     </p>
 <figure class="ui-shot">
 <a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/3.webp" rel="noopener noreferrer" target="_blank">
-<img alt="Botphonic Choose Type of Assistant screen with Outbound and Inbound options" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/3.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/>
+<img alt="Botphonic assistant type selection screen showing inbound and outbound options" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/3.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/>
 </a>
 <figcaption class="caption">
 <strong>
         Botphonic interface:
        </strong>
-       Assistant-type selection screen with Inbound and Outbound choices.
+       Assistant type selection with inbound and outbound options.
        <span>
         Screenshot from Botphonic's published setup walkthrough; the live interface may change.
        </span>
@@ -451,151 +352,366 @@
 <strong>
        Expected result:
       </strong>
-      Before continuing, confirm that the selected type matches the intended call direction. An inbound workflow must be tested as an incoming-call use case; an outbound workflow must be tested as an outgoing-call use case.
+      The assistant is set up for the intended call direction. Confirm the selection before continuing with the remaining configuration.
      </div>
 </section>
 <section id="assistant-settings">
-<h2>6. Configuring Assistant Settings</h2>
-<p>Once you have selected the assistant type, configure the three areas shown on the assistant settings screen: <strong>General</strong>, <strong>Voice</strong> and <strong>Call Configuration</strong>. Work through them in that order. The available options may differ by account and assistant type, so use the labels and help text in your workspace rather than assuming that every account has identical fields.</p>
-<h3 class="numbered-subsection" data-section-number="6.1." id="assistant-settings-review-general-settings">Configure general settings</h3>
-<ol class="step-list">
-<li>Open the assistant you created and select the <strong>General</strong> tab in its configuration area.</li>
-<li>Review the assistant name. If it needs to be changed, enter a clear name that identifies its purpose, such as <em>Inbound Enquiry Assistant</em> or <em>Lead Follow-up Assistant</em>.</li>
-<li>Review the business or assistant information displayed in this tab. Compare it with the approved details you prepared in Section 2 and correct any inaccurate or outdated information.</li>
-<li>For each remaining field displayed, read its label and help text. Enter a value only when you understand what the field controls and have the correct information available. Leave optional or unclear fields unchanged.</li>
-<li>Save the changes if the workspace provides a save control. Reopen the General tab and check that the updated information is displayed.</li>
-</ol>
-<h3 class="numbered-subsection" data-section-number="6.2." id="assistant-settings-review-voice-settings">Review voice settings</h3>
-<ol class="step-list">
-<li>Open the <strong>Voice</strong> tab in the assistant settings.</li>
-<li>Review the available voice options. Select a voice that suits the assistant's purpose, intended audience and business communication style.</li>
-<li>If the workspace provides voice previews, listen to the available options before making a selection.</li>
-<li>Review any additional voice controls displayed in your account. Use the field descriptions to understand their effect and avoid changing settings without a clear requirement.</li>
-<li>Save the selection if required. If a preview or test option is available, use it to check that the selected voice is clear and appropriate.</li>
-</ol>
-<h3 class="numbered-subsection" data-section-number="6.3." id="assistant-settings-review-call-settings">Review call settings</h3>
-<ol class="step-list">
-<li>Open the <strong>Call Configuration</strong> tab.</li>
-<li>Review the call-related options available for the selected assistant type. Inbound and outbound assistants may display different settings.</li>
-<li>Check each field against the intended call workflow. Use the information prepared in Section 2 to confirm the required behaviour.</li>
-<li>Read the field descriptions before changing any option that affects call handling, routing or call completion.</li>
-<li>Save the configuration and review the displayed values before moving to the assistant prompt.</li>
-</ol>
-<div class="note"><strong>Configuration reminder:</strong> The published walkthrough shows the assistant settings area, but it does not establish that every account has the same fields. Use the options and descriptions displayed in your own workspace.</div>
+<h2>
+      6. Configuring Assistant Settings
+     </h2>
+<p>
+      Review the available settings before writing the assistant prompt. These options control how the assistant is identified, how it speaks and how it handles calls. The names and availability of individual settings may vary by account.
+     </p>
+<h3 class="numbered-subsection" data-section-number="6.1." id="assistant-settings-review-general-settings">
+      Review general settings
+     </h3>
+<p>
+      Check the general details associated with the assistant. Confirm that its name and description reflect the intended business task. If the workspace provides language or other general options, select values that match the callers and use case.
+     </p>
+<h3 class="numbered-subsection" data-section-number="6.2." id="assistant-settings-review-voice-settings">
+      Review voice settings
+     </h3>
+<p>
+      Select a voice that suits the intended audience and calling purpose. If voice settings are available, review the language, voice selection, speaking speed and other controls provided in your workspace. Listen to a preview if the option is available.
+     </p>
+<h3 class="numbered-subsection" data-section-number="6.3." id="assistant-settings-review-call-settings">
+      Review call settings
+     </h3>
+<p>
+      Review the available call controls, such as call duration, silence handling, recording or transfer options. Enable only the settings required for the use case and follow your organisation's call-recording and privacy requirements.
+     </p>
 <figure class="ui-shot">
-<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/5.webp" rel="noopener noreferrer" target="_blank"><img alt="Botphonic assistant settings screen showing configuration tabs" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/5.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/></a>
-<figcaption class="caption"><strong>Botphonic interface:</strong> Assistant settings screen showing the configuration area. <span>Screenshot from Botphonic's published setup walkthrough; the live interface may change.</span><span class="small">Select the screenshot to open the source image at full size.</span></figcaption>
+<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/5.webp" rel="noopener noreferrer" target="_blank">
+<img alt="Botphonic assistant configuration screen showing general, voice and call settings" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/5.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/>
+</a>
+<figcaption class="caption">
+<strong>
+        Botphonic interface:
+       </strong>
+       Assistant configuration settings.
+       <span>
+        Screenshot from Botphonic's published setup walkthrough; the live interface may change.
+       </span>
+<span class="small">
+        Select the screenshot to open the source image at full size.
+       </span>
+</figcaption>
 </figure>
-<div class="result"><strong>Expected result:</strong> The assistant's general details, selected voice and call settings are saved and match the intended use case. Review the settings again if any value is missing or differs from the required configuration.</div>
+<div class="result">
+<strong>
+       Expected result:
+      </strong>
+      The assistant's general, voice and call settings match the intended use case. Save the configuration if the workspace requires it.
+     </div>
 </section>
 <section id="assistant-prompt">
-<h2>7. Configuring the Assistant Prompt</h2>
-<p>The prompt defines how the assistant should communicate, what information it can use and how it should handle different caller requests. Write it around the task the assistant must complete rather than using broad instructions such as "help the customer".</p>
-<h3 class="numbered-subsection" data-section-number="7.1." id="assistant-prompt-build-the-prompt-around-the-call">Build the prompt around the call</h3>
-<p>Use the following structure to organise the assistant's instructions:</p>
-<table>
-<thead><tr><th>Prompt element</th><th>What to include</th></tr></thead>
-<tbody>
-<tr><td><strong>Role and purpose</strong></td><td>Identify the assistant, the business it represents and the reason for the call.</td></tr>
-<tr><td><strong>Opening</strong></td><td>Define how the assistant should greet the caller or introduce the purpose of an outbound call.</td></tr>
-<tr><td><strong>Approved information</strong></td><td>Provide accurate business details, service information and answers the assistant is allowed to give.</td></tr>
-<tr><td><strong>Conversation flow</strong></td><td>Set out the questions to ask, the information to collect and the order in which to handle the call.</td></tr>
-<tr><td><strong>Boundaries</strong></td><td>Explain what the assistant must not assume, promise or answer without reliable information.</td></tr>
-<tr><td><strong>Actions and hand-off</strong></td><td>State when to trigger a configured action or transfer the caller to a human team member.</td></tr>
-<tr><td><strong>Closing</strong></td><td>Explain how to confirm the outcome and end the conversation.</td></tr>
-</tbody>
-</table>
-<p>Write the instructions in clear, direct language. Use specific conditions where the assistant needs to make a decision. For example, state which caller response should trigger a hand-off rather than simply telling the assistant to transfer difficult calls.</p>
-<h3 class="numbered-subsection" data-section-number="7.2." id="assistant-prompt-check-the-prompt-before-saving">Check the prompt before saving</h3>
-<ol class="step-list">
-<li>Open the assistant's <strong>Prompt</strong> or instruction area in the workspace.</li>
-<li>Enter the prompt using the structure above. Replace examples with approved information for your business and call use case.</li>
-<li>Check that the assistant's role, call purpose, questions, boundaries and closing instructions are consistent.</li>
-<li>Confirm that every action mentioned in the prompt is configured and available. Remove instructions that refer to actions or integrations that are not enabled.</li>
-<li>Save the prompt and review the saved text for missing or duplicated instructions.</li>
-</ol>
+<h2>
+      7. Configuring the Assistant Prompt
+     </h2>
+<p>
+      The prompt defines the assistant's role, the information it can use, how it should respond and what it must do during a call. Write instructions that are specific to the business task rather than relying on broad directions.
+     </p>
+<h3 class="numbered-subsection" data-section-number="7.1." id="assistant-prompt-build-the-prompt-around-the-call">
+      Build the prompt around the call
+     </h3>
+<p>
+      Organise the prompt so that the assistant can follow the conversation in a consistent order. Include the following details:
+     </p>
+<ul>
+<li>
+<strong>
+        Role and identity:
+       </strong>
+       Explain who the assistant represents and how it should introduce itself.
+      </li>
+<li>
+<strong>
+        Purpose:
+       </strong>
+       State the main reason for the call and the outcome the assistant should work towards.
+      </li>
+<li>
+<strong>
+        Business information:
+       </strong>
+       Provide approved facts about services, operating hours, policies and other relevant details.
+      </li>
+<li>
+<strong>
+        Conversation flow:
+       </strong>
+       Describe how the assistant should greet the caller, understand the request, ask questions and respond.
+      </li>
+<li>
+<strong>
+        Information collection:
+       </strong>
+       Identify the details the assistant may need to collect and when to ask for them.
+      </li>
+<li>
+<strong>
+        Boundaries:
+       </strong>
+       Explain what the assistant must not answer, promise or do.
+      </li>
+<li>
+<strong>
+        Actions and hand-off:
+       </strong>
+       Define when to trigger a configured action or transfer the conversation to a human.
+      </li>
+<li>
+<strong>
+        Call closing:
+       </strong>
+       Explain how to confirm the outcome and end the call politely.
+      </li>
+</ul>
 <div class="example">
-<div class="example-title">Example prompt outline</div>
-<p><strong>Role:</strong> You are the inbound enquiry assistant for [Business Name].</p>
-<p><strong>Purpose:</strong> Answer questions about [approved services] and collect the details needed for the team to follow up.</p>
-<p><strong>Conversation:</strong> Greet the caller, understand the reason for the call, answer using the approved information and ask only for details required for the enquiry.</p>
-<p><strong>Boundaries:</strong> Do not invent prices, availability or policies. If the answer is not in the approved information, explain that the team will need to confirm it.</p>
-<p><strong>Hand-off:</strong> Transfer the call only when the defined hand-off condition is met and the transfer action is configured.</p>
-<p><strong>Closing:</strong> Summarise the enquiry and explain the next step before ending the call.</p>
-<p class="small">This is a starting outline. Replace the placeholders and adapt the instructions to the actual business process.</p>
+<div class="example-title">
+       Example prompt structure
+      </div>
+<p>
+<strong>
+        Role:
+       </strong>
+       You are the AI voice assistant for [Business Name].
+      </p>
+<p>
+<strong>
+        Purpose:
+       </strong>
+       Help callers with [defined enquiry or task].
+      </p>
+<p>
+<strong>
+        Information:
+       </strong>
+       Use only the approved business information provided in this prompt or connected knowledge source.
+      </p>
+<p>
+<strong>
+        Conversation:
+       </strong>
+       Greet the caller, understand the request, ask only for the details needed and respond in clear language.
+      </p>
+<p>
+<strong>
+        Boundaries:
+       </strong>
+       Do not guess, invent policies or make commitments that are not supported by the approved information.
+      </p>
+<p>
+<strong>
+        Hand-off:
+       </strong>
+       If the request is outside your scope, follow the defined transfer or escalation process.
+      </p>
+<p>
+<strong>
+        Closing:
+       </strong>
+       Summarise the next step and end the call politely.
+      </p>
 </div>
+<h3 class="numbered-subsection" data-section-number="7.2." id="assistant-prompt-check-the-prompt-before-saving">
+      Check the prompt before saving
+     </h3>
+<p>
+      Read the prompt from the assistant's perspective. Check that the instructions are clear, do not conflict with one another and describe what to do when the caller's request is unclear or outside the assistant's scope.
+     </p>
+<ol class="step-list">
+<li>
+       Confirm that the assistant's role and call objective are clearly stated.
+      </li>
+<li>
+       Check that business information is accurate and approved for use.
+      </li>
+<li>
+       Make sure the conversation flow does not ask for the same information repeatedly.
+      </li>
+<li>
+       Confirm that the assistant knows when to use a configured action and when to hand off a request.
+      </li>
+<li>
+       Remove instructions that are vague, duplicated or inconsistent.
+      </li>
+<li>
+       Save the prompt and test it before using the assistant for live calls.
+      </li>
+</ol>
 <figure class="ui-shot">
-<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/6.webp" rel="noopener noreferrer" target="_blank"><img alt="Botphonic assistant prompt editor showing the prompt configuration area" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/6.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/></a>
-<figcaption class="caption"><strong>Botphonic interface:</strong> Prompt editor shown in the published setup walkthrough. <span>Screenshot from Botphonic's published setup walkthrough; the live interface may change.</span><span class="small">Select the screenshot to open the source image at full size.</span></figcaption>
+<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/6.webp" rel="noopener noreferrer" target="_blank">
+<img alt="Botphonic assistant prompt configuration screen" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/6.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/>
+</a>
+<figcaption class="caption">
+<strong>
+        Botphonic interface:
+       </strong>
+       Prompt configuration area.
+       <span>
+        Screenshot from Botphonic's published setup walkthrough; the live interface may change.
+       </span>
+<span class="small">
+        Select the screenshot to open the source image at full size.
+       </span>
+</figcaption>
 </figure>
-<div class="result"><strong>Expected result:</strong> The prompt is saved and clearly defines the assistant's purpose, approved information, conversation flow, boundaries and hand-off conditions. It does not refer to actions or integrations that have not been configured.</div>
+<div class="result">
+<strong>
+       Expected result:
+      </strong>
+      The assistant has a saved prompt that defines its role, conversation flow, boundaries and expected actions.
+     </div>
 </section>
 <section id="call-actions">
-<h2>8. Adding Call Actions</h2>
-<p>Call actions let an assistant perform a defined task as part of a conversation or call workflow. The available actions depend on the features and integrations enabled in your Botphonic account. Add an action only when the call process requires it.</p>
-<p>Before configuring an action, identify when it needs to happen:</p>
-<table>
-<thead><tr><th>Stage</th><th>When to use it</th><th>Example</th></tr></thead>
-<tbody>
-<tr><td><strong>Before the call</strong></td><td>To prepare information or complete a task before the conversation starts.</td><td>Retrieve approved information needed for the call.</td></tr>
-<tr><td><strong>During the call</strong></td><td>When the caller says or requests something that should trigger an action.</td><td>Start a supported transfer or collect details needed for a follow-up.</td></tr>
-<tr><td><strong>After the call</strong></td><td>To complete a follow-up task when the conversation has ended.</td><td>Record call details or trigger a follow-up through a connected service.</td></tr>
-</tbody>
-</table>
-<h3 class="numbered-subsection" data-section-number="8.1." id="call-actions-plan-and-configure-an-action">Plan and configure an action</h3>
+<h2>
+      8. Adding Call Actions
+     </h2>
+<p>
+      Call actions allow the assistant to perform a defined task during or after a conversation, where the required action and integration are supported. Examples may include transferring a call, collecting information or triggering an external workflow.
+     </p>
+<h3 class="numbered-subsection" data-section-number="8.1." id="call-actions-plan-and-configure-an-action">
+      Plan and configure an action
+     </h3>
 <ol class="step-list">
-<li>Write down the task the assistant needs to complete. State when it should happen and what result should be produced.</li>
-<li>Decide whether the task belongs before, during or after the call. Use the matching stage in the assistant's <strong>Actions</strong> area.</li>
-<li>Select <strong>Add Action</strong> under that stage. Review the action types displayed in your workspace and choose the one that matches the task. If no suitable action is available, do not substitute an unrelated action.</li>
-<li>Read the fields displayed for the selected action. Enter the required trigger, instructions or input data only where the action requests them. Use approved information and check that any required fields are complete.</li>
-<li>If the action depends on an external application, confirm that the correct service is connected. Follow the Botphonic instructions for that integration and keep credentials in the authorised connection flow, not in the assistant prompt.</li>
-<li>Save the action. Return to the Actions area and check that it appears under the stage you selected. Review its configuration before testing.</li>
-<li>Run a test that meets the action's trigger condition. Check whether the action starts and whether the intended result is completed. If it fails, review the trigger, required inputs and connection, then test it again.</li>
+<li>
+       Identify the task the assistant needs to complete. Do not add an action unless it supports the call objective.
+      </li>
+<li>
+       Check which action types are available in your Botphonic workspace.
+      </li>
+<li>
+       Select the relevant action and provide the required configuration details.
+      </li>
+<li>
+       Define the condition that should trigger the action. Make the condition specific enough to prevent unintended execution.
+      </li>
+<li>
+       Specify the information the action needs and how the assistant should collect it from the caller.
+      </li>
+<li>
+       If the action depends on an external application, confirm that the correct service is connected. Follow the Botphonic instructions for that integration and keep credentials in the authorised connection flow, not in the assistant prompt. Review <a href="#deployment-review-connected-applications">Section 9.2, Review connected applications</a>, when you configure deployment.
+      </li>
+<li>
+       Save the action and check that it appears in the assistant's configuration.
+      </li>
 </ol>
-<div class="example"><div class="example-title">Example: appointment follow-up</div>
-<p>Suppose an inbound assistant takes appointment enquiries. If your Botphonic account offers a suitable calendar or booking action and the required service is connected, the workflow could be configured as follows:</p>
-<ol>
-<li><strong>During the call:</strong> The assistant asks for the caller's preferred appointment date and the details required by the booking process.</li>
-<li><strong>Action trigger:</strong> The booking action is used only after the caller has provided the required details and confirmed the request.</li>
-<li><strong>Connected service:</strong> The action sends the required information to the connected booking service.</li>
-<li><strong>After the action:</strong> Test that the appointment appears in the connected service and that the assistant communicates the correct outcome to the caller.</li>
-</ol>
-<p>This is an illustrative workflow, not a claim that a calendar action is enabled by default. Use it only if the relevant action and integration are available in your account.</p></div>
-<div class="note"><strong>Important:</strong> The examples describe possible workflow requirements. They do not mean that every action is available by default. Check the action types and integrations enabled in your Botphonic account. For service-specific instructions, consult the <a href="https://docs.botphonic.ai/" rel="noopener noreferrer" target="_blank">Botphonic integration documentation</a> and the documentation for the service you are connecting.</div>
+<p>
+      For example, an appointment enquiry assistant may need to transfer a caller to the reception team when the caller requests a person. A follow-up assistant may need to trigger a supported CRM action after collecting the required details. The available actions depend on the integrations enabled for your account.
+     </p>
 <figure class="ui-shot">
-<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/7.webp" rel="noopener noreferrer" target="_blank"><img alt="Botphonic Actions screen showing the before-call, during-call and after-call stages" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/7.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/></a>
-<figcaption class="caption"><strong>Botphonic interface:</strong> Actions screen showing the three call stages and the Add Action control. <span>Screenshot from Botphonic's published setup walkthrough; the live interface may change.</span><span class="small">Select the screenshot to open the source image at full size.</span></figcaption>
+<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/7.webp" rel="noopener noreferrer" target="_blank">
+<img alt="Botphonic call action configuration screen" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/7.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/>
+</a>
+<figcaption class="caption">
+<strong>
+        Botphonic interface:
+       </strong>
+       Call action configuration area.
+       <span>
+        Screenshot from Botphonic's published setup walkthrough; the live interface may change.
+       </span>
+<span class="small">
+        Select the screenshot to open the source image at full size.
+       </span>
+</figcaption>
 </figure>
-<div class="result"><strong>Expected result:</strong> The action appears under the intended call stage, has the required information and trigger configured, and completes its intended task during testing. An action is not ready for use merely because it has been saved.</div>
+<div class="note">
+<strong>
+       Configuration note:
+      </strong>
+      The action names, required fields and available integrations can vary. Use the current options in your workspace and the relevant integration documentation.
+     </div>
+<div class="result">
+<strong>
+       Expected result:
+      </strong>
+      The assistant has the required action configured with a clear trigger condition and the necessary information or connection.
+     </div>
 </section>
 <section id="deployment">
-<h2>9. Configuring Deployment</h2>
-<p>Use the Deployment area to associate the assistant with the phone number it will use and review any external connections required by its workflow. Complete the phone-number setup first, then configure only the application connections your assistant needs.</p>
-<h3 class="numbered-subsection" data-section-number="9.1." id="deployment-connect-a-phone-number">Connect a phone number</h3>
+<h2>
+      9. Configuring Deployment
+     </h2>
+<p>
+      Deployment connects the configured assistant to the calling setup. Complete the relevant steps for your call direction and telephony provider. Some options may not be required for every assistant.
+     </p>
+<h3 class="numbered-subsection" data-section-number="9.1." id="deployment-connect-a-phone-number">
+      Connect a phone number
+     </h3>
+<p>
+      Botphonic's published setup walkthrough shows a phone-number connection process using Plivo. The exact steps can differ if your account uses another supported provider.
+     </p>
 <ol class="step-list">
-<li>Decide which business phone number the assistant will use. Confirm whether it will receive calls or make calls, and check that this matches the inbound or outbound assistant type selected in Section 5.</li>
-<li>Open the assistant's <strong>Deployment</strong> area and check how phone numbers are made available in your workspace. The exact connection path depends on the telephony provider.</li>
-<li>For a Plivo number, confirm that you have an active Plivo account, a purchased phone number with Voice capability, and your Plivo Auth ID and Auth Token. For inbound calls, configure the Plivo Answer URL before testing the number, as described in the note below.</li>
-<li>Connect Plivo from the Botphonic dashboard's <strong>Integrations</strong> area. Select Plivo, provide the Plivo Auth ID and Auth Token in their designated fields, enter the phone number with its country code, and select <strong>Import Number</strong>. Keep these credentials in the authorised integration fields; never add them to the assistant prompt.</li>
-<li>For a provider other than Plivo, use that provider's specific Botphonic integration guide. Do not apply the Plivo connection steps to another provider.</li>
-<li>Open the assistant you want to configure. For an imported Plivo number, use the assistant's <strong>Phone Number</strong> setting, select the imported number and select <strong>Save</strong>. For other providers, follow the corresponding documented assignment steps.</li>
-<li>Reopen the assistant's phone-number setting and confirm that the intended number is assigned to the correct assistant. A Plivo number can be assigned to only one assistant at a time.</li>
-<li>For Plivo outbound calls, open <strong>Account → Permissions</strong> in the Plivo Console. Confirm that the account has sufficient credit and that the destination countries you intend to call are enabled.</li>
-<li>Test the number before using it with callers. For an inbound assistant, call the number and confirm that the call reaches this assistant. For an outbound assistant, make an authorised test call and confirm that the assistant places the call as intended.</li>
+<li>
+       Open the Integrations area in your Botphonic workspace.
+      </li>
+<li>
+       Select Plivo from the available integrations.
+      </li>
+<li>
+       Enter the Plivo Auth ID and Auth Token in their designated fields.
+      </li>
+<li>
+       Enter the phone number with its country code and select the option to import the number.
+      </li>
+<li>
+       After the number is imported, check that it appears in the available phone-number list.
+      </li>
+<li>
+       Associate the number with the intended assistant and call direction, where the workspace provides those options.
+      </li>
+<li>
+       Follow the provider-specific routing instructions for inbound or outbound calls.
+      </li>
 </ol>
-<div class="note"><strong>Plivo inbound-call routing:</strong> For inbound calls, create or select a Plivo XML Application and set its Answer URL to <code>https://api.botphonic.ai/api/assistant/call/incoming/plivo</code> with the Answer Method set to <strong>POST</strong>. Alternatively, configure the same Answer URL and method directly on the Plivo phone number. Save the configuration and assign the application to the number if you use the application route. This is the provider-side routing webhook that sends incoming-call requests to Botphonic; it is not a generic instruction to create a webhook for every assistant. Follow the <a href="https://docs.botphonic.ai/integrations/plivo.html" rel="noopener noreferrer" target="_blank">Plivo integration guide</a> for the full procedure. For another provider, use its own Botphonic integration guide in the <a href="https://docs.botphonic.ai/" rel="noopener noreferrer" target="_blank">official documentation</a>.</div>
-<h3 class="numbered-subsection" data-section-number="9.2." id="deployment-review-connected-applications">Review connected applications</h3>
+<div class="note">
+<strong>
+       Credential safety:
+      </strong>
+      Enter provider credentials only in the authorised integration fields. Do not add passwords, authentication tokens or secret keys to the assistant prompt or share them in screenshots.
+     </div>
+<figure class="ui-shot">
+<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/8.webp" rel="noopener noreferrer" target="_blank"><img alt="Botphonic Deployment screen with phone number selection and webhook settings" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/8.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/></a>
+<figcaption class="caption"><strong>Botphonic interface:</strong> Deployment screen showing phone-number and webhook settings. <span>Screenshot from Botphonic's published setup walkthrough; the live interface may change.</span><span class="small">Select the screenshot to open the source image at full size.</span></figcaption>
+</figure>
+<h3 class="numbered-subsection" data-section-number="9.2." id="deployment-review-connected-applications">
+      Review connected applications
+     </h3>
+<p>
+      Check whether the assistant needs to exchange information with an external application to complete its task. The connection process depends on the service and the integration options available in your workspace.
+     </p>
 <ol class="step-list">
-<li>Check the assistant's planned tasks and identify whether it needs to retrieve information from, or send information to, another application.</li>
-<li>If the assistant does not need an external application to complete its task, leave this part of the setup unchanged and continue to Section 10.</li>
-<li>If an application is required, identify the application and the exact task it must perform. Find the corresponding integration instructions in the Botphonic documentation.</li>
-<li>Follow those instructions to authorise the intended application account. Check the account name and requested permissions before confirming the connection.</li>
-<li>Return to the Botphonic workspace and review the connection status. Confirm that the intended application or account is shown as connected.</li>
-<li>Test the actual task that uses the connection. For example, if the assistant is expected to create an appointment, check the connected booking application to confirm that the appointment was created with the correct details.</li>
+<li>
+       Open the Integrations area and identify the application required for the workflow.
+      </li>
+<li>
+       Check whether the application is already connected to your Botphonic account.
+      </li>
+<li>
+       If it is not connected, follow the relevant integration instructions and complete the required authorisation.
+      </li>
+<li>
+       Review the permissions requested by the external application before authorising the connection.
+      </li>
+<li>
+       Confirm that the connection is active and that the assistant can use the required action.
+      </li>
+<li>
+       If the assistant does not need an external application to complete its task, leave this part of the setup unchanged and continue to Section 10.
+      </li>
 </ol>
-<h3 id="deployment-consider-webhooks-only-when-required">Configure the Inbound Call Webhook</h3>
-<p>A telephony webhook and an application webhook serve different purposes. The telephony webhook routes call requests between your provider and Botphonic, while an application webhook exchanges event data with an external service. Configure each one only when required by your selected integration.</p>
-<p>If your workflow requires an application webhook, refer to the relevant Botphonic and external application documentation for the endpoint, request method, event and data format. Confirm these details before configuring the webhook and test it with an approved event. Do not assume that every webhook supports two-way communication.</p>
+<h3 class="numbered-subsection" data-section-number="9.3." id="deployment-configure-webhooks-when-required">
+      Configure webhooks when required
+     </h3>
+<p>
+      A telephony webhook and an application webhook serve different purposes. The telephony webhook routes call requests between your provider and Botphonic, while an application webhook exchanges event data with an external service. Configure each one only when required by your selected integration.
+     </p>
+<p>
+      If your workflow requires an application webhook, refer to the relevant Botphonic and external application documentation for the endpoint, request method, event and data format. Confirm these details before configuring the webhook and test it with an approved event. Do not assume that every webhook supports two-way communication.
+     </p>
+<div class="note"><strong>Plivo inbound-call routing:</strong> For inbound calls, create or select a Plivo XML Application and set its Answer URL to <code>https://api.botphonic.ai/api/assistant/call/incoming/plivo</code> with the Answer Method set to <strong>POST</strong>. Alternatively, configure the same Answer URL and method directly on the Plivo phone number. These endpoint and method details match the current <a href="https://docs.botphonic.ai/integrations/plivo.html" rel="noopener noreferrer" target="_blank">Botphonic Plivo integration instructions</a>. Save the configuration and assign the application to the number if you use the application route. This is the provider-side routing webhook that sends incoming-call requests to Botphonic; it is not a generic instruction to create a webhook for every assistant. Follow the <a href="https://docs.botphonic.ai/integrations/plivo.html" rel="noopener noreferrer" target="_blank">Plivo integration guide</a> for the full procedure. For another provider, use its own Botphonic integration guide in the <a href="https://docs.botphonic.ai/" rel="noopener noreferrer" target="_blank">official documentation</a>.</div>
 <figure class="ui-shot">
 <a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/8.webp" rel="noopener noreferrer" target="_blank"><img alt="Botphonic Deployment screen with phone number selection and webhook settings" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/8.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/></a>
 <figcaption class="caption"><strong>Botphonic interface:</strong> Deployment screen from the published walkthrough. The webhook shown is specific to the documented setup flow; follow your telephony provider's integration guide for the correct configuration. <span>Screenshot from Botphonic's published setup walkthrough; the live interface may change.</span><span class="small">Select the screenshot to open the source image at full size.</span></figcaption>
@@ -621,7 +737,7 @@
 <li>
        Ask follow-up questions in different ways to check whether the assistant stays within its instructions.
       </li>
-      <li>For each configured action, provide the information or caller response needed to meet its trigger condition. Check whether the action runs and whether the intended result is completed.</li>
+<li>For each configured action, provide the information or caller response needed to meet its trigger condition. Check whether the action runs and whether the intended result is completed.</li>
 <li>
        Test an unclear or unsupported request to confirm that the assistant does not invent an answer and follows the hand-off instructions.
       </li>
@@ -804,14 +920,14 @@
 <section id="frequently-asked-questions">
 <h2>11. Frequently Asked Questions</h2>
 <p>Use these answers when you encounter account, configuration or testing questions that are not covered by the task instructions above.</p>
-<h3>Why do the options in my workspace differ from those shown in this guide?</h3>
-<p>Available controls can vary by account, assistant type, enabled integrations and changes to the Botphonic interface. Follow the labels and instructions in your workspace. If an expected option is missing, check the relevant Botphonic documentation or ask your account administrator before choosing an alternative.</p>
-<h3>Can I update an assistant after creating it?</h3>
-<p>If the relevant controls are available in your workspace, you can return to the assistant settings, prompt, actions or deployment area and update the configuration. Save the changes where required and repeat the tests affected by the update before using the assistant for live calls.</p>
-<h3>Should I use real customer information when testing?</h3>
-<p>Use sample details or authorised test records wherever possible. Do not enter confidential or personal customer information into a test unless your organisation has approved that use and the information is necessary for the test. Follow your organisation's data-handling and privacy requirements.</p>
-<h3>When should I contact my account administrator or Botphonic support?</h3>
-<p>Ask your account administrator or Botphonic support for help if you cannot access the workspace, an expected setting or integration is unavailable, provider authorisation fails, or the documented steps do not match the controls in your account. Include the task you were trying to complete and the error message, but do not share passwords, access tokens or other credentials.</p>
+<div class="faq"><h3>Why do the options in my workspace differ from those shown in this guide?</h3>
+<p>Available controls can vary by account, assistant type, enabled integrations and changes to the Botphonic interface. Follow the labels and instructions in your workspace. If an expected option is missing, check the relevant Botphonic documentation or ask your account administrator before choosing an alternative.</p></div>
+<div class="faq"><h3>Can I update an assistant after creating it?</h3>
+<p>If the relevant controls are available in your workspace, you can return to the assistant settings, prompt, actions or deployment area and update the configuration. Save the changes where required and repeat the tests affected by the update before using the assistant for live calls.</p></div>
+<div class="faq"><h3>Should I use real customer information when testing?</h3>
+<p>Use sample details or authorised test records wherever possible. Do not enter confidential or personal customer information into a test unless your organisation has approved that use and the information is necessary for the test. Follow your organisation's data-handling and privacy requirements.</p></div>
+<div class="faq"><h3>When should I contact my account administrator or Botphonic support?</h3>
+<p>Ask your account administrator or Botphonic support for help if you cannot access the workspace, an expected setting or integration is unavailable, provider authorisation fails, or the documented steps do not match the controls in your account. Include the task you were trying to complete and the error message, but do not share passwords, access tokens or other credentials.</p></div>
 </section>
 
 </main>
