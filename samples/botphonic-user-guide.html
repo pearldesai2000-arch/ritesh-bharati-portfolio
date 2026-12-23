@@ -535,6 +535,78 @@
 </figure>
 <div class="result"><strong>Expected result:</strong> The prompt is saved and clearly defines the assistant's purpose, approved information, conversation flow, boundaries and hand-off conditions. It does not refer to actions or integrations that have not been configured.</div>
 </section>
+<section id="call-actions">
+<h2>8. Adding Call Actions</h2>
+<p>Call actions let an assistant perform a defined task as part of a conversation or call workflow. The available actions depend on the features and integrations enabled in your Botphonic account. Add an action only when the call process requires it.</p>
+<p>Before configuring an action, identify when it needs to happen:</p>
+<table>
+<thead><tr><th>Stage</th><th>When to use it</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Before the call</strong></td><td>To prepare information or complete a task before the conversation starts.</td><td>Retrieve approved information needed for the call.</td></tr>
+<tr><td><strong>During the call</strong></td><td>When the caller says or requests something that should trigger an action.</td><td>Start a supported transfer or collect details needed for a follow-up.</td></tr>
+<tr><td><strong>After the call</strong></td><td>To complete a follow-up task when the conversation has ended.</td><td>Record call details or trigger a follow-up through a connected service.</td></tr>
+</tbody>
+</table>
+<h3 class="numbered-subsection" data-section-number="8.1." id="call-actions-plan-and-configure-an-action">Plan and configure an action</h3>
+<ol class="step-list">
+<li>Write down the task the assistant needs to complete. State when it should happen and what result should be produced.</li>
+<li>Decide whether the task belongs before, during or after the call. Use the matching stage in the assistant's <strong>Actions</strong> area.</li>
+<li>Select <strong>Add Action</strong> under that stage. Review the action types displayed in your workspace and choose the one that matches the task. If no suitable action is available, do not substitute an unrelated action.</li>
+<li>Read the fields displayed for the selected action. Enter the required trigger, instructions or input data only where the action requests them. Use approved information and check that any required fields are complete.</li>
+<li>If the action depends on an external application, confirm that the correct service is connected. Follow the Botphonic instructions for that integration and keep credentials in the authorised connection flow, not in the assistant prompt.</li>
+<li>Save the action. Return to the Actions area and check that it appears under the stage you selected. Review its configuration before testing.</li>
+<li>Run a test that meets the action's trigger condition. Check whether the action starts and whether the intended result is completed. If it fails, review the trigger, required inputs and connection, then test it again.</li>
+</ol>
+<div class="example"><div class="example-title">Example: appointment follow-up</div>
+<p>Suppose an inbound assistant takes appointment enquiries. If your Botphonic account offers a suitable calendar or booking action and the required service is connected, the workflow could be configured as follows:</p>
+<ol>
+<li><strong>During the call:</strong> The assistant asks for the caller's preferred appointment date and the details required by the booking process.</li>
+<li><strong>Action trigger:</strong> The booking action is used only after the caller has provided the required details and confirmed the request.</li>
+<li><strong>Connected service:</strong> The action sends the required information to the connected booking service.</li>
+<li><strong>After the action:</strong> Test that the appointment appears in the connected service and that the assistant communicates the correct outcome to the caller.</li>
+</ol>
+<p>This is an illustrative workflow, not a claim that a calendar action is enabled by default. Use it only if the relevant action and integration are available in your account.</p></div>
+<div class="note"><strong>Important:</strong> The examples describe possible workflow requirements. They do not mean that every action is available by default. Check the action types and integrations enabled in your Botphonic account. For service-specific instructions, consult the <a href="https://docs.botphonic.ai/" rel="noopener noreferrer" target="_blank">Botphonic integration documentation</a> and the documentation for the service you are connecting.</div>
+<figure class="ui-shot">
+<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/7.webp" rel="noopener noreferrer" target="_blank"><img alt="Botphonic Actions screen showing the before-call, during-call and after-call stages" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/7.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/></a>
+<figcaption class="caption"><strong>Botphonic interface:</strong> Actions screen showing the three call stages and the Add Action control. <span>Screenshot from Botphonic's published setup walkthrough; the live interface may change.</span><span class="small">Select the screenshot to open the source image at full size.</span></figcaption>
+</figure>
+<div class="result"><strong>Expected result:</strong> The action appears under the intended call stage, has the required information and trigger configured, and completes its intended task during testing. An action is not ready for use merely because it has been saved.</div>
+</section>
+<section id="deployment">
+<h2>9. Configuring Deployment</h2>
+<p>Use the Deployment area to associate the assistant with the phone number it will use and review any external connections required by its workflow. Complete the phone-number setup first, then configure only the application connections your assistant needs.</p>
+<h3 class="numbered-subsection" data-section-number="9.1." id="deployment-connect-a-phone-number">Connect a phone number</h3>
+<ol class="step-list">
+<li>Decide which business phone number the assistant will use. Confirm whether it will receive calls or make calls, and check that this matches the inbound or outbound assistant type selected in Section 5.</li>
+<li>Open the assistant's <strong>Deployment</strong> area and check how phone numbers are made available in your workspace. The exact connection path depends on the telephony provider.</li>
+<li>For a Plivo number, confirm that you have an active Plivo account, a purchased phone number with Voice capability, and your Plivo Auth ID and Auth Token. For inbound calls, configure the Plivo Answer URL before testing the number, as described in the note below.</li>
+<li>Connect Plivo from the Botphonic dashboard's <strong>Integrations</strong> area. Select Plivo, provide the Plivo Auth ID and Auth Token in their designated fields, enter the phone number with its country code, and select <strong>Import Number</strong>. Keep these credentials in the authorised integration fields; never add them to the assistant prompt.</li>
+<li>For a provider other than Plivo, use that provider's specific Botphonic integration guide. Do not apply the Plivo connection steps to another provider.</li>
+<li>Open the assistant you want to configure. For an imported Plivo number, use the assistant's <strong>Phone Number</strong> setting, select the imported number and select <strong>Save</strong>. For other providers, follow the corresponding documented assignment steps.</li>
+<li>Reopen the assistant's phone-number setting and confirm that the intended number is assigned to the correct assistant. A Plivo number can be assigned to only one assistant at a time.</li>
+<li>For Plivo outbound calls, open <strong>Account → Permissions</strong> in the Plivo Console. Confirm that the account has sufficient credit and that the destination countries you intend to call are enabled.</li>
+<li>Test the number before using it with callers. For an inbound assistant, call the number and confirm that the call reaches this assistant. For an outbound assistant, make an authorised test call and confirm that the assistant places the call as intended.</li>
+</ol>
+<div class="note"><strong>Plivo inbound-call routing:</strong> For inbound calls, create or select a Plivo XML Application and set its Answer URL to <code>https://api.botphonic.ai/api/assistant/call/incoming/plivo</code> with the Answer Method set to <strong>POST</strong>. Alternatively, configure the same Answer URL and method directly on the Plivo phone number. Save the configuration and assign the application to the number if you use the application route. This is the provider-side routing webhook that sends incoming-call requests to Botphonic; it is not a generic instruction to create a webhook for every assistant. Follow the <a href="https://docs.botphonic.ai/integrations/plivo.html" rel="noopener noreferrer" target="_blank">Plivo integration guide</a> for the full procedure. For another provider, use its own Botphonic integration guide in the <a href="https://docs.botphonic.ai/" rel="noopener noreferrer" target="_blank">official documentation</a>.</div>
+<h3 class="numbered-subsection" data-section-number="9.2." id="deployment-review-connected-applications">Review connected applications</h3>
+<ol class="step-list">
+<li>Check the assistant's planned tasks and identify whether it needs to retrieve information from, or send information to, another application.</li>
+<li>If the assistant does not need an external application to complete its task, leave this part of the setup unchanged and continue to Section 10.</li>
+<li>If an application is required, identify the application and the exact task it must perform. Find the corresponding integration instructions in the Botphonic documentation.</li>
+<li>Follow those instructions to authorise the intended application account. Check the account name and requested permissions before confirming the connection.</li>
+<li>Return to the Botphonic workspace and review the connection status. Confirm that the intended application or account is shown as connected.</li>
+<li>Test the actual task that uses the connection. For example, if the assistant is expected to create an appointment, check the connected booking application to confirm that the appointment was created with the correct details.</li>
+</ol>
+<h3 id="deployment-consider-webhooks-only-when-required">Understand the webhook shown in deployment</h3>
+<p>The webhook shown in a telephony setup is not necessarily the same as a webhook used by an external application or a custom call action. For example, the <a href="https://docs.botphonic.ai/integrations/plivo.html" rel="noopener noreferrer" target="_blank">Botphonic Plivo integration</a> instructs Plivo users to configure an Answer URL with the POST method so incoming calls can be routed to Botphonic. Configure that provider-side URL only as described in the relevant integration guide. Do not copy it into another provider's settings or treat it as a general-purpose application webhook.</p>
+<p>If your workflow separately requires a webhook to exchange event data with another application, configure it only when the relevant Botphonic feature or integration documentation specifies the endpoint, event, request method and data format. Confirm these details with the application administrator and test with an approved event. Do not invent an endpoint or assume that every webhook supports two-way communication.</p>
+<figure class="ui-shot">
+<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/8.webp" rel="noopener noreferrer" target="_blank"><img alt="Botphonic Deployment screen with phone number selection and webhook settings" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/8.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/></a>
+<figcaption class="caption"><strong>Botphonic interface:</strong> Deployment screen from the published walkthrough. The webhook shown is specific to the documented setup flow; follow your telephony provider's integration guide for the correct configuration. <span>Screenshot from Botphonic's published setup walkthrough; the live interface may change.</span><span class="small">Select the screenshot to open the source image at full size.</span></figcaption>
+</figure>
+<div class="result"><strong>Expected result:</strong> The intended phone number is associated with the correct assistant and has passed an inbound or outbound test. Any external application required by the workflow is connected and has passed a task-level test. Optional applications and webhooks remain unconfigured when the assistant does not need them.</div>
+</section>
 <section id="testing">
 <h2>
       10. Testing the Assistant
