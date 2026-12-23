@@ -206,9 +206,9 @@
 <h2>
       3. Accessing Botphonic
      </h2>
-<p>
+     <p>
       Open the Botphonic application and access your workspace before creating an assistant.
-        </p>
+     </p>
 <h3 id="accessing-botphonic-sign-in-or-create-an-account">
       Sign in or create an account
      </h3>
@@ -414,74 +414,10 @@
        Select
        <strong>
         Outbound
-       </strong>
+                 </strong>
        if the assistant is intended to call contacts for a defined business purpose.
       </li>
 <li>
-       Continue with the selected assistant and open its configuration.
-      </li>
-<li>
-       Check that the selected type matches the phone-number and calling workflow you plan to use.
-      </li>
-</ol>
-<div class="example">
-<div class="example-title">
-       Example:
-      </div>
-      An assistant that answers questions from people calling a service desk is inbound. An assistant that calls a lead after an enquiry is submitted is outbound.
-     </div>
-<figure class="ui-shot">
-<a aria-label="Open the full-size screenshot in a new tab" href="https://botphonic.ai/wp-content/uploads/2025/08/3.webp" rel="noopener noreferrer" target="_blank">
-<img alt="Botphonic assistant type selection screen with Inbound and Outbound options" decoding="async" loading="lazy" src="https://botphonic.ai/wp-content/uploads/2025/08/3.webp" style="width:100%;height:auto;max-height:none;object-fit:contain;"/>
-</a>
-<figcaption class="caption">
-<strong>
-        Botphonic interface:
-       </strong>
-       Assistant-type selection screen with Inbound and Outbound choices.
-       <span>
-        Screenshot from Botphonic's published setup walkthrough; the live interface may change.
-       </span>
-<span class="small">
-        Select the screenshot to open the source image at full size.
-       </span>
-</figcaption>
-</figure>
-
-<div class="result">
-<strong>
-       Expected result:
-      </strong>
-      Before continuing, confirm that the selected type matches the intended call direction. An inbound workflow must be tested as an incoming-call use case; an outbound workflow must be tested as an outgoing-call use case.
-     </div>
-</section>
-<section id="assistant-settings">
-<h2>
-      6. Configuring Assistant Settings
-     </h2>
-<p>
-      Once you have selected the assistant type, configure the three areas shown on the assistant settings screen: General, Voice and Call Configuration. Work through them in that order. The available options may differ by account and assistant type, so use the labels and help text in your workspace rather than assuming that every account has identical fields.
-     </p>
-<h3 id="assistant-settings-review-general-settings">
-      Review general settings
-     </h3>
-<ol class="step-list">
-<li>
-       Open the assistant you created and select the General tab in its configuration area.
-      </li>
-<li>
-       Review the assistant name. If it needs to be changed, enter a clear name that identifies its purpose, such as Inbound Enquiry Assistant or Lead Follow-up Assistant.
-      </li>
-<li>
-       Review the business or assistant information displayed in this tab. Compare it with the approved details you prepared in Section 2 and correct any inaccurate or outdated information.
-      </li>
-<li>
-       For each remaining field displayed, read its label and help text. Enter a value only when you understand what the field controls and have the correct information available. Leave optional or unclear fields unchanged.
-      </li>
-<li>
-       Save the changes if the workspace provides a save control. Reopen the General tab and check that the updated information is displayed.
-      </li>
-</ol>
        Continue with the selected assistant and open its configuration.
       </li>
 <li>
@@ -685,14 +621,14 @@
 <li>
        Ask follow-up questions in different ways to check whether the assistant stays within its instructions.
       </li>
-<li>For each configured action, provide the information or caller response needed to meet its trigger condition. Check whether the action runs and whether the intended result is completed.</li>
+      <li>For each configured action, provide the information or caller response needed to meet its trigger condition. Check whether the action runs and whether the intended result is completed.</li>
 <li>
        Test an unclear or unsupported request to confirm that the assistant does not invent an answer and follows the hand-off instructions.
       </li>
 <li>
        Check how the assistant closes the conversation and whether the expected next step is communicated.
       </li>
-      <li>Record the test input, the assistant's actual response and the expected response. Change the prompt, setting or connection responsible for the issue, then repeat the same test to confirm the correction.</li>
+<li>Record the test input, the assistant's actual response and the expected response. Change the prompt, setting or connection responsible for the issue, then repeat the same test to confirm the correction.</li>
 </ol>
 <h3 class="numbered-subsection" data-section-number="10.2." id="testing-test-the-assistant-with-different-call-scenarios">
       Test the Assistant with Different Call Scenarios
