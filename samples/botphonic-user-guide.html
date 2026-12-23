@@ -106,7 +106,7 @@
 <h2>
      Table of Contents
     </h2>
-<ol class="toc"><li><a href="#introduction">1. Introduction</a></li><li><a href="#before-you-begin">2. Pre-Setup Requirements</a><ul><li><a href="#before-you-begin-information-to-prepare">2.1. Information to prepare</a></li></ul></li><li><a href="#accessing-botphonic">3. Accessing Botphonic</a><ul><li><a href="#accessing-botphonic-sign-in-or-create-an-account">3.1. Sign in or create an account</a></li></ul></li><li><a href="#creating-assistant">4. Creating an AI Assistant</a><ul><li><a href="#creating-assistant-create-the-assistant">4.1. Create the assistant</a></li></ul></li><li><a href="#assistant-type">5. Selecting the Assistant Type</a><ul><li><a href="#assistant-type-select-the-type">5.1. Select the type</a></li></ul></li><li><a href="#assistant-settings">6. Configuring Assistant Settings</a><ul><li><a href="#assistant-settings-review-general-settings">6.1. Review general settings</a></li><li><a href="#assistant-settings-review-voice-settings">6.2. Review voice settings</a></li><li><a href="#assistant-settings-review-call-settings">6.3. Review call settings</a></li></ul></li><li><a href="#assistant-prompt">7. Configuring the Assistant Prompt</a><ul><li><a href="#assistant-prompt-build-the-prompt-around-the-call">7.1. Build the prompt around the call</a></li><li><a href="#assistant-prompt-check-the-prompt-before-saving">7.2. Check the prompt before saving</a></li></ul></li><li><a href="#call-actions">8. Adding Call Actions</a><ul><li><a href="#call-actions-plan-and-configure-an-action">8.1. Plan and configure an action</a></li></ul></li><li><a href="#deployment">9. Configuring Deployment</a><ul><li><a href="#deployment-connect-a-phone-number">9.1. Connect a phone number</a></li><li><a href="#deployment-review-connected-applications">9.2. Review connected applications</a></li><li><a href="#deployment-configure-application-webhooks">9.3. Configure application webhooks when required</a></li></ul></li><li><a href="#testing">10. Testing the Assistant</a><ul><li><a href="#testing-run-a-structured-test">10.1. Run a structured test</a></li><li><a href="#testing-test-scenarios">10.2. Test the assistant with different call scenarios</a></li><li><a href="#testing-troubleshooting">10.3. Troubleshoot assistant test failures</a></li></ul></li><li><a href="#frequently-asked-questions">11. Frequently Asked Questions</a></li></ol>
+<ol class="toc"><li><a href="#introduction">1. Introduction</a></li><li><a href="#before-you-begin">2. Pre-Setup Requirements</a><ul><li><a href="#before-you-begin-information-to-prepare">2.1. Information to prepare</a></li></ul></li><li><a href="#accessing-botphonic">3. Accessing Botphonic</a><ul><li><a href="#accessing-botphonic-sign-in-or-create-an-account">3.1. Sign in or create an account</a></li></ul></li><li><a href="#creating-assistant">4. Creating an AI Assistant</a><ul><li><a href="#creating-assistant-create-the-assistant">4.1. Create the assistant</a></li></ul></li><li><a href="#assistant-type">5. Selecting the Assistant Type</a><ul><li><a href="#assistant-type-select-the-type">5.1. Select the type</a></li></ul></li><li><a href="#assistant-settings">6. Configuring Assistant Settings</a><ul><li><a href="#assistant-settings-configure-general-settings">6.1. Configure general settings</a></li><li><a href="#assistant-settings-review-voice-settings">6.2. Review voice settings</a></li><li><a href="#assistant-settings-review-call-settings">6.3. Review call settings</a></li></ul></li><li><a href="#assistant-prompt">7. Configuring the Assistant Prompt</a><ul><li><a href="#assistant-prompt-build-the-prompt-around-the-call">7.1. Build the prompt around the call</a></li><li><a href="#assistant-prompt-check-the-prompt-before-saving">7.2. Check the prompt before saving</a></li></ul></li><li><a href="#call-actions">8. Adding Call Actions</a><ul><li><a href="#call-actions-plan-and-configure-an-action">8.1. Plan and configure an action</a></li></ul></li><li><a href="#deployment">9. Configuring Deployment</a><ul><li><a href="#deployment-connect-a-phone-number">9.1. Connect a phone number</a></li><li><a href="#deployment-review-connected-applications">9.2. Review connected applications</a></li><li><a href="#deployment-configure-application-webhooks">9.3. Configure application webhooks when required</a></li></ul></li><li><a href="#testing">10. Testing the Assistant</a><ul><li><a href="#testing-run-a-structured-test">10.1. Run a structured test</a></li><li><a href="#testing-test-different-call-scenarios">10.2. Test different call scenarios</a></li><li><a href="#testing-fix-issues-found-during-testing">10.3. Fix issues found during testing</a></li></ul></li><li><a href="#frequently-asked-questions">11. Frequently Asked Questions</a></li></ol>
 </aside>
 <main>
 <section id="introduction">
@@ -462,7 +462,7 @@
 <section id="assistant-settings">
 <h2>6. Configuring Assistant Settings</h2>
 <p>Once you have selected the assistant type, configure the three areas shown on the assistant settings screen: <strong>General</strong>, <strong>Voice</strong> and <strong>Call Configuration</strong>. Work through them in that order. The available options may differ by account and assistant type, so use the labels and help text in your workspace rather than assuming that every account has identical fields.</p>
-<h3 class="numbered-subsection" data-section-number="6.1." id="assistant-settings-review-general-settings">Configure general settings</h3>
+<h3 class="numbered-subsection" data-section-number="6.1." id="assistant-settings-configure-general-settings">Configure general settings</h3>
 <ol class="step-list">
 <li>Open the assistant you created and select the <strong>General</strong> tab in its configuration area.</li>
 <li>Review the assistant name. If it needs to be changed, enter a clear name that identifies its purpose, such as <em>Inbound Enquiry Assistant</em> or <em>Lead Follow-up Assistant</em>.</li>
@@ -635,8 +635,8 @@
       </li>
 <li>Record the test input, the assistant's actual response and the expected response. Change the prompt, setting or connection responsible for the issue, then repeat the same test to confirm the correction.</li>
 </ol>
-<h3 class="numbered-subsection" data-section-number="10.2." id="testing-test-scenarios">
-      Test scenarios
+<h3 class="numbered-subsection" data-section-number="10.2." id="testing-test-different-call-scenarios">
+      Test different call scenarios
      </h3>
 <table>
 <thead>
@@ -729,8 +729,8 @@
       </strong>
       Complete testing only after each relevant scenario produces the expected response or action. Record the scenario, observed behaviour and correction so the same test can be repeated after an update.
      </div>
-<h3 class="numbered-subsection" data-section-number="10.3." id="testing-troubleshooting">
-      If a test does not pass
+<h3 class="numbered-subsection" data-section-number="10.3." id="testing-fix-issues-found-during-testing">
+      Fix issues found during testing
      </h3>
 <table class="troubleshooting">
 <thead>
