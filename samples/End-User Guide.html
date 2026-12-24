@@ -1,1 +1,887 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An independent end-user guide to finding a doctor, booking an appointment, viewing appointment details, rescheduling and cancelling appointments through Ask Apollo.">
+  <meta name="author" content="Ritesh Bharati">
+  <title>Ask Apollo Appointment Guide | Ritesh Bharati</title>
+
+  <style>
+    :root {
+      --primary: #e87524;
+      --primary-dark: #bd5515;
+      --text: #263238;
+      --muted: #64727a;
+      --border: #dce3e7;
+      --surface: #f5f7f8;
+      --white: #ffffff;
+      --link: #1769aa;
+      --sidebar-width: 280px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behaviour: smooth;
+      scroll-padding-top: 28px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-width);
+      padding: 28px 20px;
+      overflow-y: auto;
+      background: #f7f8f9;
+      border-right: 1px solid var(--border);
+    }
+
+    .brand {
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .sidebar-title {
+      margin: 0 0 26px;
+      font-size: 19px;
+      line-height: 1.4;
+    }
+
+    .nav-heading {
+      margin: 22px 0 9px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .sidebar nav a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 5px;
+      color: #39474e;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .sidebar nav a:hover {
+      background: #fff0e5;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .main {
+      max-width: 1100px;
+      margin-left: var(--sidebar-width);
+      padding: 55px 7%;
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 0 0 18px;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    h2 {
+      margin: 62px 0 20px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--border);
+      font-size: 27px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 30px 0 10px;
+      font-size: 19px;
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 10px 0 16px;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .metadata {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      margin: 25px 0 32px;
+      padding: 15px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metadata strong {
+      color: var(--text);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 22px 0;
+    }
+
+    .info-card {
+      padding: 19px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .info-card h3 {
+      margin-top: 0;
+    }
+
+    .workflow {
+      margin: 32px 0;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fbfcfd;
+    }
+
+    .workflow svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .figure-caption {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    ol, ul {
+      padding-left: 25px;
+    }
+
+    li {
+      margin: 8px 0;
+      padding-left: 3px;
+    }
+
+    .steps {
+      margin: 16px 0;
+    }
+
+    .result {
+      margin: 18px 0 24px;
+      padding: 13px 16px;
+      border-left: 3px solid var(--primary);
+      background: #fff7f0;
+      font-size: 14px;
+    }
+
+    .note {
+      margin: 20px 0;
+      padding: 15px 17px;
+      border: 1px solid #ead9c9;
+      border-radius: 6px;
+      background: #fffaf5;
+      font-size: 14px;
+    }
+
+    .warning {
+      margin: 20px 0;
+      padding: 15px 17px;
+      border-left: 3px solid #b7791f;
+      background: #fffaf0;
+      font-size: 14px;
+    }
+
+    .reference-list li {
+      margin-bottom: 12px;
+    }
+
+    .faq-item {
+      margin: 20px 0;
+      padding-bottom: 17px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item h3 {
+      margin: 0 0 7px;
+      font-size: 17px;
+    }
+
+    .footer {
+      margin-top: 65px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        max-height: none;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 35px 6%;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        margin-top: 46px;
+      }
+    }
+
+    @media print {
+      .sidebar {
+        display: none;
+      }
+
+      .main {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+
+      .workflow, .info-card, .note, .result {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <aside class="sidebar">
+    <div class="brand">End-User Guide</div>
+    <h2 class="sidebar-title">Ask Apollo Appointment Guide</h2>
+
+    <nav aria-label="Guide navigation">
+      <div class="nav-heading">Guide contents</div>
+      <a href="#introduction">1. Introduction</a>
+      <a href="#getting-started">2. Getting Started</a>
+      <a href="#finding-doctor">3. Finding a Doctor</a>
+      <a href="#doctor-details">4. Viewing Doctor Details</a>
+      <a href="#booking">5. Booking an Appointment</a>
+      <a href="#viewing-appointments">6. Viewing Appointment Details</a>
+      <a href="#rescheduling">7. Rescheduling an Appointment</a>
+      <a href="#cancelling">8. Cancelling an Appointment</a>
+      <a href="#troubleshooting">9. Troubleshooting</a>
+      <a href="#faqs">10. Frequently Asked Questions</a>
+      <a href="#references">Reference Information</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <header>
+      <div class="eyebrow">Independent Product Documentation Sample</div>
+      <h1>Booking, Rescheduling and Cancelling a Doctor's Appointment Online</h1>
+      <p class="subtitle">
+        An end-user guide to finding a doctor, booking a consultation and managing an existing appointment through Ask Apollo.
+      </p>
+
+      <div class="metadata">
+        <span><strong>Platform:</strong> Ask Apollo</span>
+        <span><strong>Document type:</strong> End-user guide</span>
+        <span><strong>Author:</strong> Ritesh Bharati</span>
+      </div>
+    </header>
+
+    <section id="introduction">
+      <h2>1. Introduction</h2>
+
+      <h3>1.1 Purpose</h3>
+      <p>
+        This guide explains the appointment-related tasks available through Ask Apollo. It provides instructions for finding a doctor, reviewing doctor information, booking a consultation and managing an existing appointment.
+      </p>
+
+      <h3>1.2 Intended Audience</h3>
+      <p>
+        This guide is intended for patients and authorised individuals who use Ask Apollo to arrange and manage doctor appointments.
+      </p>
+
+      <h3>1.3 Scope</h3>
+      <p>The guide covers the following tasks:</p>
+      <ul>
+        <li>Accessing the Ask Apollo appointment service.</li>
+        <li>Searching for doctors by name or speciality.</li>
+        <li>Reviewing doctor and consultation information.</li>
+        <li>Booking and checking appointments.</li>
+        <li>Rescheduling or cancelling an existing appointment.</li>
+        <li>Resolving common appointment-related issues.</li>
+      </ul>
+
+      <figure class="workflow">
+        <svg viewBox="0 0 900 190" role="img" aria-labelledby="workflow-title workflow-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="workflow-title">Appointment management workflow</title>
+          <desc id="workflow-desc">A four-stage illustration showing Find a doctor, Review details, Book appointment, and Manage appointment.</desc>
+
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6" fill="none" stroke="#9aa7ad" stroke-width="1.2"/>
+            </marker>
+          </defs>
+
+          <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+            <rect x="10" y="35" width="185" height="105" rx="10" fill="#fff4eb" stroke="#e87524" stroke-width="1.5"/>
+            <circle cx="102" cy="67" r="17" fill="#e87524"/>
+            <text x="102" y="73" font-size="16" font-weight="700" fill="#ffffff">1</text>
+            <text x="102" y="105" font-size="15" font-weight="700" fill="#263238">Find a doctor</text>
+            <text x="102" y="124" font-size="11" fill="#64727a">Search by speciality</text>
+
+            <path d="M199 88 H237" stroke="#9aa7ad" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="245" y="35" width="185" height="105" rx="10" fill="#f5f7f8" stroke="#cbd5da" stroke-width="1.5"/>
+            <circle cx="337" cy="67" r="17" fill="#64727a"/>
+            <text x="337" y="73" font-size="16" font-weight="700" fill="#ffffff">2</text>
+            <text x="337" y="105" font-size="15" font-weight="700" fill="#263238">Review details</text>
+            <text x="337" y="124" font-size="11" fill="#64727a">Check doctor and location</text>
+
+            <path d="M434 88 H472" stroke="#9aa7ad" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="480" y="35" width="185" height="105" rx="10" fill="#f5f7f8" stroke="#cbd5da" stroke-width="1.5"/>
+            <circle cx="572" cy="67" r="17" fill="#64727a"/>
+            <text x="572" y="73" font-size="16" font-weight="700" fill="#ffffff">3</text>
+            <text x="572" y="105" font-size="15" font-weight="700" fill="#263238">Book appointment</text>
+            <text x="572" y="124" font-size="11" fill="#64727a">Select an available slot</text>
+
+            <path d="M669 88 H707" stroke="#9aa7ad" stroke-width="2" marker-end="url(#arrow)"/>
+
+            <rect x="715" y="35" width="175" height="105" rx="10" fill="#fff4eb" stroke="#e87524" stroke-width="1.5"/>
+            <circle cx="802" cy="67" r="17" fill="#e87524"/>
+            <text x="802" y="73" font-size="16" font-weight="700" fill="#ffffff">4</text>
+            <text x="802" y="105" font-size="15" font-weight="700" fill="#263238">Manage booking</text>
+            <text x="802" y="124" font-size="11" fill="#64727a">View, change or cancel</text>
+          </g>
+        </svg>
+        <figcaption class="figure-caption">
+          Figure 1. Overview of the doctor appointment workflow. This is an original process illustration, not an Ask Apollo application screenshot.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="getting-started">
+      <h2>2. Getting Started</h2>
+
+      <h3>2.1 Accessing Ask Apollo</h3>
+      <ol class="steps">
+        <li>Open the <a href="https://www.askapollo.com/" target="_blank" rel="noopener noreferrer">Ask Apollo website</a> in a web browser.</li>
+        <li>Alternatively, open the Ask Apollo application on your mobile device.</li>
+        <li>Locate the doctor appointment service.</li>
+        <li>Open the appointment service to begin searching for a doctor.</li>
+      </ol>
+
+      <div class="result">
+        <strong>Expected result:</strong> The appointment service is available for you to begin a doctor search.
+      </div>
+
+      <h3>2.2 Account Registration</h3>
+      <p>
+        If you are a new user, follow the registration process presented by Ask Apollo. Enter the information requested on the screen and complete the verification steps, if prompted.
+      </p>
+      <ol class="steps">
+        <li>Open the registration option displayed by the platform.</li>
+        <li>Enter the requested personal and contact information.</li>
+        <li>Review the information for accuracy.</li>
+        <li>Complete the verification process, if required.</li>
+        <li>Follow the on-screen instructions to finish registration.</li>
+      </ol>
+
+      <div class="note">
+        Registration fields and verification steps may vary by platform version. Use the instructions displayed in the current Ask Apollo interface.
+      </div>
+
+      <h3>2.3 Signing In</h3>
+      <p>
+        Use the sign-in process displayed by Ask Apollo if you already have an account. For appointment management, Apollo's official FAQ states that the Ask Apollo ID and password provided after booking can be used to log in and manage appointments.
+      </p>
+      <ol class="steps">
+        <li>Open the sign-in option.</li>
+        <li>Enter the credentials requested by the platform.</li>
+        <li>Check the information before submitting it.</li>
+        <li>Complete any additional verification requested on the screen.</li>
+      </ol>
+
+      <div class="result">
+        <strong>Expected result:</strong> You can access the relevant account or appointment-management area.
+      </div>
+    </section>
+
+    <section id="finding-doctor">
+      <h2>3. Finding a Doctor</h2>
+      <p>
+        Ask Apollo provides doctor discovery and appointment-booking services across Apollo healthcare facilities. You can search for a doctor based on your preferred speciality or doctor information.
+      </p>
+
+      <h3>3.1 Searching for a Doctor</h3>
+      <ol class="steps">
+        <li>Open the doctor appointment service.</li>
+        <li>Locate the doctor-search facility.</li>
+        <li>Enter the doctor's name if you have a preferred doctor.</li>
+        <li>Alternatively, search using the relevant medical speciality.</li>
+        <li>Review the available search results.</li>
+      </ol>
+
+      <h3>3.2 Reviewing Search Results</h3>
+      <p>
+        Compare the information displayed for the doctors in the results. Consider the speciality, experience, hospital location and appointment availability where these details are provided.
+      </p>
+
+      <h3>3.3 Selecting a Doctor</h3>
+      <ol class="steps">
+        <li>Identify a doctor whose speciality matches your requirements.</li>
+        <li>Check the associated hospital or clinic.</li>
+        <li>Open the doctor's profile to review the available information.</li>
+      </ol>
+
+      <div class="result">
+        <strong>Expected result:</strong> The selected doctor's profile or appointment-booking information is displayed.
+      </div>
+    </section>
+
+    <section id="doctor-details">
+      <h2>4. Viewing Doctor Details</h2>
+
+      <h3>4.1 Reviewing the Doctor Profile</h3>
+      <ol class="steps">
+        <li>Open the selected doctor's profile.</li>
+        <li>Review the speciality and professional information.</li>
+        <li>Check the qualifications and experience, where displayed.</li>
+        <li>Review the consultation fee, if provided.</li>
+        <li>Check the associated hospital or clinic.</li>
+      </ol>
+
+      <h3>4.2 Confirming the Consultation Location</h3>
+      <p>
+        Check the hospital or clinic name and location before proceeding. If more than one facility is listed, select the location that is suitable for the patient.
+      </p>
+
+      <h3>4.3 Checking Appointment Availability</h3>
+      <p>
+        Review the available appointment dates and time slots for the selected doctor and location. If your preferred slot is unavailable, consider another available date or time.
+      </p>
+
+      <div class="result">
+        <strong>Expected result:</strong> You have reviewed the doctor information and identified a suitable consultation option.
+      </div>
+    </section>
+
+    <section id="booking">
+      <h2>5. Booking an Appointment</h2>
+
+      <h3>5.1 Starting the Booking</h3>
+      <ol class="steps">
+        <li>Open the appointment option for the selected doctor.</li>
+        <li>Confirm the doctor's name and consultation location.</li>
+        <li>Continue to the available appointment dates and slots.</li>
+      </ol>
+
+      <h3>5.2 Selecting a Date and Time</h3>
+      <ol class="steps">
+        <li>Review the available appointment dates.</li>
+        <li>Select your preferred date.</li>
+        <li>Review the time slots displayed for that date.</li>
+        <li>Select a suitable available slot.</li>
+        <li>Check the selected date and time before continuing.</li>
+      </ol>
+
+      <h3>5.3 Entering Patient Details</h3>
+      <ol class="steps">
+        <li>Enter the patient information requested by the platform.</li>
+        <li>Check the patient's name and contact details.</li>
+        <li>Provide any additional information requested for the consultation.</li>
+        <li>Correct inaccurate details before proceeding.</li>
+      </ol>
+
+      <div class="note">
+        Ensure that the patient information is accurate. If you are booking on behalf of another person, make sure you are authorised to do so.
+      </div>
+
+      <h3>5.4 Reviewing the Appointment</h3>
+      <p>Check the following details before submitting the booking:</p>
+      <ul>
+        <li>Patient name.</li>
+        <li>Doctor's name and speciality.</li>
+        <li>Hospital or clinic.</li>
+        <li>Appointment date and time.</li>
+        <li>Consultation type.</li>
+        <li>Consultation fee and payment information, where applicable.</li>
+      </ul>
+
+      <h3>5.5 Confirming the Booking</h3>
+      <ol class="steps">
+        <li>Review the appointment information.</li>
+        <li>Complete the payment step if required.</li>
+        <li>Submit the booking using the confirmation option displayed.</li>
+        <li>Wait for the platform to process the request.</li>
+        <li>Check the confirmation displayed or sent to you.</li>
+        <li>Retain the Ask Apollo ID and password provided after booking.</li>
+      </ol>
+
+      <div class="result">
+        <strong>Expected result:</strong> The platform confirms the booking. Retain the appointment details for future reference and appointment management.
+      </div>
+
+      <p>
+        Refer to <a href="#viewing-appointments">Section 6: Viewing Appointment Details</a> to review an existing booking.
+      </p>
+    </section>
+
+    <section id="viewing-appointments">
+      <h2>6. Viewing Appointment Details</h2>
+
+      <h3>6.1 Accessing Appointment Management</h3>
+      <ol class="steps">
+        <li>Open Ask Apollo.</li>
+        <li>Sign in using the credentials associated with your booking.</li>
+        <li>Access the appointment-management facility.</li>
+        <li>Locate the appointment you want to review.</li>
+      </ol>
+
+      <p>
+        Apollo's official FAQ confirms that the Ask Apollo ID and password provided after booking can be used to log in and manage appointments. The exact location and label of the appointment-management option may vary by platform version.
+      </p>
+
+      <h3>6.2 Reviewing an Upcoming Appointment</h3>
+      <p>Open the relevant appointment record and check the information displayed:</p>
+      <ul>
+        <li>Ask Apollo ID or booking reference.</li>
+        <li>Patient name.</li>
+        <li>Doctor's name.</li>
+        <li>Hospital or clinic.</li>
+        <li>Appointment date and time.</li>
+        <li>Booking status.</li>
+      </ul>
+
+      <h3>6.3 Reviewing Past Appointments</h3>
+      <p>
+        If appointment history is available in your account, open the relevant history area and select the appointment you want to review. Check the information displayed for that record.
+      </p>
+
+      <div class="result">
+        <strong>Expected result:</strong> The available information for the selected appointment is displayed.
+      </div>
+
+      <p>
+        To change an existing booking, refer to <a href="#rescheduling">Section 7: Rescheduling an Appointment</a> or <a href="#cancelling">Section 8: Cancelling an Appointment</a>.
+      </p>
+    </section>
+
+    <section id="rescheduling">
+      <h2>7. Rescheduling an Appointment</h2>
+      <p>
+        Apollo's official FAQ confirms that patients can reschedule an appointment using the Ask Apollo ID and password provided after booking. The new appointment slot depends on doctor availability.
+      </p>
+
+      <h3>7.1 Opening the Existing Appointment</h3>
+      <ol class="steps">
+        <li>Sign in using the Ask Apollo ID and password associated with the booking.</li>
+        <li>Open the appointment-management facility.</li>
+        <li>Locate the appointment you want to change.</li>
+        <li>Verify the patient name, doctor and appointment date.</li>
+      </ol>
+
+      <h3>7.2 Selecting a New Slot</h3>
+      <ol class="steps">
+        <li>Open the available management options for the selected appointment.</li>
+        <li>Select the rescheduling option if it is available.</li>
+        <li>Review the alternative appointment dates and time slots.</li>
+        <li>Select a suitable available slot.</li>
+        <li>Check the new date, time, doctor and consultation location.</li>
+      </ol>
+
+      <p>
+        Apollo's FAQ states that an appointment may be rescheduled with the same or a different doctor, depending on slot availability on the chosen date.
+      </p>
+
+      <h3>7.3 Confirming the Change</h3>
+      <ol class="steps">
+        <li>Review the updated appointment details.</li>
+        <li>Submit the rescheduling request using the option displayed.</li>
+        <li>Wait for the platform to process the change.</li>
+        <li>Check the updated appointment information.</li>
+        <li>Retain the updated confirmation or booking reference.</li>
+      </ol>
+
+      <div class="result">
+        <strong>Expected result:</strong> The appointment reflects the new date and time after the rescheduling request is successfully processed.
+      </div>
+
+      <div class="warning">
+        Do not assume that the appointment has been rescheduled until the updated details or confirmation are available. Contact Apollo support if the request cannot be completed.
+      </div>
+    </section>
+
+    <section id="cancelling">
+      <h2>8. Cancelling an Appointment</h2>
+      <p>
+        Apollo's official FAQ confirms that patients can cancel a booked appointment through the appointment-management facility.
+      </p>
+
+      <h3>8.1 Opening the Appointment</h3>
+      <ol class="steps">
+        <li>Sign in using the Ask Apollo ID and password associated with the booking.</li>
+        <li>Open the appointment-management facility.</li>
+        <li>Locate the appointment you want to cancel.</li>
+        <li>Verify the patient name, doctor and appointment date.</li>
+      </ol>
+
+      <h3>8.2 Reviewing Cancellation Information</h3>
+      <ol class="steps">
+        <li>Open the cancellation option if it is available for the selected appointment.</li>
+        <li>Read the cancellation information displayed.</li>
+        <li>Review any applicable cancellation conditions or payment-related information.</li>
+        <li>Confirm that you want to proceed.</li>
+      </ol>
+
+      <h3>8.3 Confirming the Cancellation</h3>
+      <ol class="steps">
+        <li>Continue with the cancellation process.</li>
+        <li>Submit the request using the confirmation option displayed.</li>
+        <li>Wait for the platform to process the request.</li>
+        <li>Check the appointment record or confirmation message for the cancellation status.</li>
+        <li>Retain the cancellation reference or confirmation.</li>
+      </ol>
+
+      <div class="result">
+        <strong>Expected result:</strong> The platform confirms that the cancellation request has been processed.
+      </div>
+
+      <h3>8.4 Checking Refund Information</h3>
+      <p>
+        If you paid for the appointment, review the applicable booking and cancellation terms. Refund eligibility and processing conditions depend on the appointment and the applicable terms.
+      </p>
+
+      <p>
+        Do not assume that submitting a cancellation request means a refund has already been issued. Check the refund information provided by Apollo or contact its support team if the status is unclear.
+      </p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>9. Troubleshooting</h2>
+      <p>
+        Use the following guidance when an appointment-related task cannot be completed.
+      </p>
+
+      <h3>9.1 Unable to Register or Sign In</h3>
+      <ul>
+        <li>Check that the contact information and credentials are correct.</li>
+        <li>Look for typing errors or unnecessary spaces.</li>
+        <li>Follow the account-recovery or verification instructions displayed.</li>
+        <li>Contact Apollo support if access is still unavailable.</li>
+      </ul>
+
+      <h3>9.2 Verification Code Not Received</h3>
+      <ul>
+        <li>Check that the correct mobile number was entered.</li>
+        <li>Check your mobile network connection.</li>
+        <li>Wait briefly before requesting another code.</li>
+        <li>Follow the verification instructions displayed by Ask Apollo.</li>
+      </ul>
+
+      <h3>9.3 Doctor Not Appearing in Search Results</h3>
+      <ul>
+        <li>Check the spelling of the doctor's name.</li>
+        <li>Search using the relevant speciality.</li>
+        <li>Review the selected hospital or location.</li>
+        <li>Contact Apollo to confirm whether the doctor is listed at the preferred facility.</li>
+      </ul>
+
+      <h3>9.4 No Appointment Slots Available</h3>
+      <ul>
+        <li>Review other available dates.</li>
+        <li>Check whether another consultation location is listed.</li>
+        <li>Consider another suitable doctor if appropriate.</li>
+        <li>Contact Apollo if you need assistance finding an available slot.</li>
+      </ul>
+
+      <h3>9.5 Booking Not Confirmed</h3>
+      <ul>
+        <li>Check whether a booking confirmation is displayed.</li>
+        <li>Review any message or email received after submitting the request.</li>
+        <li>Check the appointment-management facility.</li>
+        <li>If payment was made but confirmation is unavailable, contact Apollo with the transaction details.</li>
+      </ul>
+
+      <h3>9.6 Confirmation Message Not Received</h3>
+      <ul>
+        <li>Check your SMS and email inbox.</li>
+        <li>Review the spam or junk folder if you are checking email.</li>
+        <li>Verify the contact details entered during booking.</li>
+        <li>Check the appointment-management facility for the booking status.</li>
+      </ul>
+
+      <h3>9.7 Unable to Reschedule or Cancel</h3>
+      <ul>
+        <li>Confirm that you opened the correct appointment.</li>
+        <li>Check whether the relevant option is available for the booking.</li>
+        <li>Review any conditions displayed by the platform.</li>
+        <li>Contact Apollo support if the request cannot be completed.</li>
+      </ul>
+
+      <h3>9.8 Appointment Details Not Updated</h3>
+      <ul>
+        <li>Refresh the appointment information.</li>
+        <li>Sign out and sign in again if necessary.</li>
+        <li>Check for a confirmation message about the requested change.</li>
+        <li>Contact Apollo if the old details continue to appear.</li>
+      </ul>
+    </section>
+
+    <section id="faqs">
+      <h2>10. Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>10.1 Can I book a doctor appointment through Ask Apollo?</h3>
+        <p>
+          Yes. Apollo provides online doctor appointment booking through the Ask Apollo website and mobile application.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>10.2 How can I manage an appointment after booking?</h3>
+        <p>
+          Apollo's official FAQ states that you can use the Ask Apollo ID and password provided after booking to log in and manage your appointment.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>10.3 Can I reschedule an appointment with a different doctor?</h3>
+        <p>
+          Yes. Apollo states that rescheduling may be available with the same or a different doctor, depending on slot availability on the chosen date.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>10.4 Can I cancel an appointment after booking?</h3>
+        <p>
+          Yes. Apollo's official FAQ confirms that patients can cancel booked appointments through the appointment-management facility.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>10.5 What should I do if my appointment change is not confirmed?</h3>
+        <p>
+          Check the appointment record and any confirmation message. If the updated status is unavailable, contact Apollo support before relying on the requested change.
+        </p>
+      </div>
+    </section>
+
+    <section id="references">
+      <h2>Reference Information</h2>
+      <p>
+        The following official Apollo resources provide information about appointment booking, appointment management, booking conditions and patient support.
+      </p>
+
+      <ul class="reference-list">
+        <li>
+          <a href="https://www.askapollo.com/" target="_blank" rel="noopener noreferrer">Ask Apollo Website</a>
+          — Access the online appointment service.
+        </li>
+        <li>
+          <a href="https://www.apollohospitals.com/corporate/apollo-hospitals-reviews/" target="_blank" rel="noopener noreferrer">Apollo Hospitals – Appointment FAQs</a>
+          — Information about online booking, appointment IDs, cancellation and rescheduling.
+        </li>
+        <li>
+          <a href="https://www.apollohospitals.com/booking-terms-condition" target="_blank" rel="noopener noreferrer">Apollo Hospitals – Booking Terms and Conditions</a>
+          — Appointment-related conditions and instructions for hospital visits.
+        </li>
+        <li>
+          <a href="https://www.apollohospitals.com/contact-us" target="_blank" rel="noopener noreferrer">Apollo Hospitals – Contact Us</a>
+          — Official patient support and contact information.
+        </li>
+        <li>
+          <a href="https://play.google.com/store/apps/details?id=com.apollo.android" target="_blank" rel="noopener noreferrer">Ask Apollo on Google Play</a>
+          — Application listing and published product information.
+        </li>
+      </ul>
+
+      <h3>Patient Support</h3>
+      <p>
+        For doctor appointment assistance, Apollo lists <strong>1860 500 1066</strong> as its pan-India patient helpline. For medical emergencies, Apollo lists <strong>1066</strong>.
+      </p>
+      <p>
+        Refer to the <a href="https://www.apollohospitals.com/contact-us" target="_blank" rel="noopener noreferrer">official Apollo contact page</a> for current contact information.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <p>
+        <strong>Documentation note:</strong> This is an independently prepared portfolio sample. It is not official documentation published, commissioned or endorsed by Apollo Hospitals.
+      </p>
+      <p>
+        Application interfaces and available options may change. Follow the current instructions displayed by Ask Apollo when performing an appointment-related task.
+      </p>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </footer>
+
+  </main>
+</body>
+</html>
