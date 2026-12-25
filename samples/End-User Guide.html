@@ -1,1326 +1,950 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Learn how to book, reschedule and cancel a doctor's appointment online. Follow the steps to find a doctor, select a time slot and manage your appointment.">
-  <title>How to Book, Reschedule and Cancel a Doctor's Appointment Online</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 32px 18px;
-      color: #263445;
-      background: #ffffff;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 16px;
-      line-height: 1.7;
-    }
-
-    article {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      margin: 0 0 24px;
-      color: #172b4d;
-      font-size: 34px;
-      line-height: 1.25;
-    }
-
-    h2 {
-      margin: 42px 0 16px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid #e3e9ef;
-      color: #172b4d;
-      font-size: 25px;
-      line-height: 1.35;
-    }
-
-    h3 {
-      margin: 27px 0 10px;
-      color: #234d70;
-      font-size: 19px;
-      line-height: 1.4;
-    }
-
-    p {
-      margin: 0 0 15px;
-    }
-
-    ol, ul {
-      margin: 10px 0 20px;
-      padding-left: 25px;
-    }
-
-    li {
-      margin-bottom: 8px;
-      padding-left: 3px;
-    }
-
-    a {
-      color: #176b9a;
-      text-decoration: underline;
-    }
-
-    strong {
-      color: #203b57;
-    }
-
-    .tip {
-      margin: 18px 0 22px;
-      padding: 13px 16px;
-      border-left: 4px solid #3684a8;
-      border-radius: 4px;
-      background: #f1f7fa;
-    }
-
-    .tip p {
-      margin: 0;
-    }
-
-    .screen-figure {
-      max-width: 470px;
-      margin: 25px auto 30px;
-    }
-
-    .screen-caption {
-      margin-top: 9px;
-      color: #657487;
-      font-size: 13px;
-      line-height: 1.5;
-      text-align: center;
-    }
-
-    .phone {
-      width: 100%;
-      max-width: 350px;
-      margin: 0 auto;
-      padding: 12px;
-      border: 1px solid #d9e1e9;
-      border-radius: 25px;
-      background: #f8fafc;
-      box-shadow: 0 5px 18px rgba(30, 55, 80, 0.10);
-    }
-
-    .phone-top {
-      display: flex;
-      justify-content: space-between;
-      padding: 2px 7px 10px;
-      color: #56677a;
-      font-size: 11px;
-      font-weight: bold;
-    }
-
-    .app-screen {
-      min-height: 350px;
-      padding: 17px 15px;
-      border: 1px solid #e5eaf0;
-      border-radius: 15px;
-      background: #ffffff;
-    }
-
-    .app-brand {
-      margin-bottom: 19px;
-      color: #176b86;
-      font-size: 15px;
-      font-weight: bold;
-    }
-
-    .app-heading {
-      margin-bottom: 5px;
-      color: #20364d;
-      font-size: 18px;
-      font-weight: bold;
-    }
-
-    .app-subheading {
-      margin-bottom: 17px;
-      color: #718093;
-      font-size: 11px;
-    }
-
-    .app-label {
-      display: block;
-      margin: 12px 0 5px;
-      color: #526276;
-      font-size: 10px;
-      font-weight: bold;
-    }
-
-    .app-input {
-      padding: 10px;
-      border: 1px solid #dce4eb;
-      border-radius: 7px;
-      color: #627184;
-      font-size: 11px;
-    }
-
-    .app-button {
-      margin-top: 15px;
-      padding: 11px;
-      border-radius: 7px;
-      background: #176b86;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: bold;
-      text-align: center;
-    }
-
-    .app-button.light {
-      border: 1px solid #176b86;
-      background: #ffffff;
-      color: #176b86;
-    }
-
-    .app-card {
-      margin: 10px 0;
-      padding: 11px;
-      border: 1px solid #e1e8ef;
-      border-radius: 9px;
-      background: #ffffff;
-    }
-
-    .app-card.selected {
-      border: 1.5px solid #2583a0;
-      background: #f0f8fa;
-    }
-
-    .app-card-title {
-      margin-bottom: 4px;
-      color: #263d55;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .app-card-text {
-      color: #718093;
-      font-size: 10px;
-      line-height: 1.5;
-    }
-
-    .app-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 9px 0;
-    }
-
-    .app-chip {
-      flex: 1;
-      padding: 8px 5px;
-      border: 1px solid #dce5ec;
-      border-radius: 7px;
-      color: #526276;
-      font-size: 10px;
-      text-align: center;
-    }
-
-    .app-chip.selected {
-      border-color: #2583a0;
-      background: #eaf5f8;
-      color: #176b86;
-      font-weight: bold;
-    }
-
-    .app-divider {
-      height: 1px;
-      margin: 13px 0;
-      background: #e8edf2;
-    }
-
-    .app-status {
-      display: inline-block;
-      padding: 5px 9px;
-      border-radius: 20px;
-      background: #e8f5ed;
-      color: #26734b;
-      font-size: 10px;
-      font-weight: bold;
-    }
-
-    .app-status.cancelled {
-      background: #fceeee;
-      color: #a34747;
-    }
-
-    .app-status.pending {
-      background: #fff5df;
-      color: #946b19;
-    }
-
-    .app-calendar {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      margin-top: 12px;
-      text-align: center;
-    }
-
-    .app-calendar span {
-      padding: 7px 2px;
-      border-radius: 6px;
-      color: #657487;
-      font-size: 10px;
-    }
-
-    .app-calendar .chosen {
-      background: #176b86;
-      color: #ffffff;
-      font-weight: bold;
-    }
-
-    .app-calendar .unavailable {
-      color: #c3cbd3;
-      text-decoration: line-through;
-    }
-
-    .app-success {
-      margin: 15px auto;
-      width: 48px;
-      height: 48px;
-      border: 2px solid #4a9b72;
-      border-radius: 50%;
-      color: #4a9b72;
-      font-size: 27px;
-      line-height: 44px;
-      text-align: center;
-    }
-
-    .app-nav {
-      display: flex;
-      justify-content: space-around;
-      margin-top: 18px;
-      padding-top: 12px;
-      border-top: 1px solid #e7edf2;
-      color: #718093;
-      font-size: 9px;
-    }
-
-    .screen-note {
-      margin-top: 8px;
-      color: #7b8795;
-      font-size: 10px;
-      text-align: center;
-    }
-
-    .faq-item {
-      margin: 22px 0;
-    }
-
-    .faq-item h3 {
-      margin-bottom: 7px;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 22px 14px;
-        font-size: 15px;
-      }
-
-      h1 {
-        font-size: 28px;
-      }
-
-      h2 {
-        font-size: 22px;
-      }
-
-      .phone {
-        max-width: 320px;
-      }
-    }
-  </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Learn how to book, reschedule and cancel a doctor's appointment online. Follow the steps to find a doctor, select a time slot and manage your appointment."/>
+<title>How to Book, Reschedule and Cancel a Doctor's Appointment Online</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#173653;--blue:#3678b8;--text:#273746;--muted:#667788;--border:#dce4eb;--page:#f5f7f9;--surface:#fff;--soft:#edf3f8}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;padding:0;background:var(--page);color:var(--text);font:15px/1.7 Inter,Arial,Helvetica,sans-serif}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{padding:13px 6%;background:var(--navy);color:#fff}
+.nav{display:flex;max-width:1250px;margin:auto;align-items:center;justify-content:space-between;gap:20px}
+.brand{color:#fff;font-size:16px;font-weight:700;letter-spacing:.2px}
+.page-header{padding:42px 6% 34px;border-bottom:1px solid var(--border);background:#fff}
+.page-header-inner{max-width:1250px;margin:auto;text-align:center}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.page-header h1{max-width:900px;margin:10px auto 12px;color:var(--navy);font-size:34px;line-height:1.25}
+.subtitle{max-width:820px;margin:0 auto;color:var(--muted);font-size:15px}
+.layout{display:grid;grid-template-columns:176px minmax(0,1fr);max-width:1250px;margin:30px auto 48px;padding:0 22px;gap:24px;align-items:start}
+.sidebar{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-x:hidden;overflow-y:auto;padding:15px 12px;border:1px solid #e5eaf0;border-radius:7px;background:#fff;box-shadow:0 2px 8px rgba(23,54,83,.035);scrollbar-width:thin;scrollbar-color:#cbd5df #f4f6f8}
+.sidebar::-webkit-scrollbar{width:5px;height:5px}
+.sidebar::-webkit-scrollbar-track{border-radius:8px;background:#f4f6f8}
+.sidebar::-webkit-scrollbar-thumb{border:1px solid #f4f6f8;border-radius:8px;background:#cbd5df}
+.sidebar::-webkit-scrollbar-thumb:hover{background:#aebbc8}
+.sidebar h2{margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--border);color:var(--navy);font-size:16px}
+.toc,.toc ul{margin:0;padding:0;list-style:none}
+.toc>li{margin:0 0 7px;padding:0}
+.toc a{display:block;padding:2px 0;color:#344b60;font-size:12px;line-height:1.4}
+.toc ul{margin:2px 0 4px 12px;padding-left:10px;border-left:1px solid var(--border)}
+.toc ul li{margin:0;padding:0}
+.toc ul a{color:var(--muted);font-size:11px}
+main{min-width:0;padding:30px 38px;border:1px solid var(--border);border-radius:8px;background:#fff}
+article{max-width:none;margin:0}
+article h2{margin:38px 0 16px;padding:0 0 10px;border-bottom:1px solid var(--border);color:var(--navy);font-size:24px;line-height:1.35}
+article section:first-child h2{margin-top:0}
+article h3{margin:26px 0 10px;color:#285b85;font-size:18px;line-height:1.4}
+article p{margin:0 0 15px}
+article ol,article ul{margin:10px 0 20px;padding-left:25px}
+article li{margin-bottom:8px;padding-left:3px}
+article strong{color:#203b57}
+article section{scroll-margin-top:20px}
+.tip{margin:18px 0 22px;padding:13px 16px;border-left:4px solid var(--blue);border-radius:4px;background:var(--soft)}
+.tip p{margin:0}
+.screen-figure{max-width:470px;margin:22px auto 26px}
+.phone{width:100%;max-width:350px;margin:0 auto;padding:12px;border:1px solid #d7e1ea;border-radius:25px;background:#f8fafc;box-shadow:0 5px 18px rgba(30,55,80,.10)}
+.phone-top{display:flex;justify-content:space-between;padding:2px 7px 10px;color:#56677a;font-size:11px;font-weight:700}
+.app-screen{min-height:350px;padding:17px 15px;border:1px solid #e5eaf0;border-radius:15px;background:#fff}
+.app-brand{margin-bottom:19px;color:#176b86;font-size:15px;font-weight:700}
+.app-heading{margin-bottom:5px;color:#20364d;font-size:18px;font-weight:700}
+.app-subheading{margin-bottom:17px;color:#718093;font-size:11px}
+.app-label{display:block;margin:12px 0 5px;color:#526276;font-size:10px;font-weight:700}
+.app-input{padding:10px;border:1px solid #dce4eb;border-radius:7px;color:#627184;font-size:11px}
+.app-button{margin-top:15px;padding:11px;border-radius:7px;background:#176b86;color:#fff;font-size:11px;font-weight:700;text-align:center}
+.app-button.light{border:1px solid #176b86;background:#fff;color:#176b86}
+.app-card{margin:10px 0;padding:11px;border:1px solid #e1e8ef;border-radius:9px;background:#fff}
+.app-card.selected{border:1.5px solid #2583a0;background:#f0f8fa}
+.app-card-title{margin-bottom:4px;color:#263d55;font-size:12px;font-weight:700}
+.app-card-text{color:#718093;font-size:10px;line-height:1.5}
+.app-row{display:flex;justify-content:space-between;gap:8px;margin:9px 0}
+.app-chip{flex:1;padding:8px 5px;border:1px solid #dce5ec;border-radius:7px;color:#526276;font-size:10px;text-align:center}
+.app-chip.selected{border-color:#2583a0;background:#eaf5f8;color:#176b86;font-weight:700}
+.app-divider{height:1px;margin:13px 0;background:#e8edf2}
+.app-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f5ed;color:#26734b;font-size:10px;font-weight:700}
+.app-status.cancelled{background:#fceeee;color:#a34747}
+.app-status.pending{background:#fff5df;color:#946b19}
+.app-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px;text-align:center}
+.app-calendar span{padding:7px 2px;border-radius:6px;color:#657487;font-size:10px}
+.app-calendar .calendar-empty{visibility:hidden}
+.app-calendar .chosen{background:#176b86;color:#fff;font-weight:700}
+.app-calendar .unavailable{color:#c3cbd3;text-decoration:line-through}
+.app-success{width:48px;height:48px;margin:15px auto;border:2px solid #4a9b72;border-radius:50%;color:#4a9b72;font-size:27px;line-height:44px;text-align:center}
+.app-nav{display:flex;justify-content:space-around;margin-top:18px;padding-top:12px;border-top:1px solid #e7edf2;color:#718093;font-size:9px}
+.screen-note{margin-top:8px;color:#7b8795;font-size:10px;text-align:center}
+.screen-caption{margin-top:9px;color:#657487;font-size:13px;line-height:1.5;text-align:center}
+footer{padding:19px 20px;background:var(--navy);color:#e7edf3;font-size:13px;text-align:center}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;margin-top:20px;gap:18px}
+.sidebar{position:relative;top:auto;max-height:none}
+.toc{columns:2;column-gap:22px}
+.toc>li{break-inside:avoid}
+.page-header{padding:32px 5% 28px}
+main{padding:25px 24px}
+}
+@media(max-width:560px){
+body{font-size:15px}
+.nav{align-items:flex-start;flex-direction:column;gap:6px}
+.page-header h1{font-size:27px}
+.layout{padding:0 12px}
+.toc{columns:1}
+main{padding:22px 17px}
+article h2{font-size:21px}
+.phone{max-width:320px}
+}
+</style>
 </head>
-
 <body>
+<header class="topbar">
+<div class="nav"><span class="brand">CLINIC USER GUIDE</span></div>
+</header>
+<header class="page-header">
+<div class="page-header-inner">
+<div class="eyebrow">PATIENT APPOINTMENT GUIDE</div>
+<h1>How to Book, Reschedule and Cancel a Doctor's Appointment Online</h1>
+<p class="subtitle">A step-by-step guide to booking, rescheduling, cancelling and checking a doctor’s appointment online.</p>
+</div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="table-of-contents">
+<h2>Table of Contents</h2>
+<ol class="toc">
+<li><a href="#1-introduction">1. Introduction</a></li>
+<li><a href="#2-access-the-patient-app">2. Access the Patient App</a>
+<ul>
+<li><a href="#2-access-the-patient-app-2-1-download-and-open-the-app">2.1 Download and Open the App</a></li>
+<li><a href="#2-access-the-patient-app-2-2-sign-in-or-create-an-account">2.2 Sign In or Create an Account</a></li>
+</ul>
+</li>
+<li><a href="#3-find-and-select-a-doctor">3. Find and Select a Doctor</a>
+<ul>
+<li><a href="#3-find-and-select-a-doctor-3-1-search-for-a-doctor">3.1 Search for a Doctor</a></li>
+<li><a href="#3-find-and-select-a-doctor-3-2-review-the-doctor-s-profile">3.2 Review the Doctor's Profile</a></li>
+</ul>
+</li>
+<li><a href="#4-book-an-appointment">4. Book an Appointment</a>
+<ul>
+<li><a href="#4-book-an-appointment-4-1-select-the-clinic-or-consultation-type">4.1 Select the Clinic or Consultation Type</a></li>
+<li><a href="#4-book-an-appointment-4-2-select-an-appointment-date">4.2 Select an Appointment Date</a></li>
+<li><a href="#4-book-an-appointment-4-3-choose-an-available-time-slot">4.3 Choose an Available Time Slot</a></li>
+<li><a href="#4-book-an-appointment-4-4-enter-the-patient-details">4.4 Enter the Patient Details</a></li>
+<li><a href="#4-book-an-appointment-4-5-review-the-appointment-details">4.5 Review the Appointment Details</a></li>
+<li><a href="#4-book-an-appointment-4-6-complete-payment-and-confirm-the-booking">4.6 Complete Payment and Confirm the Booking</a></li>
+</ul>
+</li>
+<li><a href="#5-view-an-existing-appointment">5. View an Existing Appointment</a>
+<ul>
+<li><a href="#5-view-an-existing-appointment-5-1-open-your-appointment-list">5.1 Open Your Appointment List</a></li>
+<li><a href="#5-view-an-existing-appointment-5-2-check-the-appointment-information">5.2 Check the Appointment Information</a></li>
+</ul>
+</li>
+<li><a href="#6-reschedule-an-appointment">6. Reschedule an Appointment</a>
+<ul>
+<li><a href="#6-reschedule-an-appointment-6-1-open-the-rescheduling-option">6.1 Open the Rescheduling Option</a></li>
+<li><a href="#6-reschedule-an-appointment-6-2-select-a-new-date-and-time">6.2 Select a New Date and Time</a></li>
+<li><a href="#6-reschedule-an-appointment-6-3-review-and-confirm-the-changes">6.3 Review and Confirm the Changes</a></li>
+</ul>
+</li>
+<li><a href="#7-cancel-an-appointment">7. Cancel an Appointment</a>
+<ul>
+<li><a href="#7-cancel-an-appointment-7-1-open-the-cancellation-option">7.1 Open the Cancellation Option</a></li>
+<li><a href="#7-cancel-an-appointment-7-2-review-the-cancellation-and-refund-conditions">7.2 Review the Cancellation and Refund Conditions</a></li>
+<li><a href="#7-cancel-an-appointment-7-3-confirm-the-cancellation">7.3 Confirm the Cancellation</a></li>
+</ul>
+</li>
+<li><a href="#verify-status">8. Verify the Appointment Status</a>
+<ul>
+<li><a href="#verify-status-8-1-check-a-rescheduled-appointment">8.1 Check a Rescheduled Appointment</a></li>
+<li><a href="#verify-status-8-2-check-a-cancelled-appointment">8.2 Check a Cancelled Appointment</a></li>
+</ul>
+</li>
+<li><a href="#after-booking-what-next">9. After Booking: What Next?</a></li>
+</ol>
+</aside>
+<main>
 <article>
-
-  <h1>How to Book, Reschedule and Cancel a Doctor's Appointment Online</h1>
-
-  <h2>1. Introduction</h2>
-
-  <p>
-    Booking a doctor's appointment online allows you to find a suitable doctor,
-    check available consultation times and schedule a visit without calling
-    the clinic. A patient appointment app can also help you view upcoming
-    bookings, change an appointment or cancel it when your plans change.
-  </p>
-
-  <p>
-    This guide explains how to complete these tasks using a patient appointment
-    app. It covers the process from signing in and selecting a doctor to
-    confirming a booking, rescheduling an existing appointment and checking
-    its final status. The screen layouts and available options may differ
-    between platforms, but the general booking process is similar.
-  </p>
-
-  <h2>2. Access the Patient App</h2>
-
-  <h3>2.1 Download and Open the App</h3>
-
-  <p>
-    Start by downloading the patient-facing application from the relevant
-    app store. If you are booking through a clinic's website, open its
-    official appointment booking page in your browser instead.
-  </p>
-
-  <ol>
-    <li>Open the Google Play Store on an Android device or the Apple App Store on an iPhone.</li>
-    <li>Search for the patient application you want to use.</li>
-    <li>Check the app name and publisher before downloading it.</li>
-    <li>Select <strong>Install</strong> or <strong>Get</strong> and wait for the installation to finish.</li>
-    <li>Open the application once it has been installed.</li>
-  </ol>
-
-  <p>
-    When the app opens, look at the home screen for the doctor search or
-    appointment booking section. Depending on the platform, this option
-    may be labelled <em>Book Appointment</em>, <em>Find a Doctor</em> or
-    something similar. Select it to begin.
-  </p>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-brand">PATIENT APP</div>
-        <div class="app-heading">Welcome</div>
-        <div class="app-subheading">Manage your healthcare appointments</div>
-        <div class="app-card">
-          <div class="app-card-title">Find a Doctor</div>
-          <div class="app-card-text">Search doctors by name or speciality.</div>
-          <div class="app-button">Search Doctors</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">My Appointments</div>
-          <div class="app-card-text">View and manage your scheduled consultations.</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Family Profiles</div>
-          <div class="app-card-text">Manage patient details for family members.</div>
-        </div>
-        <div class="app-nav"><span>Home</span><span>Doctors</span><span>Appointments</span><span>Profile</span></div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 1: Illustrative patient app home screen showing the doctor search and appointment sections.
-    </figcaption>
-  </figure>
-
-  <h3>2.2 Sign In or Create an Account</h3>
-
-  <p>
-    Some platforms allow you to browse doctors before signing in, while
-    others require an account before you can book an appointment. If the
-    app asks you to sign in, use your registered contact details.
-  </p>
-
-  <ol>
-    <li>Select the sign-in or login option on the screen.</li>
-    <li>Enter your registered mobile number or email address.</li>
-    <li>If the app sends an OTP, enter the code in the verification field. If it uses a password, enter your account password.</li>
-    <li>If you are a new user, select the registration option and provide the requested details, such as your name and contact information.</li>
-    <li>Complete the verification process and follow the on-screen instructions to finish registration.</li>
-    <li>Continue to the patient dashboard or appointment booking section.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-brand">PATIENT APP</div>
-        <div class="app-heading">Sign in to your account</div>
-        <div class="app-subheading">Enter your details to continue.</div>
-        <span class="app-label">Mobile number or email</span>
-        <div class="app-input">Enter registered mobile number or email</div>
-        <span class="app-label">Password or verification code</span>
-        <div class="app-input">Enter password or OTP</div>
-        <div class="app-button">Continue</div>
-        <div class="app-divider"></div>
-        <div class="app-card-text" style="text-align:center;">New to the app?</div>
-        <div class="app-button light">Create an account</div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 2: Illustrative patient sign-in screen.
-    </figcaption>
-  </figure>
-
-  <div class="tip">
-    <p><strong>Tip:</strong> Use a mobile number or email address that you can access regularly. The platform may use these details to send appointment confirmations, reminders or updates.</p>
-  </div>
-
-  <h2>3. Find and Select a Doctor</h2>
-
-  <h3>3.1 Search for a Doctor</h3>
-
-  <p>
-    After opening the doctor search section, find the doctor you want to
-    consult. You can usually search by the doctor's name or medical speciality.
-    If you do not know which doctor to choose, searching by speciality is
-    a useful starting point.
-  </p>
-
-  <ol>
-    <li>Open the doctor search or appointment booking section.</li>
-    <li>Select the search field and enter the doctor's name if you already have a particular doctor in mind.</li>
-    <li>If you do not know the doctor's name, enter a speciality related to your medical concern, such as dermatology, cardiology or orthopaedics.</li>
-    <li>Review the search results and check the names and specialities of the listed doctors.</li>
-    <li>Use available filters, such as clinic location or speciality, to narrow the results if the list is long.</li>
-    <li>Select a doctor whose speciality and location match your requirements.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-heading">Find a Doctor</div>
-        <div class="app-subheading">Search by name or speciality</div>
-        <div class="app-input">⌕  Search doctor or speciality</div>
-        <div class="app-row">
-          <div class="app-chip selected">Speciality</div>
-          <div class="app-chip">Location</div>
-          <div class="app-chip">Availability</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Dr. Ananya Sharma</div>
-          <div class="app-card-text">Dermatologist</div>
-          <div class="app-card-text">8 years of experience</div>
-          <div class="app-card-text">Clinic location · Consultation fee displayed</div>
-          <div class="app-button light">View Profile</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Dr. Rahul Mehta</div>
-          <div class="app-card-text">Dermatologist</div>
-          <div class="app-card-text">12 years of experience</div>
-          <div class="app-card-text">Clinic location · Consultation fee displayed</div>
-          <div class="app-button light">View Profile</div>
-        </div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 3: Illustrative doctor search results with speciality and location filters.
-    </figcaption>
-  </figure>
-
-  <h3>3.2 Review the Doctor's Profile</h3>
-
-  <p>
-    Before choosing a doctor, review the information available on their
-    profile. This helps you understand their qualifications, area of
-    specialisation, consultation fees and available clinic locations.
-  </p>
-
-  <ol>
-    <li>Select the doctor's name or profile from the search results.</li>
-    <li>Check the doctor's qualifications and medical speciality to ensure they match the type of consultation you need.</li>
-    <li>Review the doctor's experience and other professional details displayed on the profile.</li>
-    <li>Check the consultation fee, if shown. The amount may vary depending on the consultation type or clinic.</li>
-    <li>Review the clinic address and available consultation locations.</li>
-    <li>If ratings or patient reviews are available, read them for additional information. Consider them alongside the doctor's qualifications and speciality.</li>
-    <li>Once you have checked the details, select the doctor to proceed with booking.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-heading">Doctor Profile</div>
-        <div class="app-card selected">
-          <div class="app-card-title">Dr. Ananya Sharma</div>
-          <div class="app-card-text">Dermatologist</div>
-          <div class="app-card-text">Qualifications: Medical degree and specialist training</div>
-          <div class="app-card-text">Experience: 8 years</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Consultation Details</div>
-          <div class="app-card-text">Consultation fee: Displayed amount</div>
-          <div class="app-card-text">Consultation: In-person / Online, where available</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Clinic Location</div>
-          <div class="app-card-text">Clinic name and full address</div>
-        </div>
-        <div class="app-button">Continue to Booking</div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 4: Illustrative doctor profile showing professional and consultation information.
-    </figcaption>
-  </figure>
-
-  <div class="tip">
-    <p><strong>Tip:</strong> If a doctor consults at more than one clinic, check the address carefully before selecting an appointment. Choosing the wrong location can cause unnecessary travel on the day of your visit.</p>
-  </div>
-
-  <h2>4. Book an Appointment</h2>
-
-  <h3>4.1 Select the Clinic or Consultation Type</h3>
-
-  <p>
-    Once you select a doctor, the platform may ask you to choose where and
-    how you want to consult them. The available options depend on the
-    doctor's schedule and the services offered by the clinic.
-  </p>
-
-  <ol>
-    <li>Review the clinic locations displayed for the selected doctor.</li>
-    <li>Select the clinic you want to visit and check its address.</li>
-    <li>If the doctor offers different consultation types, select the appropriate option, such as an in-person visit or an online consultation.</li>
-    <li>Check the details of the selected consultation type and continue to the appointment calendar.</li>
-  </ol>
-
-  <h3>4.2 Select an Appointment Date</h3>
-
-  <p>
-    The appointment calendar displays the dates for which the doctor has
-    available consultation slots. Choose a date that suits your schedule
-    and check its availability before moving to the next step.
-  </p>
-
-  <ol>
-    <li>Open the date-selection calendar displayed on the booking screen.</li>
-    <li>Review the available dates. Some calendars use different colours or indicators to distinguish available, unavailable and selected dates.</li>
-    <li>If your preferred date is not visible, use the calendar navigation controls to check other days or months.</li>
-    <li>Select your preferred available date.</li>
-    <li>Check that the selected date is highlighted or otherwise indicated on the screen.</li>
-    <li>Continue to view the time slots available for that date.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-heading">Select a Date</div>
-        <div class="app-subheading">Choose an available appointment date</div>
-        <div class="app-card">
-          <div class="app-card-title">October 2026</div>
-          <div class="app-calendar">
-            <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
-            <span class="unavailable">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
-            <span>8</span><span>9</span><span class="chosen">10</span><span>11</span><span>12</span><span>13</span><span>14</span>
-            <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-            <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
-          </div>
-        </div>
-        <div class="app-card-text">Selected date: 10 October</div>
-        <div class="app-button">View Available Times</div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 5: Illustrative appointment calendar showing date selection.
-    </figcaption>
-  </figure>
-
-  <h3>4.3 Choose an Available Time Slot</h3>
-
-  <p>
-    After selecting a date, review the consultation times displayed for
-    that day. Choose a slot that allows you enough time to reach the clinic
-    or prepare for an online consultation.
-  </p>
-
-  <ol>
-    <li>Review the available time slots displayed on the screen.</li>
-    <li>Compare the timings and select the one that best fits your schedule.</li>
-    <li>Check that the selected time is highlighted or marked as chosen.</li>
-    <li>Review the selected date and time together before continuing.</li>
-    <li>Proceed to the patient details section.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-heading">Available Time Slots</div>
-        <div class="app-subheading">10 October · Selected doctor</div>
-        <div class="app-card">
-          <div class="app-card-title">Morning</div>
-          <div class="app-row">
-            <div class="app-chip">9:00 AM</div>
-            <div class="app-chip selected">9:30 AM</div>
-            <div class="app-chip">10:00 AM</div>
-          </div>
-          <div class="app-row">
-            <div class="app-chip">10:30 AM</div>
-            <div class="app-chip">11:00 AM</div>
-            <div class="app-chip">11:30 AM</div>
-          </div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Afternoon</div>
-          <div class="app-row">
-            <div class="app-chip">2:00 PM</div>
-            <div class="app-chip">2:30 PM</div>
-            <div class="app-chip">3:00 PM</div>
-          </div>
-        </div>
-        <div class="app-card-text">Selected time: 9:30 AM</div>
-        <div class="app-button">Continue</div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 6: Illustrative screen showing available appointment time slots.
-    </figcaption>
-  </figure>
-
-  <div class="tip">
-    <p><strong>Tip:</strong> If your preferred time is unavailable, check other slots on the same date or select another available date. Do not assume a slot is confirmed until the booking process is completed.</p>
-  </div>
-
-  <h3>4.4 Enter the Patient Details</h3>
-
-  <p>
-    The patient details form records who will attend the consultation.
-    Enter the information carefully, especially if you are booking an
-    appointment for someone else.
-  </p>
-
-  <ol>
-    <li>Enter the patient's full name as requested in the form.</li>
-    <li>Provide the other required personal details, such as age or date of birth and gender, if requested.</li>
-    <li>Enter the patient's contact number and email address, where required. Check that the details are correct.</li>
-    <li>If you are booking for a family member, select their existing patient profile if the app supports family profiles.</li>
-    <li>If the person is not listed, use the option to add a family member or enter their details, if available.</li>
-    <li>Review the information before continuing. Correct any spelling mistakes or incorrect details.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-heading">Patient Details</div>
-        <div class="app-subheading">Enter the details of the person attending</div>
-        <span class="app-label">Full name</span>
-        <div class="app-input">Enter patient's name</div>
-        <span class="app-label">Date of birth or age</span>
-        <div class="app-input">DD / MM / YYYY</div>
-        <span class="app-label">Gender</span>
-        <div class="app-input">Select gender</div>
-        <span class="app-label">Mobile number</span>
-        <div class="app-input">Enter contact number</div>
-        <span class="app-label">Email address</span>
-        <div class="app-input">Enter email address</div>
-        <div class="app-button">Continue</div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 7: Illustrative patient information form.
-    </figcaption>
-  </figure>
-
-  <div class="tip">
-    <p><strong>Tip:</strong> Check the selected patient profile before submitting the booking. If you use one account for multiple family members, selecting the wrong profile can result in an appointment being recorded under another person's details.</p>
-  </div>
-
-  <h3>4.5 Review the Appointment Details</h3>
-
-  <p>
-    Before confirming the booking, check the appointment summary. This is
-    your opportunity to identify mistakes in the doctor selection,
-    consultation location, date, time or patient information.
-  </p>
-
-  <ol>
-    <li>Check the doctor's name and speciality.</li>
-    <li>Verify the selected clinic and its address.</li>
-    <li>Confirm the consultation type, such as an in-person or online visit.</li>
-    <li>Check the appointment date and time against your intended schedule.</li>
-    <li>Review the patient's name and other personal details.</li>
-    <li>Check the consultation fee and any other charges displayed in the summary.</li>
-    <li>If you find an error, return to the relevant section and correct the details before submitting the booking.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-heading">Review Appointment</div>
-        <div class="app-subheading">Check your details before confirming</div>
-        <div class="app-card">
-          <div class="app-card-title">Doctor</div>
-          <div class="app-card-text">Dr. Ananya Sharma · Dermatologist</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Consultation</div>
-          <div class="app-card-text">Clinic: Selected clinic location</div>
-          <div class="app-card-text">Type: In-person consultation</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Date and Time</div>
-          <div class="app-card-text">10 October · 9:30 AM</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Patient</div>
-          <div class="app-card-text">Patient name and contact details</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Consultation Fee</div>
-          <div class="app-card-text">Amount displayed by the clinic</div>
-        </div>
-        <div class="app-button">Proceed to Confirmation</div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 8: Illustrative appointment summary before confirmation.
-    </figcaption>
-  </figure>
-
-  <h3>4.6 Complete Payment and Confirm the Booking</h3>
-
-  <p>
-    Some clinics require patients to pay the consultation fee online
-    before confirming an appointment. Others may allow payment at the
-    clinic. Follow the payment instructions displayed during booking.
-  </p>
-
-  <ol>
-    <li>Check whether the platform requires advance payment or allows you to pay at the clinic.</li>
-    <li>If online payment is required, review the amount payable and select one of the available payment methods.</li>
-    <li>Follow the payment gateway instructions to complete the transaction.</li>
-    <li>Wait for the payment process to finish. Avoid closing the app or refreshing the page while the transaction is being processed.</li>
-    <li>Return to the appointment booking screen, if prompted, and complete any remaining confirmation step.</li>
-    <li>Wait for the booking confirmation. Check the appointment details and note the booking reference, if one is provided.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-success">✓</div>
-        <div class="app-heading" style="text-align:center;">Appointment Confirmed</div>
-        <div class="app-subheading" style="text-align:center;">Your booking has been submitted successfully.</div>
-        <div class="app-card">
-          <div class="app-card-title">Booking Details</div>
-          <div class="app-card-text">Doctor: Dr. Ananya Sharma</div>
-          <div class="app-card-text">Date: 10 October</div>
-          <div class="app-card-text">Time: 9:30 AM</div>
-          <div class="app-card-text">Consultation: In-person</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-text">Booking reference</div>
-          <div class="app-card-title">APT-XXXXXX</div>
-        </div>
-        <div class="app-status">Confirmed</div>
-        <div class="app-button">View Appointment</div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 9: Illustrative appointment booking confirmation.
-    </figcaption>
-  </figure>
-
-  <p>
-    Once the appointment is confirmed, keep the confirmation message or
-    reference number for future use. You may need these details when
-    viewing, rescheduling or cancelling the appointment.
-  </p>
-
-  <p>
-    For an in-person consultation, check the clinic address and plan your
-    visit accordingly. For an online consultation, review any joining
-    instructions provided by the platform and make sure your device and
-    internet connection are ready.
-  </p>
-
-  <div class="tip">
-    <p><strong>Tip:</strong> If the payment is deducted but no booking confirmation appears, check your appointment list before attempting another payment. Refer to <a href="#troubleshooting">Section 9: Troubleshooting</a> for the steps to follow.</p>
-  </div>
-
-  <h2>5. View an Existing Appointment</h2>
-
-  <h3>5.1 Open Your Appointment List</h3>
-
-  <p>
-    After booking, you can return to the patient app to check your
-    appointment details. This is useful when you need to confirm the
-    consultation time, review the clinic address or make changes to an
-    existing booking.
-  </p>
-
-  <ol>
-    <li>Open the patient app and sign in using the account associated with the booking, if you are not already signed in.</li>
-    <li>Open the appointment section from the app's main screen or menu.</li>
-    <li>Look for the upcoming, scheduled or similar appointment category.</li>
-    <li>Find the appointment you want to view. If several bookings are listed, compare the doctor's name and appointment date.</li>
-    <li>Select the relevant appointment to open its details.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-heading">My Appointments</div>
-        <div class="app-subheading">Review your scheduled consultations</div>
-        <div class="app-row">
-          <div class="app-chip selected">Upcoming</div>
-          <div class="app-chip">Past</div>
-          <div class="app-chip">Cancelled</div>
-        </div>
-        <div class="app-card selected">
-          <div class="app-status">Confirmed</div>
-          <div class="app-card-title" style="margin-top:8px;">Dr. Ananya Sharma</div>
-          <div class="app-card-text">Dermatologist</div>
-          <div class="app-card-text">10 October · 9:30 AM</div>
-          <div class="app-card-text">Selected clinic location</div>
-          <div class="app-button light">View Details</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Another Appointment</div>
-          <div class="app-card-text">Doctor name · Date and time</div>
-        </div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 10: Illustrative appointment list showing previously booked consultations.
-    </figcaption>
-  </figure>
-
-  <h3>5.2 Check the Appointment Information</h3>
-
-  <p>
-    Review the appointment details to make sure the booking is correct.
-    Check the following information:
-  </p>
-
-  <ul>
-    <li><strong>Doctor:</strong> Confirm the name of the selected doctor.</li>
-    <li><strong>Location:</strong> Check the clinic name and address for an in-person visit.</li>
-    <li><strong>Date and time:</strong> Verify the scheduled consultation date and time.</li>
-    <li><strong>Consultation type:</strong> Check whether the booking is for an in-person or online consultation.</li>
-    <li><strong>Booking reference:</strong> Note the reference number if the platform provides one.</li>
-    <li><strong>Status:</strong> Check whether the appointment is displayed as confirmed, scheduled or under another status.</li>
-  </ul>
-
-  <p>
-    If you need to change the appointment, check whether the booking
-    details include a rescheduling or cancellation option. The following
-    sections explain how to proceed with either action.
-  </p>
-
-  <h2>6. Reschedule an Appointment</h2>
-
-  <h3>6.1 Open the Rescheduling Option</h3>
-
-  <p>
-    If you cannot attend at the originally selected time, you may be able
-    to move the appointment to another available date or time. The option
-    to reschedule depends on the appointment platform and the clinic's
-    booking conditions.
-  </p>
-
-  <ol>
-    <li>Open the appointment list and locate the booking you want to change.</li>
-    <li>Select the appointment to view its details.</li>
-    <li>Verify the doctor's name, clinic location and existing appointment date to make sure you have opened the correct booking.</li>
-    <li>Look for the rescheduling option on the appointment details screen.</li>
-    <li>Select the option if it is available.</li>
-    <li>Read any conditions displayed before proceeding. Some appointments may have restrictions on when or how they can be rescheduled.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-heading">Appointment Details</div>
-        <div class="app-status">Confirmed</div>
-        <div class="app-card">
-          <div class="app-card-title">Dr. Ananya Sharma</div>
-          <div class="app-card-text">Dermatologist</div>
-          <div class="app-card-text">10 October · 9:30 AM</div>
-          <div class="app-card-text">Selected clinic location</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Manage Appointment</div>
-          <div class="app-button">Reschedule Appointment</div>
-          <div class="app-button light">Cancel Appointment</div>
-        </div>
-        <div class="screen-note">Options depend on the appointment conditions.</div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 11: Illustrative appointment details screen showing the rescheduling option.
-    </figcaption>
-  </figure>
-
-  <h3>6.2 Select a New Date and Time</h3>
-
-  <p>
-    After opening the rescheduling option, select a new appointment slot
-    from the available schedule.
-  </p>
-
-  <ol>
-    <li>Review the calendar displayed for the selected doctor.</li>
-    <li>Choose a new date that suits your availability.</li>
-    <li>Check the time slots available for that date.</li>
-    <li>Select a suitable time slot.</li>
-    <li>Review the new date and time before continuing.</li>
-    <li>If no suitable slot is available, check another date before proceeding with the change.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-heading">Choose a New Slot</div>
-        <div class="app-subheading">Select another available date and time</div>
-        <div class="app-card">
-          <div class="app-card-title">November 2026</div>
-          <div class="app-calendar">
-            <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
-            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
-            <span>8</span><span>9</span><span class="chosen">10</span><span>11</span><span>12</span><span>13</span><span>14</span>
-            <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-          </div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Available Times</div>
-          <div class="app-row">
-            <div class="app-chip">10:00 AM</div>
-            <div class="app-chip selected">10:30 AM</div>
-          </div>
-          <div class="app-row">
-            <div class="app-chip">11:00 AM</div>
-            <div class="app-chip">11:30 AM</div>
-          </div>
-        </div>
-        <div class="app-button">Continue</div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 12: Illustrative screen showing the selection of a new appointment date and time.
-    </figcaption>
-  </figure>
-
-  <h3>6.3 Review and Confirm the Changes</h3>
-
-  <p>
-    Before confirming the rescheduling request, compare the original
-    appointment details with the new selection. This helps prevent
-    accidental changes to the wrong date or time.
-  </p>
-
-  <ol>
-    <li>Check the doctor's name and clinic location.</li>
-    <li>Review the original appointment date and time, if displayed.</li>
-    <li>Confirm that the new date and time are correct.</li>
-    <li>Review any rescheduling fee or other condition shown by the platform.</li>
-    <li>Select the confirmation option to submit the change.</li>
-    <li>Wait for the platform to process the request.</li>
-    <li>Return to the appointment list and open the updated booking.</li>
-    <li>Verify that the new date and time appear in the appointment details.</li>
-  </ol>
-
-  <div class="tip">
-    <p><strong>Tip:</strong> Do not assume that the appointment has been rescheduled simply because you selected a new slot. Check the updated appointment details or confirmation message before relying on the new schedule.</p>
-  </div>
-
-  <p>
-    For the final status check, see
-    <a href="#verify-status">Section 8: Verify the Appointment Status</a>.
-  </p>
-
-  <h2>7. Cancel an Appointment</h2>
-
-  <h3>7.1 Open the Cancellation Option</h3>
-
-  <p>
-    If you no longer need the consultation, check whether the appointment
-    can be cancelled through the patient app. Before starting, make sure
-    you have selected the correct booking.
-  </p>
-
-  <ol>
-    <li>Open the appointment list and locate the booking you want to cancel.</li>
-    <li>Select the appointment to view its details.</li>
-    <li>Check the doctor's name, clinic location, appointment date and time.</li>
-    <li>Look for the cancellation option on the appointment details screen.</li>
-    <li>Select the option if it is available.</li>
-    <li>Review any cancellation conditions displayed before proceeding.</li>
-  </ol>
-
-  <h3>7.2 Review the Cancellation and Refund Conditions</h3>
-
-  <p>
-    Before confirming a cancellation, read the conditions shown by the
-    platform or clinic. These may explain whether a cancellation fee
-    applies and whether you are eligible for a refund.
-  </p>
-
-  <ol>
-    <li>Check whether the appointment can still be cancelled under the displayed cancellation policy.</li>
-    <li>Review any cancellation fee or deduction that may apply.</li>
-    <li>If you have already paid, check whether the consultation fee is refundable.</li>
-    <li>Review the stated refund method and processing information, if provided.</li>
-    <li>Enter a cancellation reason if the platform requests one.</li>
-    <li>Read the information on the screen before moving to the final confirmation step.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-heading">Cancel Appointment</div>
-        <div class="app-subheading">Review the details before continuing</div>
-        <div class="app-card">
-          <div class="app-card-title">Appointment Details</div>
-          <div class="app-card-text">Doctor: Dr. Ananya Sharma</div>
-          <div class="app-card-text">Date: 10 October</div>
-          <div class="app-card-text">Time: 9:30 AM</div>
-        </div>
-        <div class="app-card">
-          <div class="app-card-title">Cancellation Information</div>
-          <div class="app-card-text">Review applicable cancellation conditions and refund information.</div>
-          <div class="app-divider"></div>
-          <div class="app-card-text">Cancellation reason, if required</div>
-          <div class="app-input">Select or enter a reason</div>
-        </div>
-        <div class="app-button">Continue to Cancellation</div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 13: Illustrative appointment cancellation screen showing the details to review.
-    </figcaption>
-  </figure>
-
-  <div class="tip">
-    <p><strong>Tip:</strong> Check the refund conditions before confirming the cancellation, especially if you have already paid the consultation fee. A cancellation does not necessarily mean that the full amount will be refunded.</p>
-  </div>
-
-  <h3>7.3 Confirm the Cancellation</h3>
-
-  <p>
-    Once you have reviewed the cancellation conditions, complete the
-    cancellation process.
-  </p>
-
-  <ol>
-    <li>Recheck the doctor's name and appointment date to ensure you are cancelling the correct booking.</li>
-    <li>Review the cancellation details one last time.</li>
-    <li>Select the final confirmation option displayed on the screen.</li>
-    <li>Wait for the platform to process the cancellation request.</li>
-    <li>Check for a cancellation confirmation message or reference number, if provided.</li>
-    <li>Open your appointment list or history to verify that the booking status has changed.</li>
-  </ol>
-
-  <p>
-    If the appointment still appears as scheduled, refresh the appointment
-    list and check its details again. If the status remains unchanged,
-    contact the clinic or the platform's support team before assuming
-    that the cancellation is complete.
-  </p>
-
-  <h2 id="verify-status">8. Verify the Appointment Status</h2>
-
-  <p>
-    After rescheduling or cancelling an appointment, check its updated
-    status. This confirms whether the platform has processed your request
-    and helps you avoid relying on an outdated appointment schedule.
-  </p>
-
-  <h3>8.1 Check a Rescheduled Appointment</h3>
-
-  <ol>
-    <li>Open the patient app and go to the appointment list.</li>
-    <li>Find the appointment you recently rescheduled.</li>
-    <li>Open its details and check the new appointment date and time.</li>
-    <li>Verify the doctor's name and clinic location.</li>
-    <li>Check that the appointment is still shown as scheduled or confirmed, as applicable.</li>
-  </ol>
-
-  <p>
-    If the old date and time are still displayed, check whether the
-    rescheduling request was completed. Look for a confirmation message
-    or contact the clinic if the updated details are not available.
-  </p>
-
-  <h3>8.2 Check a Cancelled Appointment</h3>
-
-  <ol>
-    <li>Open the appointment list or appointment history.</li>
-    <li>Look for a cancelled appointments category, if the platform provides one.</li>
-    <li>Find the appointment you cancelled using the doctor's name and original appointment date.</li>
-    <li>Open the booking details.</li>
-    <li>Check that the appointment status is displayed as cancelled.</li>
-    <li>If you paid online, check the available payment or refund information separately, where provided.</li>
-  </ol>
-
-  <figure class="screen-figure">
-    <div class="phone">
-      <div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
-      <div class="app-screen">
-        <div class="app-heading">Appointment History</div>
-        <div class="app-subheading">Review previous and cancelled bookings</div>
-        <div class="app-row">
-          <div class="app-chip">Upcoming</div>
-          <div class="app-chip selected">History</div>
-        </div>
-        <div class="app-card">
-          <div class="app-status cancelled">Cancelled</div>
-          <div class="app-card-title" style="margin-top:8px;">Dr. Ananya Sharma</div>
-          <div class="app-card-text">Dermatologist</div>
-          <div class="app-card-text">Original date: 10 October</div>
-          <div class="app-card-text">Original time: 9:30 AM</div>
-          <div class="app-card-text">Booking reference: APT-XXXXXX</div>
-        </div>
-        <div class="app-card-text">Appointment status: Cancelled</div>
-      </div>
-    </div>
-    <figcaption class="screen-caption">
-      Figure 14: Illustrative appointment history showing a cancelled booking.
-    </figcaption>
-  </figure>
-
-  <p>
-    Keep the cancellation confirmation or reference number if one is
-    provided. It can help when following up on a cancellation or refund query.
-  </p>
-
-  <h2 id="troubleshooting">9. Troubleshooting</h2>
-
-  <p>
-    You may occasionally face problems while signing in, finding a doctor,
-    completing a booking or updating an existing appointment. Use the
-    following steps to identify the issue and decide what to do next.
-  </p>
-
-  <h3>Unable to Sign In</h3>
-  <ul>
-    <li>Check that you have entered the registered mobile number or email address correctly.</li>
-    <li>If you use a password, check for typing errors and use the password recovery option if available.</li>
-    <li>Close and reopen the app, then try signing in again.</li>
-    <li>If the problem continues, use the app's available support option.</li>
-  </ul>
-
-  <h3>OTP Not Received</h3>
-  <ul>
-    <li>Check that the mobile number or email address entered is correct.</li>
-    <li>Make sure your phone has network connectivity or your email account is accessible.</li>
-    <li>Check your message inbox and spam folder, where applicable.</li>
-    <li>Use the resend option if the platform provides one, and wait for the new code.</li>
-    <li>Avoid repeatedly requesting codes within a short period.</li>
-  </ul>
-
-  <h3>Doctor Not Appearing in Search Results</h3>
-  <ul>
-    <li>Check the spelling of the doctor's name.</li>
-    <li>Try searching by the doctor's medical speciality instead.</li>
-    <li>Remove unnecessary filters that may be limiting the results.</li>
-    <li>Check whether you have selected the correct clinic location.</li>
-    <li>If the doctor is still not listed, contact the clinic to confirm their availability on the platform.</li>
-  </ul>
-
-  <h3>No Appointment Dates Available</h3>
-  <ul>
-    <li>Check other dates in the calendar.</li>
-    <li>Use the calendar navigation controls to view the next available period.</li>
-    <li>Confirm that the correct doctor and clinic location are selected.</li>
-    <li>If no dates are displayed, contact the clinic to ask about the doctor's schedule.</li>
-  </ul>
-
-  <h3>No Suitable Time Slots Available</h3>
-  <ul>
-    <li>Review the other time slots available on the selected date.</li>
-    <li>Choose another date if your preferred time is unavailable.</li>
-    <li>Check whether a different consultation location offers suitable timings.</li>
-    <li>Contact the clinic if you cannot find a suitable appointment through the app.</li>
-  </ul>
-
-  <h3>Booking Confirmation Not Received</h3>
-  <ul>
-    <li>Open your appointment list and check whether the booking appears there.</li>
-    <li>Review the appointment status before attempting to book again.</li>
-    <li>Check your registered mobile number or email for a confirmation message.</li>
-    <li>If the booking is not listed and no confirmation is available, contact the clinic or platform support for clarification.</li>
-  </ul>
-
-  <h3>Payment Deducted but Appointment Not Confirmed</h3>
-  <ul>
-    <li>Do not immediately make another payment.</li>
-    <li>Open your appointment list and check whether the booking has been created.</li>
-    <li>Review the payment transaction in your bank, UPI or payment application.</li>
-    <li>Keep the transaction reference number, payment amount and transaction date available.</li>
-    <li>Contact the clinic or platform support with these details if the booking remains unconfirmed.</li>
-    <li>Follow the instructions provided for checking the payment status or requesting a refund.</li>
-  </ul>
-
-  <h3>Rescheduling Option Not Available</h3>
-  <ul>
-    <li>Open the appointment details and check whether the booking is eligible for changes.</li>
-    <li>Review any rescheduling conditions or time restrictions displayed.</li>
-    <li>Check whether the appointment has already passed or its status has changed.</li>
-    <li>If the option is still unavailable, contact the clinic to ask whether the appointment can be changed.</li>
-  </ul>
-
-  <h3>Cancellation Option Not Available</h3>
-  <ul>
-    <li>Open the appointment details and review the cancellation conditions.</li>
-    <li>Check whether the booking is still eligible for cancellation.</li>
-    <li>Look for any cancellation deadline or restriction displayed by the platform.</li>
-    <li>Contact the clinic if you cannot cancel the appointment through the app.</li>
-  </ul>
-
-  <h3>Appointment Status Not Updated</h3>
-  <ul>
-    <li>Refresh the appointment list or close and reopen the app.</li>
-    <li>Open the appointment details again and check the latest status.</li>
-    <li>Look for a confirmation message or reference number related to the change.</li>
-    <li>If the previous status is still displayed, contact the clinic or platform support before relying on the updated appointment details.</li>
-  </ul>
-
-  <h2>10. Frequently Asked Questions</h2>
-
-  <div class="faq-item">
-    <h3>1. Can I book a doctor's appointment for a family member?</h3>
-    <p>
-      Yes, if the patient app supports family profiles or allows you to
-      enter another patient's details. Select the relevant family member's
-      profile during booking, or add their information if the option is
-      available. Before submitting the appointment, check that the booking
-      is recorded under the correct patient's name.
-    </p>
-  </div>
-
-  <div class="faq-item">
-    <h3>2. Can I reschedule an appointment after booking it?</h3>
-    <p>
-      Rescheduling may be available depending on the clinic's rules and the
-      appointment platform. Open the existing booking and check whether a
-      rescheduling option is displayed. If available, select a new date and
-      time, review the changes and confirm the request. Always check the
-      updated appointment details afterwards.
-    </p>
-  </div>
-
-  <div class="faq-item">
-    <h3>3. Can I cancel a doctor's appointment after making the payment?</h3>
-    <p>
-      You may be able to cancel a paid appointment if the clinic's
-      cancellation conditions allow it. Before confirming, review the
-      cancellation fee and refund policy. The refund amount and processing
-      time depend on the applicable conditions and payment process.
-    </p>
-  </div>
-
-  <div class="faq-item">
-    <h3>4. How can I check whether my appointment is confirmed?</h3>
-    <p>
-      Open the appointment section in the patient app and select the relevant
-      booking. Check its status, doctor's name, date and time. You can also
-      review the booking confirmation message or reference number if one
-      was provided. If the status is unclear, contact the clinic or platform
-      support before relying on the booking.
-    </p>
-  </div>
+<section id="1-introduction">
+<h2>1. Introduction</h2>
+<p>Booking a doctor's appointment online allows you to find a suitable doctor, check available consultation times and schedule a visit without calling the clinic. A patient appointment app can also help you view upcoming bookings, change an appointment or cancel it when your plans change.</p>
+<p>This guide explains how to complete these tasks using a patient appointment app. It covers the process from signing in and selecting a doctor to confirming a booking, rescheduling an existing appointment and checking its final status. The screen layouts and available options may differ between platforms, but the general booking process is similar.</p>
+</section>
+<section id="2-access-the-patient-app">
+<h2>2. Access the Patient App</h2>
+<h3 id="2-access-the-patient-app-2-1-download-and-open-the-app">2.1 Download and Open the App</h3>
+<p>Start by downloading the patient app recommended by your clinic. As an example, <strong>DoctorLync: Clinic &amp; Patients</strong> is available for both Android and iPhone. Patients can use it to book, reschedule or cancel appointments with clinics that use DoctorLync. If your clinic recommends a different app, use the download link it provides.</p>
+<ol>
+<li>On an Android device, open <a aria-label="Download DoctorLync on Google Play" href="https://play.google.com/store/apps/details?id=com.atrivex.doctorlync" rel="noopener noreferrer" target="_blank">DoctorLync on Google Play</a>. On an iPhone, open <a aria-label="Download DoctorLync on the Apple App Store" href="https://apps.apple.com/in/app/doctorlync/id6835937809" rel="noopener noreferrer" target="_blank">DoctorLync on the Apple App Store</a>.</li>
+<li>Check that the app name matches <strong>DoctorLync: Clinic &amp; Patients</strong> before downloading it.</li>
+<li>Select <strong>Install</strong> or <strong>Get</strong> and wait for the installation to finish.</li>
+<li>Open the application once it has been installed.</li>
+</ol>
+<p>When the app opens, look at the home screen for the doctor search or <strong>appointment booking</strong> section. Depending on the app, this option may be labelled <em>Book Appointment</em>, <em>Find a Doctor</em> or something similar. Select it to begin.</p>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-brand">PATIENT APP</div>
+<div class="app-heading">Welcome</div>
+<div class="app-subheading">Manage your healthcare appointments</div>
+<div class="app-card">
+<div class="app-card-title">Find a Doctor</div>
+<div class="app-card-text">Search doctors by name or speciality.</div>
+<div class="app-button">Search Doctors</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">My Appointments</div>
+<div class="app-card-text">View and manage your scheduled consultations.</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Family Profiles</div>
+<div class="app-card-text">Manage patient details for family members.</div>
+</div>
+<div class="app-nav"><span>Home</span><span>Doctors</span><span>Appointments</span><span>Profile</span></div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 1: Example patient app home screen showing the doctor search and appointment sections.</figcaption>
+</figure>
+<h3 id="2-access-the-patient-app-2-2-sign-in-or-create-an-account">2.2 Sign In or Create an Account</h3>
+<p>DoctorLync asks patients to sign in using their registered <strong>mobile number</strong> and a one-time password (<strong>OTP</strong>). If you are using another appointment app, follow the sign-in method displayed on its screen.</p>
+<ol>
+<li>Select the <strong>sign-in</strong> or <strong>login</strong> option on the screen.</li>
+<li>Enter the mobile number registered with your clinic or DoctorLync account.</li>
+<li>Enter the <strong>OTP</strong> sent to your mobile number in the verification field.</li>
+<li>If you are a new user, follow the on-screen instructions to provide the requested patient details and complete registration.</li>
+<li>Continue to the patient dashboard or <strong>appointment booking</strong> section.</li>
+</ol>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-brand">PATIENT APP</div>
+<div class="app-heading">Sign in to your account</div>
+<div class="app-subheading">Enter your mobile number to continue.</div>
+<span class="app-label">Registered mobile number</span>
+<div class="app-input">Enter mobile number</div>
+<div class="app-button">Get OTP</div>
+<div class="app-divider"></div>
+<span class="app-label">One-time password (OTP)</span>
+<div class="app-input">Enter the OTP sent to your mobile</div>
+<div class="app-button">Verify and Continue</div>
+<div class="app-divider"></div>
+<div class="app-card-text" style="text-align:center;">New to the app?</div>
+<div class="app-button light">Create an account</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 2: Example mobile-number and OTP sign-in screen.</figcaption>
+</figure>
+<div class="tip">
+<p><strong>Tip:</strong> Use a <strong>mobile number</strong> or <strong>email address</strong> that you can access regularly. The platform may use these details to send appointment confirmations, reminders or updates.</p>
+</div>
+</section>
+<section id="3-find-and-select-a-doctor">
+<h2>3. Find and Select a Doctor</h2>
+<h3 id="3-find-and-select-a-doctor-3-1-search-for-a-doctor">3.1 Search for a Doctor</h3>
+<p>After opening the doctor search section, find the doctor you want to consult. You can usually search by the <strong>doctor's name</strong> or medical speciality. If you do not know which doctor to choose, searching by speciality is a useful starting point.</p>
+<ol>
+<li>Open the doctor search or <strong>appointment booking</strong> section.</li>
+<li>Select the search field and enter the <strong>doctor's name</strong> if you already have a particular doctor in mind.</li>
+<li>If you do not know the <strong>doctor's name</strong>, enter a speciality related to your medical concern, such as dermatology, cardiology or orthopaedics.</li>
+<li>Review the search results and check the names and specialities of the listed doctors.</li>
+<li>Use available filters, such as clinic location or speciality, to narrow the results if the list is long.</li>
+<li>Select a doctor whose speciality and location match your requirements.</li>
+</ol>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Find a Doctor</div>
+<div class="app-subheading">Search by name or speciality</div>
+<div class="app-input">⌕ Search doctor or speciality</div>
+<div class="app-row">
+<div class="app-chip selected">Speciality</div>
+<div class="app-chip">Location</div>
+<div class="app-chip">Availability</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Dr. Ananya Sharma</div>
+<div class="app-card-text">Dermatologist</div>
+<div class="app-card-text">8 years of experience</div>
+<div class="app-card-text">Clinic location · Consultation fee displayed</div>
+<div class="app-button light">View Profile</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Dr. Rahul Mehta</div>
+<div class="app-card-text">Dermatologist</div>
+<div class="app-card-text">12 years of experience</div>
+<div class="app-card-text">Clinic location · Consultation fee displayed</div>
+<div class="app-button light">View Profile</div>
+</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 3: Example doctor search results with speciality and location filters.</figcaption>
+</figure>
+<h3 id="3-find-and-select-a-doctor-3-2-review-the-doctor-s-profile">3.2 Review the Doctor's Profile</h3>
+<p>Before choosing a doctor, review the information available on their profile. This helps you understand their qualifications, area of specialisation, consultation fees and available clinic locations.</p>
+<ol>
+<li>Select the <strong>doctor's name</strong> or profile from the search results.</li>
+<li>Check the doctor's qualifications and medical speciality to ensure they match the type of consultation you need.</li>
+<li>Review the doctor's experience and other professional details displayed on the profile.</li>
+<li>Check the <strong>consultation fee</strong>, if shown. The amount may vary depending on the consultation type or clinic.</li>
+<li>Review the clinic address and available consultation locations.</li>
+<li>If ratings or patient reviews are available, read them for additional information. Consider them alongside the doctor's qualifications and speciality.</li>
+<li>Once you have checked the details, select the doctor to proceed with booking.</li>
+</ol>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Doctor Profile</div>
+<div class="app-card selected">
+<div class="app-card-title">Dr. Ananya Sharma</div>
+<div class="app-card-text">Dermatologist</div>
+<div class="app-card-text">Qualifications: Medical degree and specialist training</div>
+<div class="app-card-text">Experience: 8 years</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Consultation Details</div>
+<div class="app-card-text">Consultation fee: Displayed amount</div>
+<div class="app-card-text">Consultation: In-person / Online, where available</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Clinic Location</div>
+<div class="app-card-text">Clinic name and full address</div>
+</div>
+<div class="app-button">Continue to Booking</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 4: Example doctor profile showing professional and consultation information.</figcaption>
+</figure>
+<div class="tip">
+<p><strong>Tip:</strong> If a doctor consults at more than one clinic, check the address carefully before selecting an appointment. Choosing the wrong location can cause unnecessary travel on the day of your visit.</p>
+</div>
+</section>
+<section id="4-book-an-appointment">
+<h2>4. Book an Appointment</h2>
+<p>After selecting a doctor, you can proceed to book an appointment. The booking process usually involves choosing the clinic or consultation type, selecting an available date and time, entering patient details and confirming the appointment.</p>
+
+<h3 id="4-book-an-appointment-4-1-select-the-clinic-or-consultation-type">4.1 Select the Clinic or Consultation Type</h3>
+<p>If the doctor is available at more than one clinic or offers different consultation options, select the one that suits your requirements.</p>
+<ol>
+<li>Review the clinic locations displayed on the booking screen.</li>
+<li>Select the clinic where you want to consult the doctor.</li>
+<li>If online consultations are available, check whether you want an in-person or online consultation.</li>
+<li>Review the consultation fee and any other information displayed for your selected option.</li>
+<li>Continue to the date selection screen.</li>
+</ol>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Select Consultation</div>
+<div class="app-subheading">Choose where and how you want to consult.</div>
+<div class="app-card selected">
+<div class="app-card-title">City Care Clinic</div>
+<div class="app-card-text">Main Road, City Centre</div>
+<div class="app-card-text">In-person consultation</div>
+<div class="app-chip selected">Selected</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Online Consultation</div>
+<div class="app-card-text">Video consultation, where available</div>
+<div class="app-card-text">Fee and availability may differ</div>
+</div>
+<div class="app-button">Continue</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 5: Example screen for selecting a clinic or consultation type.</figcaption>
+</figure>
+
+<h3 id="4-book-an-appointment-4-2-select-an-appointment-date">4.2 Select an Appointment Date</h3>
+<p>Once you have selected the clinic or consultation type, check the calendar for available appointment dates.</p>
+<ol>
+<li>Open the appointment calendar.</li>
+<li>Move between months if you want to check dates beyond the current month.</li>
+<li>Review the dates displayed as available.</li>
+<li>Select a suitable date that fits your schedule.</li>
+<li>Continue to the time-slot selection screen.</li>
+</ol>
+<p>Dates that are unavailable may appear greyed out or may not be selectable. The calendar layout and date indicators can differ between appointment platforms.</p>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Choose a Date</div>
+<div class="app-subheading">Select an available appointment date.</div>
+<div class="app-row">
+<div class="app-chip">‹ Previous</div>
+<div class="app-chip selected">April 2027</div>
+<div class="app-chip">Next ›</div>
+</div>
+<div class="app-calendar">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+<span class="calendar-empty"></span><span class="calendar-empty"></span><span class="calendar-empty"></span>
+<span>1</span><span>2</span><span>3</span><span>4</span>
+<span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+<span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+<span>19</span><span>20</span><span class="chosen">21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+<span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+</div>
+<div class="app-divider"></div>
+<div class="app-card-text">Selected date: 21 April 2027</div>
+<div class="app-button">Continue</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 6: Example appointment calendar with an available date selected.</figcaption>
+</figure>
+
+<h3 id="4-book-an-appointment-4-3-choose-an-available-time-slot">4.3 Choose an Available Time Slot</h3>
+<p>After selecting a date, the app displays the appointment time slots available for that day. Choose a time that gives you enough time to reach the clinic or prepare for an online consultation.</p>
+<ol>
+<li>Review the available time slots on the screen.</li>
+<li>Check whether the displayed times are suitable for your schedule.</li>
+<li>Select your preferred available time slot.</li>
+<li>Confirm that the selected date and time appear correctly before proceeding.</li>
+</ol>
+<p>Some time slots may already be booked or unavailable. If your preferred time is not listed, choose another available slot or check a different date.</p>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Available Time Slots</div>
+<div class="app-subheading">Wednesday, 21 April 2027</div>
+<div class="app-row">
+<div class="app-chip">09:00 AM</div>
+<div class="app-chip selected">10:30 AM</div>
+</div>
+<div class="app-row">
+<div class="app-chip">11:30 AM</div>
+<div class="app-chip">12:00 PM</div>
+</div>
+<div class="app-row">
+<div class="app-chip">02:30 PM</div>
+<div class="app-chip">03:30 PM</div>
+</div>
+<div class="app-divider"></div>
+<div class="app-card-text">Selected time: 10:30 AM</div>
+<div class="app-button">Continue</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 7: Example time-slot screen with a preferred appointment time selected.</figcaption>
+</figure>
+
+<h3 id="4-book-an-appointment-4-4-enter-the-patient-details">4.4 Enter the Patient Details</h3>
+<p>After choosing a date and time, enter the details of the person who will attend the consultation. If you are booking for another family member, make sure you enter that person's information rather than your own.</p>
+<ol>
+<li>Enter the patient's full name as requested by the app.</li>
+<li>Provide the patient's age or date of birth, if required.</li>
+<li>Enter the contact mobile number and email address, where requested.</li>
+<li>Select or confirm the patient profile if the app provides saved family profiles.</li>
+<li>Enter any additional information requested by the clinic or appointment platform.</li>
+<li>Review the details for spelling mistakes and incorrect contact information.</li>
+</ol>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Patient Details</div>
+<div class="app-subheading">Enter the details of the person attending.</div>
+<span class="app-label">Patient full name</span>
+<div class="app-input">Enter full name</div>
+<span class="app-label">Age / Date of birth</span>
+<div class="app-input">Enter age or date of birth</div>
+<span class="app-label">Mobile number</span>
+<div class="app-input">Enter contact number</div>
+<span class="app-label">Email address</span>
+<div class="app-input">Enter email address</div>
+<div class="app-button">Continue</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 8: Example patient details form.</figcaption>
+</figure>
+<div class="tip">
+<p><strong>Tip:</strong> Check the patient's name and contact details before continuing. Incorrect information may make it difficult for the clinic to contact you about the appointment.</p>
+</div>
+
+<h3 id="4-book-an-appointment-4-5-review-the-appointment-details">4.5 Review the Appointment Details</h3>
+<p>Before confirming the booking, review the appointment summary carefully. This is your opportunity to identify an incorrect date, time, clinic or patient detail.</p>
+<ol>
+<li>Check the doctor's name and speciality.</li>
+<li>Confirm the clinic name and address or the online consultation option.</li>
+<li>Verify the appointment date and selected time slot.</li>
+<li>Check the patient's name and contact details.</li>
+<li>Review the <strong>consultation fee</strong> and any additional charges displayed.</li>
+<li>If any information is incorrect, return to the relevant step and update it before confirming.</li>
+</ol>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Review Appointment</div>
+<div class="app-subheading">Check the details before confirming.</div>
+<div class="app-card">
+<div class="app-card-title">Doctor</div>
+<div class="app-card-text">Dr. Ananya Sharma · Dermatologist</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Appointment</div>
+<div class="app-card-text">21 April 2027</div>
+<div class="app-card-text">10:30 AM</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Clinic</div>
+<div class="app-card-text">City Care Clinic</div>
+<div class="app-card-text">Main Road, City Centre</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Patient</div>
+<div class="app-card-text">Patient name and contact details</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Consultation Fee</div>
+<div class="app-card-text">Amount displayed by the clinic</div>
+</div>
+<div class="app-button">Confirm Details</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 9: Example appointment summary for checking the booking details.</figcaption>
+</figure>
+
+<h3 id="4-book-an-appointment-4-6-complete-payment-and-confirm-the-booking">4.6 Complete Payment and Confirm the Booking</h3>
+<p>Some clinics require payment during online booking, while others allow you to pay at the clinic. Follow the payment instructions displayed on the appointment screen.</p>
+<ol>
+<li>Check the payment amount and the payment method shown on the screen.</li>
+<li>If online payment is required, select an available payment method and complete the transaction.</li>
+<li>Wait for the payment confirmation. Avoid closing the app or repeating the payment while the transaction is processing.</li>
+<li>If payment at the clinic is permitted, follow the instructions displayed for completing payment during your visit.</li>
+<li>After the booking is processed, check the confirmation screen for the appointment details and reference number, if provided.</li>
+<li>Keep the confirmation message or reference details for future use.</li>
+</ol>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-success">✓</div>
+<div class="app-heading" style="text-align:center;">Appointment Confirmed</div>
+<div class="app-subheading" style="text-align:center;">Your booking has been processed.</div>
+<div class="app-card">
+<div class="app-card-title">Dr. Ananya Sharma</div>
+<div class="app-card-text">21 April 2027 · 10:30 AM</div>
+<div class="app-card-text">City Care Clinic</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Booking Reference</div>
+<div class="app-card-text">Example reference: APT-2027-00125</div>
+</div>
+<div class="app-button">View Appointment</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 10: Example appointment confirmation screen.</figcaption>
+</figure>
+<div class="tip">
+<p><strong>Tip:</strong> A payment receipt and an appointment confirmation may be separate records. Check that the appointment itself is confirmed before assuming that the booking is complete.</p>
+</div>
+</section>
+
+<section id="5-view-an-existing-appointment">
+<h2>5. View an Existing Appointment</h2>
+<p>After booking an appointment, you can return to the patient app to check its details. Reviewing an existing appointment helps you confirm the scheduled date, time, doctor and clinic before your visit.</p>
+
+<h3 id="5-view-an-existing-appointment-5-1-open-your-appointment-list">5.1 Open Your Appointment List</h3>
+<ol>
+<li>Open the patient app and sign in using your registered account.</li>
+<li>Go to the <strong>My Appointments</strong>, <strong>Appointments</strong> or similarly named section.</li>
+<li>Look for the upcoming or scheduled appointments tab.</li>
+<li>Select the appointment you want to review.</li>
+</ol>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">My Appointments</div>
+<div class="app-subheading">View your scheduled consultations.</div>
+<div class="app-row">
+<div class="app-chip selected">Upcoming</div>
+<div class="app-chip">Past</div>
+</div>
+<div class="app-card selected">
+<div class="app-card-title">Dr. Ananya Sharma</div>
+<div class="app-card-text">Dermatologist</div>
+<div class="app-card-text">21 April 2027 · 10:30 AM</div>
+<div class="app-status">Confirmed</div>
+<div class="app-button light">View Details</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Dr. Rahul Mehta</div>
+<div class="app-card-text">Cardiologist</div>
+<div class="app-card-text">28 April 2027 · 11:00 AM</div>
+<div class="app-status">Confirmed</div>
+<div class="app-button light">View Details</div>
+</div>
+<div class="app-nav"><span>Home</span><span>Doctors</span><span>Appointments</span><span>Profile</span></div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 11: Example appointment list showing upcoming bookings.</figcaption>
+</figure>
+
+<h3 id="5-view-an-existing-appointment-5-2-check-the-appointment-information">5.2 Check the Appointment Information</h3>
+<p>Once you open an appointment, review the information displayed on its details screen. Check the following before your scheduled visit:</p>
+<ul>
+<li><strong>Doctor's name:</strong> Confirm that you have selected the correct doctor.</li>
+<li><strong>Appointment date and time:</strong> Check the scheduled date and time carefully.</li>
+<li><strong>Clinic address:</strong> Verify the location where the consultation will take place.</li>
+<li><strong>Consultation type:</strong> Confirm whether the booking is for an in-person or online consultation.</li>
+<li><strong>Booking status:</strong> Check whether the appointment is confirmed, pending or shows another status.</li>
+<li><strong>Payment details:</strong> Review the payment information or outstanding amount, if displayed.</li>
+</ul>
+<p>If you notice an error or need to change your plans, check whether the app provides a rescheduling or cancellation option. The next sections explain how to use these options.</p>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Appointment Details</div>
+<div class="app-status">Confirmed</div>
+<div class="app-card">
+<div class="app-card-title">Dr. Ananya Sharma</div>
+<div class="app-card-text">Dermatologist</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Date and Time</div>
+<div class="app-card-text">21 April 2027</div>
+<div class="app-card-text">10:30 AM</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Clinic Location</div>
+<div class="app-card-text">City Care Clinic</div>
+<div class="app-card-text">Main Road, City Centre</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Patient Details</div>
+<div class="app-card-text">Patient name and contact information</div>
+</div>
+<div class="app-row">
+<div class="app-chip selected">Reschedule</div>
+<div class="app-chip">Cancel</div>
+</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 12: Example appointment details screen with rescheduling and cancellation options.</figcaption>
+</figure>
+</section>
+<section id="6-reschedule-an-appointment">
+<h2>6. Reschedule an Appointment</h2>
+<p>If you cannot attend your appointment at the scheduled time, you may be able to reschedule it through the patient app. The availability of this option depends on the clinic's appointment policy and the platform being used.</p>
+
+<h3 id="6-reschedule-an-appointment-6-1-open-the-rescheduling-option">6.1 Open the Rescheduling Option</h3>
+<ol>
+<li>Open the patient app and sign in to your account.</li>
+<li>Go to the <strong>My Appointments</strong> or <strong>Appointments</strong> section.</li>
+<li>Find the appointment you want to change and open its details.</li>
+<li>Check whether the appointment has a <strong>Reschedule</strong> or <strong>Change Appointment</strong> option.</li>
+<li>Select the option to start the rescheduling process.</li>
+</ol>
+<p>If you cannot see a rescheduling option, check the clinic's policy or contact the clinic directly. Some clinics may restrict changes close to the scheduled consultation time.</p>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Appointment Details</div>
+<div class="app-status">Confirmed</div>
+<div class="app-card">
+<div class="app-card-title">Dr. Ananya Sharma</div>
+<div class="app-card-text">21 April 2027 · 10:30 AM</div>
+<div class="app-card-text">City Care Clinic</div>
+</div>
+<div class="app-divider"></div>
+<div class="app-card selected">
+<div class="app-card-title">Manage Appointment</div>
+<div class="app-card-text">Need to change your scheduled visit?</div>
+<div class="app-button">Reschedule Appointment</div>
+</div>
+<div class="app-card">
+<div class="app-card-text">You can also contact the clinic for assistance.</div>
+</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 13: Example appointment screen showing the rescheduling option.</figcaption>
+</figure>
+
+<h3 id="6-reschedule-an-appointment-6-2-select-a-new-date-and-time">6.2 Select a New Date and Time</h3>
+<p>After selecting the rescheduling option, check the available dates and time slots for the doctor. Choose a new appointment time that suits your schedule.</p>
+<ol>
+<li>Review the calendar displayed on the screen.</li>
+<li>Select a new available appointment date.</li>
+<li>Check the available time slots for that date.</li>
+<li>Select your preferred time slot.</li>
+<li>Review any changes to the clinic location or consultation type, if applicable.</li>
+<li>Continue to the confirmation screen.</li>
+</ol>
+<p>Your original appointment may remain active until the new booking is confirmed. Check the instructions displayed by the app before leaving the rescheduling process.</p>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Choose a New Date</div>
+<div class="app-subheading">Select an available date and time.</div>
+<div class="app-row">
+<div class="app-chip">‹ Previous</div>
+<div class="app-chip selected">May 2027</div>
+<div class="app-chip">Next ›</div>
+</div>
+<div class="app-calendar">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+<span class="calendar-empty"></span><span class="calendar-empty"></span><span class="calendar-empty"></span><span class="calendar-empty"></span><span class="calendar-empty"></span>
+<span>1</span><span>2</span>
+<span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+<span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+<span>17</span><span>18</span><span>19</span><span>20</span><span class="chosen">21</span><span>22</span><span>23</span>
+<span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+<span>31</span>
+</div>
+<div class="app-divider"></div>
+<div class="app-card-text">Selected date: 21 May 2027</div>
+<div class="app-heading" style="font-size:13px;margin-top:12px;">Available Times</div>
+<div class="app-row">
+<div class="app-chip">09:30 AM</div>
+<div class="app-chip selected">11:00 AM</div>
+</div>
+<div class="app-button">Continue</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 14: Example calendar and time-slot screen for selecting a new appointment.</figcaption>
+</figure>
+
+<h3 id="6-reschedule-an-appointment-6-3-review-and-confirm-the-changes">6.3 Review and Confirm the Changes</h3>
+<p>Before completing the rescheduling process, review the revised appointment details. Make sure the new date and time are correct and that the doctor and clinic details have not changed unexpectedly.</p>
+<ol>
+<li>Check the doctor's name and speciality.</li>
+<li>Verify the new appointment date and time.</li>
+<li>Confirm the clinic address or online consultation details.</li>
+<li>Review any revised consultation fee or payment information.</li>
+<li>Read any message about cancellation of the original slot or changes to your booking.</li>
+<li>Select <strong>Confirm</strong> or the equivalent option to submit the change.</li>
+<li>Wait for the app to display a confirmation message or updated appointment status.</li>
+</ol>
+<p>Do not assume the appointment has been rescheduled just because you selected a new time. Check that the updated details appear in your appointment list. If the change is not reflected, contact the clinic before relying on the new time.</p>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-success">✓</div>
+<div class="app-heading" style="text-align:center;">Appointment Updated</div>
+<div class="app-subheading" style="text-align:center;">Your rescheduling request has been processed.</div>
+<div class="app-card">
+<div class="app-card-title">Dr. Ananya Sharma</div>
+<div class="app-card-text">Dermatologist</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Updated Appointment</div>
+<div class="app-card-text">21 May 2027</div>
+<div class="app-card-text">11:00 AM</div>
+<div class="app-card-text">City Care Clinic</div>
+</div>
+<div class="app-status">Updated</div>
+<div class="app-button">View Appointment</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 15: Example confirmation screen showing the updated appointment details.</figcaption>
+</figure>
+</section>
+
+<section id="7-cancel-an-appointment">
+<h2>7. Cancel an Appointment</h2>
+<p>If you no longer need the consultation, you may be able to cancel the appointment through the patient app. Before proceeding, check the clinic's cancellation policy, including any applicable deadlines, fees or refund conditions.</p>
+
+<h3 id="7-cancel-an-appointment-7-1-open-the-cancellation-option">7.1 Open the Cancellation Option</h3>
+<ol>
+<li>Open the patient app and sign in to your account.</li>
+<li>Go to the <strong>My Appointments</strong> or <strong>Appointments</strong> section.</li>
+<li>Select the appointment you want to cancel.</li>
+<li>Open the appointment details and look for the <strong>Cancel Appointment</strong> option.</li>
+<li>Select it to proceed to the cancellation screen.</li>
+</ol>
+<p>If the cancellation option is unavailable, contact the clinic directly to ask whether the appointment can still be cancelled.</p>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Appointment Details</div>
+<div class="app-status">Confirmed</div>
+<div class="app-card">
+<div class="app-card-title">Dr. Ananya Sharma</div>
+<div class="app-card-text">21 May 2027 · 11:00 AM</div>
+<div class="app-card-text">City Care Clinic</div>
+</div>
+<div class="app-divider"></div>
+<div class="app-card">
+<div class="app-card-title">Manage Appointment</div>
+<div class="app-card-text">Select an action if you can no longer attend.</div>
+<div class="app-button light">Reschedule Appointment</div>
+<div class="app-button" style="background:#a84b4b;">Cancel Appointment</div>
+</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 16: Example appointment details screen showing the cancellation option.</figcaption>
+</figure>
+
+<h3 id="7-cancel-an-appointment-7-2-review-the-cancellation-and-refund-conditions">7.2 Review the Cancellation and Refund Conditions</h3>
+<p>Before confirming the cancellation, read the information displayed by the clinic or appointment platform. The cancellation policy may explain whether you are eligible for a refund and how long it may take to receive it.</p>
+<ol>
+<li>Check whether the clinic allows cancellation at this stage.</li>
+<li>Review any cancellation deadline or fee mentioned on the screen.</li>
+<li>If you have already paid, check the refund conditions and the expected processing time, if provided.</li>
+<li>Read any warning explaining what will happen after cancellation.</li>
+<li>If the policy is unclear, contact the clinic before confirming.</li>
+</ol>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Cancellation Details</div>
+<div class="app-subheading">Review the information before proceeding.</div>
+<div class="app-card">
+<div class="app-card-title">Appointment</div>
+<div class="app-card-text">Dr. Ananya Sharma</div>
+<div class="app-card-text">21 May 2027 · 11:00 AM</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Cancellation Policy</div>
+<div class="app-card-text">Review the clinic's applicable cancellation conditions.</div>
+</div>
+<div class="app-card">
+<div class="app-card-title">Refund Information</div>
+<div class="app-card-text">Eligibility and processing time depend on the clinic's policy and payment terms.</div>
+</div>
+<div class="app-button light">Back to Appointment</div>
+<div class="app-button" style="background:#a84b4b;">Continue Cancellation</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 17: Example cancellation policy and refund information screen.</figcaption>
+</figure>
+
+<h3 id="7-cancel-an-appointment-7-3-confirm-the-cancellation">7.3 Confirm the Cancellation</h3>
+<p>Once you have reviewed the cancellation conditions, complete the process if you are sure you no longer need the appointment.</p>
+<ol>
+<li>Select the final <strong>Cancel Appointment</strong> or equivalent option.</li>
+<li>If the app asks you to confirm your decision, review the appointment details once more.</li>
+<li>Select the confirmation option to submit the cancellation.</li>
+<li>Wait for the app to display a cancellation confirmation or updated status.</li>
+<li>Check your appointment list to ensure that the booking is no longer shown as confirmed.</li>
+<li>Keep the cancellation reference or confirmation message, if provided.</li>
+</ol>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-success">✓</div>
+<div class="app-heading" style="text-align:center;">Cancellation Submitted</div>
+<div class="app-subheading" style="text-align:center;">The appointment cancellation has been processed.</div>
+<div class="app-card">
+<div class="app-card-title">Dr. Ananya Sharma</div>
+<div class="app-card-text">21 May 2027 · 11:00 AM</div>
+<div class="app-card-text">City Care Clinic</div>
+</div>
+<div class="app-status cancelled">Cancelled</div>
+<div class="app-card">
+<div class="app-card-title">Cancellation Reference</div>
+<div class="app-card-text">Example reference: CAN-2027-00125</div>
+</div>
+<div class="app-button">View Appointments</div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 18: Example cancellation confirmation screen.</figcaption>
+</figure>
+</section>
+<section id="verify-status">
+<h2>8. Verify the Appointment Status</h2>
+<p>After rescheduling or cancelling an appointment, check the updated booking status in the patient app. This helps you confirm whether the requested change has been processed successfully.</p>
+
+<h3 id="verify-status-8-1-check-a-rescheduled-appointment">8.1 Check a Rescheduled Appointment</h3>
+<ol>
+<li>Open the patient app and sign in to your account.</li>
+<li>Go to the <strong>My Appointments</strong> or <strong>Appointments</strong> section.</li>
+<li>Find the appointment you recently rescheduled.</li>
+<li>Open its details and check whether the new date and time are displayed.</li>
+<li>Confirm that the appointment status shows the updated or confirmed state, as applicable.</li>
+<li>Check that the doctor, clinic address and consultation type are correct.</li>
+</ol>
+<p>If the original date still appears or the updated appointment is not visible, do not assume that the change has been completed. Contact the clinic to confirm the correct appointment details.</p>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">My Appointments</div>
+<div class="app-subheading">Check your updated booking.</div>
+<div class="app-card selected">
+<div class="app-card-title">Dr. Ananya Sharma</div>
+<div class="app-card-text">Dermatologist</div>
+<div class="app-divider"></div>
+<div class="app-card-title">Updated Appointment</div>
+<div class="app-card-text">21 May 2027 · 11:00 AM</div>
+<div class="app-card-text">City Care Clinic</div>
+<div class="app-status">Confirmed</div>
+</div>
+<div class="app-nav"><span>Home</span><span>Doctors</span><span>Appointments</span><span>Profile</span></div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 19: Example appointment list showing the updated date, time and booking status.</figcaption>
+</figure>
+
+<h3 id="verify-status-8-2-check-a-cancelled-appointment">8.2 Check a Cancelled Appointment</h3>
+<ol>
+<li>Open the patient app and go to the appointment list.</li>
+<li>Check the upcoming and past appointments tabs, depending on how the app organises cancelled bookings.</li>
+<li>Find the appointment you cancelled.</li>
+<li>Open its details and check whether the status is displayed as <strong>Cancelled</strong>.</li>
+<li>Review the cancellation reference or confirmation message, if available.</li>
+<li>If you made an online payment, check the refund information separately according to the clinic's policy.</li>
+</ol>
+<p>If the appointment still appears as confirmed, contact the clinic or app support team to verify whether the cancellation was processed.</p>
+<figure class="screen-figure">
+<div class="phone">
+<div class="phone-top"><span>9:41</span><span>● ● ● 100%</span></div>
+<div class="app-screen">
+<div class="app-heading">Appointment History</div>
+<div class="app-subheading">Review your previous bookings.</div>
+<div class="app-card">
+<div class="app-card-title">Dr. Ananya Sharma</div>
+<div class="app-card-text">21 May 2027 · 11:00 AM</div>
+<div class="app-status cancelled">Cancelled</div>
+<div class="app-divider"></div>
+<div class="app-card-text">Cancellation reference: CAN-2027-00125</div>
+<div class="app-button light">View Details</div>
+</div>
+<div class="app-nav"><span>Home</span><span>Doctors</span><span>Appointments</span><span>Profile</span></div>
+</div>
+</div>
+<figcaption class="screen-caption">Figure 20: Example appointment history showing a cancelled booking.</figcaption>
+</figure>
+</section>
+
+<section id="after-booking-what-next">
+<h2>9. After Booking: What Next?</h2>
+<p>Once your appointment is confirmed, take a few minutes to prepare for the consultation. Keep the booking information accessible and follow any instructions provided by the clinic.</p>
+<ul>
+<li><strong>Save the confirmation:</strong> Keep the appointment confirmation message, booking reference or payment receipt, if provided.</li>
+<li><strong>Check the clinic address:</strong> Note the complete location and plan your travel so that you can reach the clinic on time.</li>
+<li><strong>Keep the online consultation details:</strong> If you booked a video consultation, check the joining link and instructions provided by the clinic or app.</li>
+<li><strong>Prepare medical documents:</strong> Keep relevant prescriptions, previous reports, test results and other documents ready if they are required for your consultation.</li>
+<li><strong>Check appointment reminders:</strong> Review any reminder or notification sent by the app or clinic before your scheduled visit.</li>
+<li><strong>Keep clinic contact details:</strong> Save the clinic's phone number in case you need directions or have a question about your appointment.</li>
+<li><strong>Confirm any special instructions:</strong> Contact the clinic if you are unsure about preparation, documents or other requirements before the consultation.</li>
+</ul>
+<p>By checking these details in advance, you can avoid confusion about your appointment and be better prepared for your consultation.</p>
+</section>
+
+<div class="tip">
+<p><strong>Need Help?</strong> If you have trouble installing or accessing DoctorLync, contact the support team at <a href="mailto:support@atrivextech.com">support@atrivextech.com</a> or call <a href="tel:+918884244422">+91 88842 44422</a>. For appointment-related questions, contact your clinic directly.</p>
+</div>
 
 </article>
+</main>
+</div>
+
+<footer>
+<p>Clinic User Guide</p>
+</footer>
 </body>
 </html>
