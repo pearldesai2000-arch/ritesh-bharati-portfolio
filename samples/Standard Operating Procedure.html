@@ -1,1 +1,278 @@
 
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Standard Operating Procedure for failed UPI transaction verification, reversal, refund, compensation and dispute handling.">
+<title>Failed UPI Transaction Verification and Customer Refund Processing | Ritesh Bharati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#173653;--blue:#3678b8;--text:#273746;--muted:#667788;--border:#dce4eb;--page:#f5f7f9;--soft:#edf3f8;--softblue:#f3f7fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--page);color:var(--text);font:15px/1.7 Inter,Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.topbar{background:var(--navy);color:#fff;padding:13px 6%}
+.nav{max-width:1250px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-weight:700;font-size:15px}.nav-links{display:flex;gap:20px}.nav-links a{color:#e7edf3;font-size:13px}
+.page-header{background:#fff;border-bottom:1px solid var(--border);padding:42px 6% 34px}.page-header-inner{max-width:1250px;margin:auto;text-align:center}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+h1{max-width:950px;margin:12px auto;color:var(--navy);font-size:clamp(27px,4vw,38px);line-height:1.25}.subtitle{max-width:850px;margin:auto;color:var(--muted);font-size:16px}
+.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 23px;margin-top:20px;color:var(--muted);font-size:12px}
+.layout{max-width:1250px;margin:34px auto;padding:0 22px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:30px;align-items:start}
+.sidebar{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--border);padding:20px 17px}
+.sidebar h2{margin:0 0 13px;color:var(--navy);font-size:15px}.toc{list-style:none;margin:0;padding:0}.toc li{margin:0 0 4px}.toc a{display:block;padding:5px 7px;color:#344b5e;font-size:12px;line-height:1.45;border-radius:3px}.toc a:hover{background:var(--soft);text-decoration:none}.toc>li>a{font-weight:600}.toc ul{list-style:none;margin:0 0 7px 10px;padding:0 0 0 9px;border-left:1px solid var(--border)}.toc ul a{font-size:11px;font-weight:400}
+main{min-width:0;background:#fff;border:1px solid var(--border);padding:36px 42px 42px}section{margin:0 0 38px;scroll-margin-top:20px}
+h2.section-title{font-size:23px;line-height:1.35;color:var(--navy);margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+h3{font-size:17px;line-height:1.4;color:var(--navy);margin:26px 0 10px}h4{font-size:15px;color:var(--navy);margin:19px 0 8px}
+p{margin:0 0 13px}ul,ol{padding-left:23px;margin:8px 0 17px}li{margin-bottom:7px}
+table{width:100%;border-collapse:collapse;margin:15px 0 21px;font-size:13px;line-height:1.55}th{background:var(--soft);color:var(--navy);font-weight:700;text-align:left}th,td{border:1px solid var(--border);padding:10px 11px;vertical-align:top}
+.subsection{margin:25px 0 30px;scroll-margin-top:20px}.callout{margin:16px 0 20px;padding:13px 16px;background:var(--softblue);border-left:3px solid #5b8db8}.callout strong{color:var(--navy)}.warning{background:#fbf8f1;border-left-color:#a77a2c}
+.steps{list-style:none;padding:0;margin:12px 0 18px;counter-reset:step}.steps li{counter-increment:step;position:relative;padding-left:39px;margin-bottom:13px}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:var(--soft);color:var(--navy);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.workflow{display:grid;gap:7px;margin:16px 0 22px}.wf{border:1px solid var(--border);padding:10px 14px;border-radius:4px}.wf strong{color:var(--navy)}.arrow{text-align:center;color:var(--blue);line-height:1}
+.small,.approval-note{font-size:12px;color:var(--muted)}.refs li{overflow-wrap:anywhere;margin-bottom:11px}
+footer{background:#070d14;color:#aeb9c5;text-align:center;padding:25px 18px 27px;font-size:12px;line-height:1.8;margin-top:0}footer .footer-inner{max-width:1250px;margin:0 auto}footer .footer-meta{margin-bottom:7px;color:#aeb9c5}footer a{display:inline-block;color:#8daed0;text-decoration:underline;text-underline-offset:3px}footer a:hover{color:#d5e5f5}
+@media(max-width:900px){.layout{grid-template-columns:1fr;margin-top:20px}.sidebar{position:static;max-height:none}.toc{columns:2}main{padding:28px 25px}}
+@media(max-width:600px){.nav{align-items:flex-start;flex-direction:column}.nav-links{gap:12px}.page-header{padding:30px 6%}.layout{padding:0 10px}.toc{columns:1}main{padding:22px 16px}table{display:block;overflow-x:auto}h2.section-title{font-size:21px}}
+@media print{body{background:#fff}.topbar,.sidebar,footer{display:none}.layout{display:block;margin:0;padding:0}main{border:0;padding:0}.page-header{padding:20px 0}a{color:inherit;text-decoration:underline}table{font-size:9pt}}
+</style></head><body>
+<header class="topbar"><div class="nav"><span class="brand">PAYMENTS OPERATIONS · STANDARD OPERATING PROCEDURE</span></div></header>
+<header class="page-header"><div class="page-header-inner">
+<h1>Failed UPI Transaction Verification and Customer Refund Processing</h1>
+<p class="subtitle">Procedure for registering, verifying and resolving failed UPI transactions, including automatic reversal, authorised manual credit, delay compensation, dispute handling and complaint closure.</p>
+<div class="meta"><span>Document ID: SOP-UPI-OPS-001</span><span>Version: 1.0</span><span>Document Owner: UPI Operations</span><span>Effective Date: Upon approval</span></div></div></header>
+<div class="layout"><aside class="sidebar"><h2>Table of Contents</h2><ol class="toc">
+<li><a href="#control">Document Control</a></li><li><a href="#purpose">1. Purpose</a></li><li><a href="#scope">2. Scope</a></li><li><a href="#roles">3. Roles and Responsibilities</a></li><li><a href="#regulatory">4. Regulatory and Control Requirements</a></li>
+<li><a href="#processing">5. Transaction Verification and Refund Processing</a><ul><li><a href="#s51">5.1 Register Complaint and Retrieve Transaction</a></li><li><a href="#s52">5.2 Examine Transaction and System Records</a></li><li><a href="#s53">5.3 Determine Transaction Status</a></li><li><a href="#s54">5.4 Monitor Automatic Reversal</a></li><li><a href="#s55">5.5 Assess and Process Manual Credit</a></li><li><a href="#s56">5.6 Assess and Credit Delay Compensation</a></li></ul></li>
+<li><a href="#disputes">6. Dispute Handling and Escalation</a><ul><li><a href="#s61">6.1 Lodge and Track ODR Complaints</a></li><li><a href="#s62">6.2 Raise and Monitor NPCI Disputes</a></li><li><a href="#s63">6.3 Escalation Matrix</a></li></ul></li>
+<li><a href="#communication">7. Customer Communication</a></li><li><a href="#closure">8. Complaint Closure and Record Keeping</a></li><li><a href="#exceptions">9. Exceptions and Control Failures</a></li><li><a href="#monitoring">10. Monitoring and Review</a></li><li><a href="#references">11. Regulatory References</a></li><li><a href="#approval">12. Document Approval</a></li>
+</ol></aside><main>
+<section id="control"><h2 class="section-title">Document Control</h2>
+<table><tr><th>Field</th><th>Details</th></tr><tr><td>Document ID</td><td>SOP-UPI-OPS-001</td></tr><tr><td>Version</td><td>1.0</td></tr><tr><td>Document Owner</td><td>UPI Operations</td></tr><tr><td>Effective Date</td><td>Upon approval and controlled release</td></tr><tr><td>Review Frequency</td><td>Annually or earlier if regulatory, policy or operational requirements change</td></tr><tr><td>Approval Authority</td><td>Head of Payments Operations</td></tr><tr><td>Document Classification</td><td>Internal – Operations</td></tr></table>
+<div class="callout"><strong>Document status:</strong> Prepared for organisational review and approval. This SOP becomes effective only after approval is completed and the controlled copy is released.</div></section>
+
+<section id="purpose"><h2 class="section-title">1. Purpose</h2>
+<p>This SOP establishes the procedure for handling complaints relating to failed Unified Payments Interface (UPI) transactions, particularly where the payer's account has been debited but the beneficiary's account has not been credited or transaction confirmation has not been received at the merchant location.</p>
+<p>It defines the actions required to register and verify a complaint, establish the transaction outcome, monitor automatic reversal, assess whether a manual credit is permissible, calculate applicable delay compensation, manage disputes, communicate with the customer and close the complaint.</p>
+<p>The procedure supports timely resolution, accurate customer account credits, appropriate approvals and an auditable record of each case.</p></section>
+
+<section id="scope"><h2 class="section-title">2. Scope</h2>
+<p>This SOP applies to the bank's teams involved in receiving, investigating and resolving complaints about failed domestic UPI transactions. The RBI Directions cover domestic transactions where both the originator and beneficiary are within India.</p>
+<p>It covers:</p><ul><li>P2P UPI fund transfers where the payer's account is debited but the beneficiary's account is not credited.</li><li>P2M UPI payments where the payer's account is debited but transaction confirmation is not received at the merchant location.</li><li>Pending, failed, successful and conflicting transaction records.</li><li>Automatic reversal monitoring and verification of the customer's account credit.</li><li>Assessment of authorised manual credits where the transaction and fund position have been established.</li><li>Assessment and credit of applicable delay compensation.</li><li>ODR complaint handling, NPCI dispute or chargeback activity, internal escalation and complaint closure.</li></ul>
+<p>The procedure applies to on-us and off-us complaints to the extent of the bank's responsibilities as a system participant. Activities assigned to a PSO, TPAP, beneficiary bank, acquiring bank or another participant must be performed by that responsible entity. The bank must use the applicable participant or network channel to follow up on those activities.</p>
+<div class="callout warning"><strong>Scope boundary:</strong> This SOP addresses failed-transaction resolution. It does not replace procedures for unauthorised transactions, fraud claims, disputes about goods or services, or customer-induced payment errors. Route those matters under the applicable bank procedure while preserving any relevant failed-transaction complaint.</div></section>
+
+<section id="roles"><h2 class="section-title">3. Roles and Responsibilities</h2>
+<table><tr><th>Role / Team</th><th>Responsibility</th></tr>
+<tr><td>Customer Support</td><td>Receive complaints, capture minimum required details, create or retrieve the complaint record, provide the reference number and communicate verified updates.</td></tr>
+<tr><td>UPI Operations</td><td>Own the operational investigation, retrieve transaction information, classify the outcome, monitor reversal and compensation status, coordinate with participants and maintain the complaint record until resolution or authorised transfer.</td></tr>
+<tr><td>Reconciliation Team</td><td>Compare transaction, settlement and account-ledger records; investigate mismatches; confirm movement or receipt of funds; and document findings.</td></tr>
+<tr><td>Dispute Management Team</td><td>Handle eligible NPCI dispute or chargeback submissions, monitor responses and maintain dispute references.</td></tr>
+<tr><td>Operations Supervisor</td><td>Review pending, overdue and unresolved cases; monitor TAT risk; review reconciliation differences and control exceptions; ensure escalation and oversee corrective action.</td></tr>
+<tr><td>Risk and Compliance</td><td>Advise on regulatory interpretation and material compliance exceptions, review control breaches and monitor remediation within its remit.</td></tr>
+<tr><td>Grievance Redressal Team</td><td>Handle complaints escalated through the bank's grievance redressal framework.</td></tr>
+<tr><td>Head of Payments Operations</td><td>Provide operational oversight and approve matters assigned under the bank's authority structure.</td></tr></table>
+<p>When a complaint is transferred, the transferring team must record the receiving team, transfer date, reason and outstanding action. The complaint must retain a clear owner until the bank's closure conditions are met.</p></section>
+
+<section id="regulatory"><h2 class="section-title">4. Regulatory and Control Requirements</h2>
+<p>Handle all cases in accordance with the Reserve Bank of India (Digital Payments – Customer Protection) Directions, 2026, applicable NPCI instructions and the bank's approved policies.</p>
+<h3>4.1 RBI turnaround time and compensation</h3>
+<table><tr><th>UPI transaction scenario</th><th>Required resolution timeline</th><th>Delay compensation</th></tr>
+<tr><td>Account debited but beneficiary account not credited – transfer of funds (P2P)</td><td>If the beneficiary cannot be credited, the beneficiary bank must initiate automatic reversal no later than T+1 day.</td><td>₹100 per day for delay beyond T+1 day.</td></tr>
+<tr><td>Account debited but transaction confirmation not received at merchant location (P2M)</td><td>Automatic reversal within T+5 days.</td><td>₹100 per day for delay beyond T+5 days.</td></tr></table>
+<ul><li><strong>T</strong> is the calendar date of the transaction.</li><li><strong>R</strong> is the date on which the reversal is concluded and the funds are received by the issuer/originator.</li><li>The issuer/originator must effect the reversal in the customer's account on the same day the funds are received from the beneficiary side.</li><li>The prescribed TAT is the outer limit; participants should endeavour to resolve failed transactions sooner.</li><li>Applicable compensation must be credited to the entitled customer's account suo motu, without waiting for a separate complaint or claim.</li></ul>
+<h3>4.2 Compensation entitlement</h3>
+<p>The compensation recipient depends on the transaction type and reason for delay. For a credit-push funds transfer where the originator's account is debited but the beneficiary's account is not credited, compensation is payable to the beneficiary. Where delay arises from failure to initiate the transaction at the originator bank's end beyond the prescribed TAT, compensation is payable to the originator.</p>
+<h3>4.3 ODR requirements</h3>
+<p>The PSO must make an Online Dispute Resolution (ODR) system available and provide system participants access to it. The PSO and its system participants must provide customers access to lodge failed-transaction disputes and grievances for on-us and off-us transactions. The ODR arrangement must support the applicable TAT and compensation requirements.</p>
+<p>For UPI, third-party application providers (TPAPs) must also provide a facility to lodge disputes and grievances through the same mobile application used to make payments, integrated with the ODR system. The ODR system must allocate a unique reference number and allow the customer to track the complaint using that reference.</p>
+<h3>4.4 Separate timelines</h3><div class="callout warning"><strong>Control:</strong> The RBI reversal and compensation TAT is separate from an NPCI dispute or chargeback submission window. Raising or tracking a dispute does not suspend, extend or replace the RBI requirement to resolve the failed transaction.</div></section>
+
+<section id="processing"><h2 class="section-title">5. Transaction Verification and Refund Processing</h2>
+<p>UPI Operations must follow these steps in sequence. The next action depends on the verified transaction outcome. Do not issue a credit while the transaction or fund position remains unclear.</p>
+<div class="workflow"><div class="wf"><strong>1. Register</strong> – Capture the complaint and retrieve the original transaction.</div><div class="arrow">↓</div><div class="wf"><strong>2. Verify</strong> – Compare UPI, account, settlement and reversal records.</div><div class="arrow">↓</div><div class="wf"><strong>3. Classify</strong> – Establish whether the transaction is successful, failed, pending or inconsistent.</div><div class="arrow">↓</div><div class="wf"><strong>4. Resolve</strong> – Monitor automatic reversal; consider manual credit only when permitted and supported.</div><div class="arrow">↓</div><div class="wf"><strong>5. Compensate</strong> – Assess and verify delay compensation due to the entitled customer.</div><div class="arrow">↓</div><div class="wf"><strong>6. Complete</strong> – Update the customer, retain evidence and close only after closure checks.</div></div>
+
+<div class="subsection" id="s51"><h3>5.1 Register the Complaint and Retrieve the Transaction</h3><ol class="steps">
+<li>Receive the complaint through an approved customer channel or retrieve the complaint already registered through ODR.</li>
+<li>Search for an existing complaint using the customer's details and transaction reference. Link a new contact to the existing case if it concerns the same transaction; avoid duplicate cases.</li>
+<li>Capture the minimum information needed to identify the transaction: transaction date, amount, UPI transaction ID or RRN, payer account identifier, beneficiary or merchant details, and the customer's description of the issue.</li>
+<li>Verify the customer's identity through the bank's approved authentication process before disclosing account or transaction information. Never ask the customer to disclose a UPI PIN, OTP, password or full card credentials.</li>
+<li>Create or update the complaint record and provide the bank complaint reference. If the complaint was lodged through ODR, retain and link the ODR reference.</li>
+<li>Retrieve the original transaction from the approved UPI operations system using the transaction ID, RRN or another permitted search key.</li>
+<li>Record the amount, date, status, payer debit details and available beneficiary or merchant response. Record the source system and retrieval time.</li>
+<li>Check whether a reversal, refund, adjustment, ODR complaint or NPCI dispute is already recorded against the transaction.</li></ol>
+<div class="callout"><strong>Proceed when:</strong> The original transaction is identified and the complaint contains sufficient information to begin verification. If it cannot be located, request the missing details through an approved channel and retain the case as pending investigation.</div></div>
+
+<div class="subsection" id="s52"><h3>5.2 Examine Transaction and System Records</h3><ol class="steps">
+<li>Confirm whether the payer's account was debited. Check the account ledger for the debit amount, posting date and transaction reference.</li>
+<li>Retrieve the UPI switch or transaction-processing response available to the bank, including the response received from the relevant participant.</li>
+<li>Check the beneficiary or merchant response to establish whether the credit or payment confirmation was successful, failed or remains unknown.</li>
+<li>Check reversal records for initiation, response, completion status, reversal reference and amount.</li>
+<li>Compare settlement and reconciliation records to establish whether funds were settled, returned or remain unmatched.</li>
+<li>Search complaint and adjustment records for an earlier refund, manual credit, chargeback or other financial adjustment relating to the same transaction.</li>
+<li>Record the evidence source, reference, date and time, status and findings. Retain extracts only through approved evidence-handling procedures.</li>
+<li>If records conflict or do not establish the fund position, refer the case to Reconciliation. Record the mismatch and keep the case pending until a reliable outcome is established.</li></ol>
+<div class="callout warning"><strong>Do not infer success or failure from a single status field.</strong> Consider the system response together with the payer ledger, beneficiary or merchant response and settlement or reconciliation evidence.</div></div>
+
+<div class="subsection" id="s53"><h3>5.3 Determine the Transaction Status</h3>
+<p>Use the evidence collected under Section 5.2 to classify the transaction. Record the basis for the classification and assign the next action.</p>
+<table><tr><th>Verified status</th><th>Evidence to establish status</th><th>Required action</th></tr>
+<tr><td><strong>Successful</strong></td><td>Successful transaction response and evidence that the beneficiary or merchant received payment.</td><td>Do not process a failed-transaction refund. Record evidence and explain the verified outcome. Route any separate goods/services or unauthorised-transaction complaint under the relevant procedure.</td></tr>
+<tr><td><strong>Failed – P2P</strong></td><td>Payer debit confirmed and beneficiary account not credited; transaction response or reconciliation evidence supports failure.</td><td>Monitor automatic reversal under the P2P T+1 requirement. Proceed to Section 5.4.</td></tr>
+<tr><td><strong>Failed – P2M</strong></td><td>Payer debit confirmed and transaction confirmation not received at the merchant location.</td><td>Monitor automatic reversal under the P2M T+5 requirement. Proceed to Section 5.4.</td></tr>
+<tr><td><strong>Pending / outcome unknown</strong></td><td>Final response or fund movement has not been established.</td><td>Continue status checks and reconciliation through approved channels. Do not issue an unsupported credit. Escalate if the outcome cannot be established or TAT is at risk.</td></tr>
+<tr><td><strong>Reversal completed</strong></td><td>Reversal records match the original transaction and the payer ledger shows the corresponding credit.</td><td>Record credit date, amount and posting reference. Proceed to compensation assessment under Section 5.6 and closure checks under Section 8.</td></tr>
+<tr><td><strong>Conflicting records</strong></td><td>UPI response, account ledger, beneficiary/merchant response or settlement records do not agree.</td><td>Refer the mismatch to Reconciliation. Do not classify the case as resolved or process manual credit until the fund position is established.</td></tr></table>
+<p>Where a transaction is confirmed as failed and the payer has been debited, continue with reversal monitoring. Where it is pending or inconsistent, keep the complaint open and follow the investigation and escalation steps. Do not treat the absence of a further customer complaint as evidence of resolution.</p></div>
+
+<div class="subsection" id="s54"><h3>5.4 Monitor Automatic Reversal</h3><ol class="steps">
+<li>Identify the applicable scenario: P2P transfer or P2M payment. Record the transaction date (T) and the corresponding T+1 or T+5 deadline.</li>
+<li>Check the reversal status in the approved UPI system and identify the participant responsible for initiating it.</li>
+<li>If the reversal is not visible, follow up with the responsible participant through the approved operational or network channel. Record the request, reference and follow-up date.</li>
+<li>When a reversal response is received, match its reference and amount to the original transaction. Do not accept an unmatched reversal as resolution.</li>
+<li>Establish the date on which reversal funds are received by the issuer/originator. Record this as R in accordance with the RBI definition.</li>
+<li>Verify that the issuer/originator credited the payer's account on the same day the reversal funds were received from the beneficiary side.</li>
+<li>Check the payer's account ledger for the actual credit. Record the posting date, amount and credit reference.</li>
+<li>If the applicable TAT is exceeded, or funds are received but the payer's account is not credited on the same day, escalate under Section 6.3 and assess compensation under Section 5.6.</li></ol>
+<div class="callout warning"><strong>Completion condition:</strong> A reversal marked as initiated, accepted or processed is not proof that the customer received the money. The payer's account ledger must confirm the credit.</div></div>
+
+<div class="subsection" id="s55"><h3>5.5 Assess and Process Manual Credit</h3>
+<p>Manual credit is an exception route, not an automatic replacement for the prescribed reversal process. It may be considered only where the transaction and fund position are established, the customer is entitled to the credit, automatic reversal has not resolved the case and bank policy permits manual intervention.</p>
+<ol class="steps">
+<li>Review the findings from Sections 5.2 and 5.3. Confirm the original debit and establish whether the beneficiary or merchant received payment.</li>
+<li>Check reversal, settlement, adjustment and complaint records to confirm that no automatic reversal, refund or previous manual credit has been posted.</li>
+<li>Obtain documented Reconciliation confirmation where the fund position or system records require reconciliation.</li>
+<li>If the transaction outcome or fund position remains unclear, do not process manual credit. Refer the case to Reconciliation and the Operations Supervisor.</li>
+<li>Confirm that the case meets the bank's approved criteria for manual credit. Record the reason and proposed amount.</li>
+<li>Prepare the request with the original transaction reference, customer account identifier, amount, investigation evidence and reason for adjustment.</li>
+<li>Obtain approval under the bank's current approval matrix. The initiator must not approve their own request.</li>
+<li>Process the approved credit through the bank-approved adjustment mechanism and designated accounting head. Do not use an accounting head outside the approved procedure.</li>
+<li>Verify the credit in the payer's account ledger. Record the posting reference, date, amount, initiator and approver.</li>
+<li>Notify the customer only after the account credit has been verified. Retain approval and posting evidence.</li></ol>
+<div class="callout warning"><strong>Duplicate-credit control:</strong> If an automatic reversal or another adjustment is received while a manual-credit request is pending, stop the manual-credit request and reconcile the entries before further action.</div></div>
+
+<div class="subsection" id="s56"><h3>5.6 Assess and Credit Delay Compensation</h3>
+<p>Compensation must be assessed for delay beyond the applicable RBI TAT. It is a separate obligation from returning the principal transaction amount.</p>
+<ol class="steps">
+<li>Retrieve the original transaction date (T) and confirm whether the case is P2P or P2M.</li>
+<li>Apply the relevant deadline: T+1 for a P2P transfer where the beneficiary is not credited, or T+5 for a P2M payment where merchant confirmation is not received.</li>
+<li>Establish the date on which reversal was concluded and funds were received by the issuer/originator (R). Verify the same-day credit requirement at the issuer/originator end.</li>
+<li>Determine whether resolution exceeded the applicable TAT. Use the bank's approved calculation logic, aligned with the RBI Directions, to establish compensable delay days.</li>
+<li>Identify the participant and cause of delay. Establish the customer entitled to compensation under the RBI rule for that scenario.</li>
+<li>Calculate the applicable amount at ₹100 per day of delay beyond the prescribed TAT. Retain the dates, TAT, delay-day calculation and amount.</li>
+<li>Check whether compensation has already been credited. If not, refer the case to the responsible processing team for suo motu credit under the bank's approved process.</li>
+<li>Verify the compensation credit in the entitled customer's account and record the posting date, amount and reference.</li>
+<li>If compensation is missing, incorrectly calculated or credited to the wrong customer, escalate under Section 6.3 and record corrective action.</li></ol>
+<h4>Identify the entitled customer</h4><ul><li>For a credit-push funds transfer where the originator's account is debited but the beneficiary's account is not credited, compensation is payable to the beneficiary.</li><li>Where delay is due to failure to initiate the transaction at the originator bank's end beyond the prescribed TAT, compensation is payable to the originator.</li></ul>
+<div class="callout warning"><strong>Do not assume that the payer is always entitled to compensation.</strong> The recipient depends on the transaction type and reason for delay. The principal reversal recipient and compensation recipient are not necessarily the same person.</div>
+<p>Compensation must be credited suo motu. The bank must not wait for the customer to raise a separate claim.</p></div></section>
+
+<section id="disputes"><h2 class="section-title">6. Dispute Handling and Escalation</h2>
+<p>This section covers complaint access and tracking through ODR, NPCI dispute handling where required, and internal escalation. These are related but distinct activities. ODR access does not remove the obligation to meet the RBI reversal and compensation TAT.</p>
+<div class="subsection" id="s61"><h3>6.1 Lodge and Track ODR Complaints</h3><ol class="steps">
+<li>When a customer reports a failed UPI transaction, identify whether the complaint has already been lodged through the UPI application, bank channel or another approved ODR entry point.</li>
+<li>If no complaint exists, guide the customer to an available approved channel. The bank must provide access through its applicable channels and the ODR arrangement made available by the PSO.</li>
+<li>For a complaint received by the bank, capture the minimum details needed to identify the transaction and submit or link it to the applicable ODR system in accordance with the bank's role and access.</li>
+<li>Retrieve the unique ODR reference number generated by the system. Record it against the bank's complaint reference.</li>
+<li>Check that the complaint can be tracked using the ODR reference. Provide the reference to the customer and explain the available tracking route.</li>
+<li>Route the complaint to UPI Operations or the responsible team. Record the assigned owner and outstanding action.</li>
+<li>Monitor the ODR status and record updates, responses, actions and dates.</li>
+<li>Ensure that reversal and compensation actions continue within the RBI TAT while the ODR complaint is being resolved.</li>
+<li>If the grievance remains unresolved up to one month, inform the customer of the option to approach the Reserve Bank – Integrated Ombudsman Scheme, 2026, subject to the Scheme's applicability and requirements.</li></ol>
+<p>The RBI Directions require the PSO and system participants to provide access for lodging failed-transaction complaints for on-us and off-us transactions. For UPI, TPAPs must also provide a complaint facility through the same mobile application used to make payments, integrated with ODR. The bank must perform the actions assigned to it as a system participant and follow up with the responsible PSO or other participant where the action lies outside the bank's control.</p></div>
+<div class="subsection" id="s62"><h3>6.2 Raise and Monitor NPCI Disputes</h3>
+<p>Raise an NPCI dispute or chargeback where the transaction category and circumstances require that route under applicable NPCI operating rules. Do not raise a chargeback solely because a customer has complained if the category or evidence does not support it.</p>
+<ol class="steps">
+<li>Review the verified transaction outcome and determine whether an NPCI dispute or chargeback is applicable.</li>
+<li>Identify the correct dispute category and check the current NPCI rules and submission window for that category.</li>
+<li>Confirm that the transaction reference, amount, date, response details and supporting evidence are complete and consistent.</li>
+<li>Submit the dispute through the bank-approved NPCI mechanism within the applicable window.</li>
+<li>Record the dispute category, submission date, NPCI reference number and evidence submitted.</li>
+<li>Monitor the dispute for a response or request for further information. Record each update and complete required action within the applicable timeline.</li>
+<li>Review the final response and determine whether a financial adjustment, reconciliation entry or further escalation is required.</li>
+<li>Verify any resulting account credit or adjustment and update the complaint record and customer communication.</li></ol>
+<div class="callout"><strong>NPCI reference:</strong> NPCI Circular NPCI/UPI/OC No. 198/2023-24, dated 21 June 2024, revised the customer chargeback window to 45 days uniformly across the categories covered by that circular, effective 25 July 2024. Confirm current category-specific NPCI operating requirements before submission.</div>
+<p>The NPCI chargeback window is not the RBI failed-transaction reversal TAT. A pending NPCI dispute must not be used to defer a refund or compensation otherwise due under the RBI Directions.</p></div>
+<div class="subsection" id="s63"><h3>6.3 Escalation Matrix</h3>
+<table><tr><th>Level</th><th>Responsible team / role</th><th>Escalation trigger and expected action</th></tr>
+<tr><td>1</td><td>Customer Support</td><td>Receives the complaint, captures required details, provides the reference and routes the case to UPI Operations.</td></tr>
+<tr><td>2</td><td>UPI Operations</td><td>Owns transaction verification, follows up on reversal status and coordinates the next operational action.</td></tr>
+<tr><td>3</td><td>Reconciliation / Dispute Management</td><td>Reconciliation investigates fund or ledger mismatches. Dispute Management handles eligible NPCI submissions and responses.</td></tr>
+<tr><td>4</td><td>Operations Supervisor / UPI Operations Lead</td><td>Reviews cases at risk of missing TAT, overdue cases, unresolved differences, manual-credit exceptions and delayed corrective actions.</td></tr>
+<tr><td>5</td><td>Grievance Redressal / Risk and Compliance</td><td>Reviews escalated customer grievances, material regulatory concerns and significant control failures within its remit.</td></tr>
+<tr><td>Oversight</td><td>Head of Payments Operations</td><td>Provides operational oversight and resolves matters referred under the bank's authority and escalation framework.</td></tr></table>
+<p>Escalate promptly when the RBI TAT is at risk or exceeded, when reversal funds have been received but the payer's account has not been credited on the same day, when records conflict, when duplicate or unauthorised credits are suspected, or when compensation has not been credited as required.</p>
+<p>Use the bank's approved internal escalation service levels. Do not create an informal time target where the bank has not approved one; escalate based on the regulatory deadline, case risk and supervisor direction.</p></div></section>
+
+<section id="communication"><h2 class="section-title">7. Customer Communication</h2>
+<p>Customer communication must reflect the verified transaction status. Staff must not promise a refund, compensation or resolution date that has not been established.</p>
+<table><tr><th>Stage</th><th>Communication to the customer</th></tr>
+<tr><td>Complaint received</td><td>Acknowledge receipt and provide the bank complaint reference. Where available, provide the ODR reference and tracking information.</td></tr>
+<tr><td>Verification in progress</td><td>Confirm that the transaction is being examined. Do not describe it as failed or successful until the evidence supports that status.</td></tr>
+<tr><td>Further investigation required</td><td>Explain that reconciliation or a response from another participant is awaited. Share an update when a material status change occurs.</td></tr>
+<tr><td>Transaction confirmed successful</td><td>Explain the verified payment outcome. Route any separate goods, services or unauthorised-transaction complaint through the relevant process.</td></tr>
+<tr><td>Reversal credited</td><td>Confirm the refund only after checking the credit in the customer's account ledger. Include amount and credit date where permitted.</td></tr>
+<tr><td>Compensation assessed</td><td>Communicate the outcome where applicable. Do not state that the payer is entitled unless the RBI rule supports that conclusion.</td></tr>
+<tr><td>ODR or NPCI dispute pending</td><td>Provide the relevant reference and a factual status update. Do not imply that dispute submission means the refund is complete.</td></tr>
+<tr><td>Complaint resolved</td><td>Communicate the verified resolution and complaint closure reference.</td></tr></table>
+<p>Use approved communication templates and channels. Do not disclose another customer's account information, internal security information or confidential participant data.</p></section>
+
+<section id="closure"><h2 class="section-title">8. Complaint Closure and Record Keeping</h2>
+<h3>8.1 Closure procedure</h3><ol class="steps">
+<li>Confirm that the original transaction has a verified outcome supported by relevant UPI, account and reconciliation records.</li>
+<li>Where a principal reversal or authorised manual credit is due, verify that the credit is posted to the correct account and that amount and posting reference match the original transaction.</li>
+<li>Confirm that delay compensation has been assessed and, where payable, credited to the correct entitled customer.</li>
+<li>Check the ODR complaint and any related NPCI dispute. Record the latest status and outstanding action. Do not treat submission alone as resolution.</li>
+<li>Confirm that required approvals, reconciliation findings and supporting evidence are attached to the complaint record.</li>
+<li>Confirm that the customer has been informed of the verified outcome through an approved channel.</li>
+<li>Update the complaint status, resolution reason, closure date and responsible team in the complaint system.</li>
+<li>Close the complaint only when the bank's closure criteria are met and no required financial or operational action remains outstanding.</li></ol>
+<div class="callout warning"><strong>Do not close:</strong> A complaint must not be closed solely because a reversal has been initiated, an NPCI dispute has been submitted or an external participant has acknowledged a request. The financial outcome and all actions assigned to the bank must be verified.</div>
+<h3>8.2 Closure evidence checklist</h3>
+<table><tr><th>Closure check</th><th>Evidence to retain</th></tr>
+<tr><td>Transaction verified</td><td>Original UPI transaction details, status response and relevant account or settlement records.</td></tr>
+<tr><td>Principal amount resolved</td><td>Automatic reversal or authorised manual-credit evidence, customer ledger entry and posting reference, where applicable.</td></tr>
+<tr><td>Compensation assessed</td><td>Applicable TAT, R date, entitlement assessment, delay calculation and compensation credit evidence, where payable.</td></tr>
+<tr><td>ODR / NPCI activity recorded</td><td>ODR reference, NPCI dispute reference and final or latest status, as applicable.</td></tr>
+<tr><td>Approvals completed</td><td>Manual-credit request, maker-checker approval and adjustment evidence, where applicable.</td></tr>
+<tr><td>Customer informed</td><td>Communication channel, date and message or system record.</td></tr>
+<tr><td>Complaint closed</td><td>Closure reason, status, date and responsible official or team.</td></tr></table>
+<h3>8.3 Record retention</h3><p>Retain complaint records, transaction evidence, approvals, reconciliation findings, ODR and NPCI references, compensation calculations and customer communications in bank-approved systems for the period specified by the bank's record-retention policy and applicable regulatory requirements. Access, sharing and disposal must follow the bank's information-security and data-retention controls.</p></section>
+
+<section id="exceptions"><h2 class="section-title">9. Exceptions and Control Failures</h2>
+<p>Use this section when the normal process cannot be completed or a control failure is identified. The team handling the case must record the issue, contain immediate risk, assign an investigator and track corrective action to completion.</p>
+<table><tr><th>Exception</th><th>Immediate action</th><th>Investigation and resolution evidence</th></tr>
+<tr><td>Transaction status differs across systems</td><td>Keep the case pending and do not issue unsupported credit. Refer the mismatch to Reconciliation.</td><td>Record systems checked, conflicting responses, reconciliation findings and confirmed outcome.</td></tr>
+<tr><td>Automatic reversal exceeds applicable TAT</td><td>Escalate to UPI Operations and the responsible participant through the approved channel.</td><td>Record TAT, follow-up references, fund status, resolution date and compensation assessment.</td></tr>
+<tr><td>Reversal funds received but customer account not credited on the same day</td><td>Escalate to the issuer/originator processing team and Operations Supervisor for investigation.</td><td>Retain fund-receipt evidence, customer ledger, posting date and corrective action.</td></tr>
+<tr><td>Duplicate credit or adjustment identified</td><td>Stop further credit processing and refer entries to Reconciliation and the authorised supervisor.</td><td>Record original transaction, all credit entries, excess amount and corrective action approved under bank policy.</td></tr>
+<tr><td>Manual credit processed without required approval</td><td>Report the control breach to the Operations Supervisor and Risk and Compliance. Prevent further unauthorised adjustments.</td><td>Retain transaction, initiator, posting, approval gap, investigation and authorised remediation.</td></tr>
+<tr><td>Compensation not credited or credited incorrectly</td><td>Recheck applicable TAT, delay and entitled customer. Escalate to the responsible processing team.</td><td>Retain corrected calculation, entitlement basis, credit evidence and reason for exception.</td></tr>
+<tr><td>Required logs or evidence unavailable</td><td>Record the evidence gap and request relevant records through approved channels.</td><td>Retain request, available substitute evidence, response and reasoned outcome. Escalate if outcome remains unverified.</td></tr>
+<tr><td>ODR or NPCI dispute remains unresolved</td><td>Check current status and escalate through applicable ODR, NPCI or internal channel.</td><td>Retain references, follow-ups, responses, pending actions and final outcome when received.</td></tr>
+<tr><td>Complaint closed before required action is complete</td><td>Reopen or correct the complaint status under bank procedure and assign an owner.</td><td>Record premature closure, outstanding action, corrective steps and final closure evidence.</td></tr></table>
+<h3>9.1 Exception recording and corrective action</h3><ol class="steps">
+<li>Record exception date, transaction and complaint references, issue description and detecting team.</li>
+<li>Take immediate action to prevent an incorrect, duplicate or unauthorised credit or avoidable delay.</li>
+<li>Assign the investigation to the appropriate operational or control owner.</li>
+<li>Record root cause, impact, responsible process or system and affected customer action.</li>
+<li>Obtain approval for corrective financial action under the bank's authority matrix.</li>
+<li>Record corrective action, completion evidence and closure approval where required.</li>
+<li>Refer material or recurring failures to Risk and Compliance and include them in operational monitoring.</li></ol></section>
+
+<section id="monitoring"><h2 class="section-title">10. Monitoring and Review</h2>
+<p>UPI Operations must monitor case-level performance and recurring patterns to identify whether complaints are being resolved within regulatory timelines and whether the controls in this SOP are operating effectively.</p>
+<h3>10.1 Operational monitoring</h3><ul>
+<li>Number of failed UPI complaints received, split by P2P and P2M where data permits.</li><li>Automatic reversals completed within applicable T+1 and T+5 TAT.</li><li>Reversals pending beyond TAT and cases where funds were received but customer credit was delayed.</li><li>Delay compensation assessed, payable and credited, including outstanding cases.</li><li>Manual credits processed, approvals obtained and duplicate-credit exceptions.</li><li>ODR complaints received, pending, resolved and escalated.</li><li>NPCI disputes raised, pending, responded to and resolved.</li><li>Complaints reopened, unresolved beyond internal service levels or closed without complete evidence.</li><li>Recurring system, participant, reconciliation and process failures.</li></ul>
+<h3>10.2 Review and reporting</h3><ol class="steps">
+<li>UPI Operations prepares the operational report at the frequency approved by the bank.</li><li>The Operations Supervisor reviews overdue cases, TAT breaches, compensation gaps, manual-credit exceptions and recurring mismatches.</li><li>Material issues and unresolved control failures are escalated to the Head of Payments Operations and Risk and Compliance, as appropriate.</li><li>Assign corrective actions to responsible teams and track them until completion evidence is recorded.</li><li>Review this SOP at least annually and earlier when RBI Directions, NPCI instructions, bank policies, systems or operating processes change.</li><li>Route revisions through the bank's document governance and approval process. Replace obsolete controlled copies when a new version is released.</li></ol></section>
+
+<section id="references"><h2 class="section-title">11. Regulatory References</h2>
+<ol class="refs">
+<li><strong>Reserve Bank of India (Digital Payments – Customer Protection) Directions, 2026</strong>, RBI/DPSS/2026-27/484, CO.DPSS.POLC.No.S992/02-10-006/2026-27, dated 24 December 2026. <a href="https://rbi.org.in/scripts/NotificationUser.aspx?Id=13807&amp;Mode=0" target="_blank" rel="noopener noreferrer">Read the official RBI Directions</a>.</li>
+<li><strong>NPCI Circular NPCI/UPI/OC No. 198/2023-24 – Revision of TAT for UPI Disputes in URCS</strong>, dated 21 June 2024. <a href="https://www.npci.org.in/uploads/UPI_OC_No_198_FY_24_25_Revision_of_Disputes_TAT_7863285dd6.pdf" target="_blank" rel="noopener noreferrer">Read the NPCI circular</a>.</li>
+<li><strong>Reserve Bank – Integrated Ombudsman Scheme, 2026 – Frequently Asked Questions</strong>, updated 1 July 2026. <a href="https://rbi.org.in/scripts/FAQDisplay.aspx?Id=153" target="_blank" rel="noopener noreferrer">Read the official RBI FAQs</a>.</li></ol>
+<p class="small">The RBI Directions are the primary reference for failed-transaction TAT, compensation and ODR requirements. NPCI dispute procedures must also be read with the current operating rules applicable to the transaction category.</p></section>
+
+<section id="approval"><h2 class="section-title">12. Document Approval</h2>
+<table><tr><th>Approval stage</th><th>Designation</th><th>Name / Signature</th><th>Date</th></tr>
+<tr><td>Prepared By</td><td>UPI Operations Lead</td><td>____________________________</td><td>________________</td></tr>
+<tr><td>Reviewed By</td><td>Risk &amp; Compliance Manager</td><td>____________________________</td><td>________________</td></tr>
+<tr><td>Approved By</td><td>Head of Payments Operations</td><td>____________________________</td><td>________________</td></tr></table>
+<p class="approval-note">The SOP becomes effective on the date recorded in Document Control after authorised approval is completed and the controlled version is released.</p></section>
+</main></div><footer><div class="footer-inner"><div class="footer-meta">SOP-UPI-OPS-001 · Version 1.0 · Failed UPI Transaction Verification and Customer Refund Processing</div><a href="https://pearldesai2000-arch.github.io/ritesh-bharati-portfolio/samples.html" target="_blank" rel="noopener noreferrer">Back to Writing Samples</a></div></footer></body></html>
