@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Illustrative Standard Operating Procedure for failed UPI transaction verification, reversal, refund, compensation and dispute handling.">
+<meta name="description" content="Standard Operating Procedure demonstrating a structured approach to failed UPI transaction verification, reversal, refund, compensation and dispute handling.">
 <title>Failed UPI Transaction Verification and Customer Refund Processing | Ritesh Bharati</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
   --softblue:#f3f7fa;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-behaviour:smooth;scroll-padding-top:20px}
 body{
   margin:0;
   background:var(--page);
@@ -382,7 +382,7 @@ footer a:hover{color:#d5e5f5}
 
 <header class="page-header">
   <div class="page-header-inner">
-    <div class="sample-label">ILLUSTRATIVE PORTFOLIO SAMPLE · NOT AN APPROVED BANK PROCEDURE</div>
+    <div class="sample-label">PAYMENTS OPERATIONS SOP · PORTFOLIO WORK SAMPLE</div>
     <h1>Failed UPI Transaction Verification and Customer Refund Processing</h1>
     <p class="subtitle">Procedure for registering, verifying and resolving failed UPI transactions, including automatic reversal, authorised manual credit, delay compensation, dispute handling and complaint closure.</p>
     <div class="meta">
@@ -418,7 +418,7 @@ footer a:hover{color:#d5e5f5}
         <ul>
           <li><a href="#s51">5.1 Register the Complaint and Retrieve the Transaction</a></li>
           <li><a href="#s52">5.2 Examine Transaction and System Records</a></li>
-          <li><a href="#s53">5.3 Determine the Transaction Status</a></li>
+          <li><a href="#s53">5.3 Classify the Transaction and Current Case Status</a></li>
           <li><a href="#s54">5.4 Monitor Automatic Reversal</a></li>
           <li><a href="#s55">5.5 Assess and Process Manual Credit</a></li>
           <li><a href="#s56">5.6 Assess and Credit Delay Compensation</a></li>
@@ -472,10 +472,10 @@ footer a:hover{color:#d5e5f5}
     <tr><td>Effective Date</td><td>Upon approval and controlled release</td></tr>
     <tr><td>Review Frequency</td><td>Annually or earlier if regulatory, policy or operational requirements change</td></tr>
     <tr><td>Approval Authority</td><td>Head of Payments Operations</td></tr>
-    <tr><td>Document Classification</td><td>Illustrative internal operations sample</td></tr>
+    <tr><td>Document Classification</td><td>Portfolio work sample</td></tr>
   </table>
   <div class="callout">
-    <strong>Document status:</strong> This is an illustrative portfolio sample. It is not an approved procedure for any specific bank. Before operational use, the adopting organisation must validate its roles, systems, escalation channels, manual-credit criteria, accounting heads, approval matrix and record-retention requirements.
+    <strong>Document overview:</strong> This SOP demonstrates a structured payments operations procedure, covering transaction verification, reversal monitoring, compensation assessment, dispute handling and complaint closure. In an operational environment, the adopting organisation would align role assignments, system references, approval limits, accounting procedures and retention periods with its internal policies and control framework.
   </div>
 </section>
 
@@ -665,7 +665,7 @@ footer a:hover{color:#d5e5f5}
   </div>
 
   <div class="subsection" id="s53">
-    <h3>5.3 Determine the Transaction Status</h3>
+    <h3>5.3 Classify the Transaction and Current Case Status</h3>
     <p>Use the evidence collected under Section 5.2 to classify the transaction. Record the basis for the classification and assign the next action.</p>
     <table>
       <tr><th>Verified status</th><th>Evidence to establish status</th><th>Required action</th></tr>
@@ -760,6 +760,7 @@ footer a:hover{color:#d5e5f5}
     <ul>
       <li>For a credit-push funds transfer where the originator's account is debited but the beneficiary's account is not credited, compensation is payable to the beneficiary.</li>
       <li>Where delay is due to failure to initiate the transaction at the originator bank's end beyond the prescribed TAT, compensation is payable to the originator.</li>
+      <li>For a P2M transaction where the payer's account is debited but merchant confirmation is not received, apply the compensation-recipient treatment approved by the bank in accordance with the RBI Directions. Record the entitlement basis before processing compensation.</li>
     </ul>
     <div class="callout warning">
       <strong>Do not assume that the payer is always entitled to compensation.</strong> The recipient depends on the transaction type and reason for delay. The principal reversal recipient and compensation recipient are not necessarily the same person.
@@ -783,7 +784,7 @@ footer a:hover{color:#d5e5f5}
       <li>Route the complaint to UPI Operations or the responsible team. Record the assigned owner and outstanding action.</li>
       <li>Monitor the ODR status and record updates, responses, actions and dates.</li>
       <li>Ensure that reversal and compensation actions continue within the RBI TAT while the ODR complaint is being resolved.</li>
-      <li>If the customer does not receive a reply within 30 days of the bank receiving the complaint, or is dissatisfied with the bank's response or resolution, inform them of the option to approach the Reserve Bank – Integrated Ombudsman Scheme, 2026, subject to the Scheme's applicability and requirements.</li>
+      <li>If the customer is dissatisfied with the bank's response or resolution, or has not received a response within 30 days or the longer period specified under applicable RBI, NPCI or card network guidelines, whichever is higher, inform them of the option to approach the Reserve Bank – Integrated Ombudsman Scheme, 2026, subject to its applicability and requirements. Explain that the complaint must generally be filed within 90 days from the applicable date specified under the Scheme.</li>
     </ol>
   </div>
 
@@ -953,9 +954,9 @@ footer a:hover{color:#d5e5f5}
   <h2 class="section-title">12. Document Approval</h2>
   <table>
     <tr><th>Approval stage</th><th>Designation</th><th>Name / Signature</th><th>Date</th></tr>
-    <tr><td>Prepared By</td><td>UPI Operations Lead</td><td>____________________________</td><td>________________</td></tr>
-    <tr><td>Reviewed By</td><td>Risk &amp; Compliance Manager</td><td>____________________________</td><td>________________</td></tr>
-    <tr><td>Approved By</td><td>Head of Payments Operations</td><td>____________________________</td><td>________________</td></tr>
+    <tr><td>Prepared By</td><td>UPI Operations Lead</td><td>________________________________</td><td>________________</td></tr>
+    <tr><td>Reviewed By</td><td>Risk &amp; Compliance Manager</td><td>________________________________</td><td>________________</td></tr>
+    <tr><td>Approved By</td><td>Head of Payments Operations</td><td>________________________________</td><td>________________</td></tr>
   </table>
   <p class="approval-note">The approval fields are illustrative and intentionally blank. The SOP becomes effective only after the adopting organisation completes its authorised review and approval process and releases the controlled version.</p>
 </section>
