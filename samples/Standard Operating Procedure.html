@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Standard Operating Procedure for failed UPI transaction verification, reversal, refund, compensation and dispute handling.">
@@ -25,18 +26,77 @@ table{width:100%;border-collapse:collapse;margin:15px 0 21px;font-size:13px;line
 .steps{list-style:none;padding:0;margin:12px 0 18px;counter-reset:step}.steps li{counter-increment:step;position:relative;padding-left:39px;margin-bottom:13px}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:var(--soft);color:var(--navy);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
 
 /* Section 5 workflow visual */
-.workflow{display:grid;gap:0;margin:22px 0 26px;padding:20px;background:#f5f8fb;border:1px solid var(--border);border-radius:7px}
-.wf{position:relative;display:flex;align-items:flex-start;gap:15px;padding:14px 17px;background:#fff;border:1px solid var(--border);border-radius:6px}
-.wf-number{flex:0 0 34px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;border-radius:50%;font-size:14px;font-weight:700}
-.wf-content{flex:1;min-width:0;padding-top:3px}
-.wf-content strong{display:block;color:var(--navy);font-size:14px;margin-bottom:3px}
-.wf-content span{display:block;color:var(--muted);font-size:13px;line-height:1.6}
-.arrow{text-align:center;color:var(--blue);font-size:19px;line-height:1;padding:5px 0}
+.workflow{
+  max-width:720px;
+  margin:2rem auto;
+  padding:2rem 1.25rem;
+  background:#ffffff;
+  font-family:Inter,Arial,sans-serif;
+  color:#273746;
+  text-align:center;
+}
+.wf{
+  background:#ffffff;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  padding:1.35rem 1.5rem;
+}
+.wf-number{
+  display:inline-block;
+  background:#1e3a8a;
+  color:#ffffff;
+  font-size:0.9rem;
+  font-weight:700;
+  letter-spacing:0.05em;
+  padding:0.4rem 1.1rem;
+  border-radius:999px;
+  margin-bottom:0.85rem;
+}
+.wf-content strong{
+  display:block;
+  margin:0 auto;
+  color:#0f172a;
+  font-size:1.15rem;
+  font-weight:600;
+  line-height:1.45;
+}
+.wf-content span{
+  display:block;
+  max-width:540px;
+  margin:0 auto;
+  color:#0f172a;
+  font-size:1.05rem;
+  font-weight:500;
+  line-height:1.5;
+}
+.arrow{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:32px;
+  color:#334155;
+  font-size:1.35rem;
+  font-weight:700;
+  line-height:1;
+  user-select:none;
+}
 
 .small,.approval-note{font-size:12px;color:var(--muted)}.refs li{overflow-wrap:anywhere;margin-bottom:11px}
 footer{background:#070d14;color:#aeb9c5;text-align:center;padding:25px 18px 27px;font-size:12px;line-height:1.8;margin-top:0}footer .footer-inner{max-width:1250px;margin:0 auto}footer .footer-meta{margin-bottom:7px;color:#aeb9c5}footer a{display:inline-block;color:#8daed0;text-decoration:underline;text-underline-offset:3px}footer a:hover{color:#d5e5f5}
 @media(max-width:900px){.layout{grid-template-columns:1fr;margin-top:20px}.sidebar{position:static;max-height:none}.toc{columns:2}main{padding:28px 25px}}
-@media(max-width:600px){.nav{align-items:flex-start;flex-direction:column}.nav-links{gap:12px}.page-header{padding:30px 6%}.layout{padding:0 10px}.toc{columns:1}main{padding:22px 16px}table{display:block;overflow-x:auto}h2.section-title{font-size:21px}}
+@media(max-width:600px){
+  .nav{align-items:flex-start;flex-direction:column}
+  .nav-links{gap:12px}
+  .page-header{padding:30px 6%}
+  .layout{padding:0 10px}
+  .toc{columns:1}
+  main{padding:22px 16px}
+  table{display:block;overflow-x:auto}
+  h2.section-title{font-size:21px}
+  .workflow{padding:1.5rem 0.5rem}
+  .wf{padding:1.1rem 1rem}
+  .wf-content span{font-size:0.95rem}
+}
 @media print{body{background:#fff}.topbar,.sidebar,footer{display:none}.layout{display:block;margin:0;padding:0}main{border:0;padding:0}.page-header{padding:20px 0}a{color:inherit;text-decoration:underline}table{font-size:9pt}}
 </style></head><body>
 <header class="topbar"><div class="nav"><span class="brand">PAYMENTS OPERATIONS · STANDARD OPERATING PROCEDURE</span></div></header>
@@ -147,53 +207,63 @@ footer{background:#070d14;color:#aeb9c5;text-align:center;padding:25px 18px 27px
 <p>UPI Operations must follow these steps in sequence. The next action depends on the verified transaction outcome. Do not issue a credit while the transaction or fund position remains unclear.</p>
 
 <div class="workflow">
-    <div class="wf">
-        <div class="wf-number">1</div>
-        <div class="wf-content">
-            <strong>Register</strong>
-            <span>Capture the complaint and retrieve the original transaction.</span>
-        </div>
+  <div class="wf">
+    <div class="wf-number">01 | REGISTER</div>
+    <div class="wf-content">
+      <strong>Register</strong>
+      <span>Capture the complaint and retrieve the original transaction.</span>
     </div>
-    <div class="arrow">↓</div>
-    <div class="wf">
-        <div class="wf-number">2</div>
-        <div class="wf-content">
-            <strong>Verify</strong>
-            <span>Compare UPI, account, settlement and reversal records.</span>
-        </div>
+  </div>
+
+  <div class="arrow" aria-hidden="true">&darr;</div>
+
+  <div class="wf">
+    <div class="wf-number">02 | VERIFY</div>
+    <div class="wf-content">
+      <strong>Verify</strong>
+      <span>Compare UPI, account, settlement and reversal records.</span>
     </div>
-    <div class="arrow">↓</div>
-    <div class="wf">
-        <div class="wf-number">3</div>
-        <div class="wf-content">
-            <strong>Classify</strong>
-            <span>Establish whether the transaction is successful, failed, pending or inconsistent.</span>
-        </div>
+  </div>
+
+  <div class="arrow" aria-hidden="true">&darr;</div>
+
+  <div class="wf">
+    <div class="wf-number">03 | CLASSIFY</div>
+    <div class="wf-content">
+      <strong>Classify</strong>
+      <span>Establish whether the transaction is successful, failed, pending or inconsistent.</span>
     </div>
-    <div class="arrow">↓</div>
-    <div class="wf">
-        <div class="wf-number">4</div>
-        <div class="wf-content">
-            <strong>Resolve</strong>
-            <span>Monitor automatic reversal; consider manual credit only when permitted and supported.</span>
-        </div>
+  </div>
+
+  <div class="arrow" aria-hidden="true">&darr;</div>
+
+  <div class="wf">
+    <div class="wf-number">04 | RESOLVE</div>
+    <div class="wf-content">
+      <strong>Resolve</strong>
+      <span>Monitor automatic reversal; consider manual credit only when permitted and supported.</span>
     </div>
-    <div class="arrow">↓</div>
-    <div class="wf">
-        <div class="wf-number">5</div>
-        <div class="wf-content">
-            <strong>Compensate</strong>
-            <span>Assess and verify delay compensation due to the entitled customer.</span>
-        </div>
+  </div>
+
+  <div class="arrow" aria-hidden="true">&darr;</div>
+
+  <div class="wf">
+    <div class="wf-number">05 | COMPENSATE</div>
+    <div class="wf-content">
+      <strong>Compensate</strong>
+      <span>Assess and verify delay compensation due to the entitled customer.</span>
     </div>
-    <div class="arrow">↓</div>
-    <div class="wf">
-        <div class="wf-number">6</div>
-        <div class="wf-content">
-            <strong>Complete</strong>
-            <span>Update the customer, retain evidence and close only after closure checks.</span>
-        </div>
+  </div>
+
+  <div class="arrow" aria-hidden="true">&darr;</div>
+
+  <div class="wf">
+    <div class="wf-number">06 | COMPLETE</div>
+    <div class="wf-content">
+      <strong>Complete</strong>
+      <span>Update the customer, retain evidence and close only after closure checks.</span>
     </div>
+  </div>
 </div>
 
 <div class="subsection" id="s51"><h3>5.1 Register the Complaint and Retrieve the Transaction</h3><ol class="steps">
