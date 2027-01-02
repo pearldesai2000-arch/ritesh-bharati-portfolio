@@ -2,683 +2,812 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore customer case studies covering healthcare technology, AI solutions and business results.">
-  <title>Case Studies | Ritesh Bharati</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Case Studies | Ritesh Bharati</title>
+    <meta name="description" content="Explore customer case studies covering healthcare software, hospital operations, laboratory workflows and AI-powered SaaS solutions, documented by Ritesh Bharati.">
 
-  <style>
-    :root {
-      --navy: #102a43;
-      --blue: #2563eb;
-      --blue-light: #eff6ff;
-      --text: #243b53;
-      --muted: #627d98;
-      --border: #d9e2ec;
-      --background: #f8fafc;
-      --white: #ffffff;
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    html {
-      scroll-behaviour: smooth;
-    }
+        html {
+            scroll-behaviour: smooth;
+        }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.65;
-    }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f7f9fc;
+            color: #26364a;
+            line-height: 1.7;
+        }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-    .container {
-      width: min(1120px, 90%);
-      margin: 0 auto;
-    }
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e8edf3;
+            padding: 19px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
 
-    /* Navigation */
-    .navbar {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+        .logo {
+            color: #102b49;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
 
-    .nav-inner {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            flex-wrap: wrap;
+        }
 
-    .brand {
-      color: var(--navy);
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
+        .nav-links a {
+            color: #34465c;
+            font-size: 14px;
+            font-weight: 700;
+            transition: color 0.2s ease;
+        }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2875bd;
+        }
 
-    .nav-links a {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
+        .page-container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 65px 28px 85px;
+        }
 
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--blue);
-    }
+        .page-heading {
+            max-width: 790px;
+            margin-bottom: 42px;
+        }
 
-    /* Hero */
-    .hero {
-      padding: 82px 0 60px;
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-    }
+        .eyebrow {
+            display: inline-block;
+            color: #2875bd;
+            background: #eaf3fc;
+            padding: 6px 13px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 17px;
+        }
 
-    .eyebrow {
-      display: inline-block;
-      color: var(--blue);
-      background: var(--blue-light);
-      padding: 7px 13px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
+        .page-heading h1 {
+            color: #102b49;
+            font-size: 38px;
+            line-height: 1.25;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
 
-    .hero h1 {
-      max-width: 780px;
-      color: var(--navy);
-      font-size: clamp(34px, 5vw, 52px);
-      line-height: 1.15;
-      letter-spacing: -2px;
-      margin-bottom: 20px;
-    }
+        .page-heading p {
+            color: #627187;
+            font-size: 16px;
+            max-width: 750px;
+        }
 
-    .hero p {
-      max-width: 720px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.8;
-    }
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
 
-    /* Case studies */
-    .case-section {
-      padding: 62px 0 85px;
-    }
+        .section-heading h2 {
+            color: #102b49;
+            font-size: 21px;
+            font-weight: 800;
+        }
 
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      margin-bottom: 28px;
-    }
+        .case-count {
+            color: #718096;
+            font-size: 13px;
+            font-weight: 600;
+        }
 
-    .section-heading h2 {
-      color: var(--navy);
-      font-size: 27px;
-      letter-spacing: -0.8px;
-    }
+        /* Category filters */
 
-    .section-heading p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 5px;
-    }
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 27px;
+        }
 
-    /* Filters */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 30px;
-    }
+        .filter-btn {
+            border: 1px solid #dce5ef;
+            background: #ffffff;
+            color: #52647a;
+            padding: 9px 17px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
 
-    .filter-btn {
-      border: 1px solid var(--border);
-      background: var(--white);
-      color: var(--muted);
-      border-radius: 30px;
-      padding: 9px 18px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
+        .filter-btn:hover {
+            border-color: #2875bd;
+            color: #2875bd;
+        }
 
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: var(--white);
-    }
+        .filter-btn.active {
+            background: #2875bd;
+            border-color: #2875bd;
+            color: #ffffff;
+        }
 
-    /* Cards */
-    .case-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
+        /* Case study cards */
 
-    .case-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
 
-    .case-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 35px rgba(16, 42, 67, 0.09);
-    }
+        .case-card {
+            background: #ffffff;
+            border: 1px solid #e5ebf2;
+            border-radius: 12px;
+            padding: 27px;
+            display: flex;
+            flex-direction: column;
+            min-height: 335px;
+            transition: transform 0.2s ease,
+                        box-shadow 0.2s ease,
+                        border-color 0.2s ease;
+        }
 
-    .card-content {
-      padding: 27px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
+        .case-card:hover {
+            transform: translateY(-4px);
+            border-color: #c6d9ed;
+            box-shadow: 0 12px 30px rgba(16, 43, 73, 0.08);
+        }
 
-    .card-category {
-      display: inline-block;
-      width: fit-content;
-      color: var(--blue);
-      background: var(--blue-light);
-      padding: 6px 11px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 17px;
-    }
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
 
-    .case-card h3 {
-      color: var(--navy);
-      font-size: 21px;
-      line-height: 1.4;
-      letter-spacing: -0.5px;
-      margin-bottom: 12px;
-    }
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
 
-    .card-description {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.75;
-      margin-bottom: 23px;
-    }
+        .case-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: #edf4fb;
+            color: #2875bd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
 
-    .results {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      padding: 19px 0;
-      margin-top: auto;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
+        .company-name {
+            color: #34465c;
+            font-size: 13px;
+            font-weight: 700;
+        }
 
-    .result-number {
-      display: block;
-      color: var(--blue);
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      line-height: 1.3;
-    }
+        .case-category {
+            color: #2875bd;
+            background: #edf4fb;
+            border-radius: 5px;
+            padding: 5px 9px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
 
-    .result-label {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-      margin-top: 4px;
-    }
+        .case-card h3 {
+            color: #102b49;
+            font-size: 19px;
+            line-height: 1.45;
+            margin-bottom: 11px;
+            font-weight: 750;
+        }
 
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 20px;
-    }
+        .case-card p {
+            color: #66768a;
+            font-size: 14px;
+            line-height: 1.75;
+            margin-bottom: 21px;
+        }
 
-    .card-footer span {
-      color: var(--muted);
-      font-size: 12px;
-    }
+        /* Reported outcomes */
 
-    .read-link {
-      color: var(--blue);
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+        .outcomes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 23px;
+        }
 
-    .read-link:hover {
-      text-decoration: underline;
-    }
+        .outcome {
+            background: #f5f8fc;
+            border: 1px solid #e8edf4;
+            border-radius: 7px;
+            padding: 9px 12px;
+            min-width: 115px;
+        }
 
-    .case-card[hidden] {
-      display: none;
-    }
+        .outcome strong {
+            display: block;
+            color: #102b49;
+            font-size: 17px;
+            line-height: 1.35;
+            font-weight: 800;
+        }
 
-    /* Attribution */
-    .attribution {
-      margin-top: 35px;
-      padding: 19px 22px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.7;
-    }
+        .outcome span {
+            display: block;
+            color: #718096;
+            font-size: 11px;
+            line-height: 1.45;
+            margin-top: 3px;
+        }
 
-    /* Footer */
-    .footer {
-      background: var(--navy);
-      color: #d9e2ec;
-      padding: 27px 0;
-    }
+        .card-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #edf0f4;
+        }
 
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
+        .card-link {
+            color: #2875bd;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
 
-    .footer p {
-      font-size: 13px;
-    }
+        .card-link i {
+            font-size: 12px;
+            transition: transform 0.2s ease;
+        }
 
-    .footer a {
-      color: var(--white);
-      font-size: 13px;
-      font-weight: 600;
-    }
+        .case-card:hover .card-link i {
+            transform: translateX(4px);
+        }
 
-    /* Responsive */
-    @media (max-width: 700px) {
-      .nav-inner {
-        padding: 17px 0;
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 13px;
-      }
+        .source-link {
+            color: #718096;
+            font-size: 12px;
+            font-weight: 600;
+        }
 
-      .nav-links {
-        width: 100%;
-        flex-wrap: wrap;
-        gap: 17px;
-      }
+        .source-link:hover {
+            color: #2875bd;
+        }
 
-      .nav-links a {
-        font-size: 13px;
-      }
+        .case-card.hidden {
+            display: none;
+        }
 
-      .hero {
-        padding: 58px 0 45px;
-      }
+        /* Portfolio note */
 
-      .hero h1 {
-        letter-spacing: -1.2px;
-      }
+        .portfolio-note {
+            margin-top: 35px;
+            padding: 19px 22px;
+            background: #edf4fb;
+            border-left: 4px solid #2875bd;
+            border-radius: 6px;
+            color: #465b73;
+            font-size: 13px;
+        }
 
-      .hero p {
-        font-size: 15px;
-      }
+        footer {
+            background: #ffffff;
+            border-top: 1px solid #e8edf3;
+            padding: 23px 20px;
+            text-align: center;
+            color: #718096;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
 
-      .case-section {
-        padding: 45px 0 60px;
-      }
+        /* Responsive layout */
 
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-      }
+        @media (max-width: 760px) {
+            .navbar {
+                padding: 18px 6%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
 
-      .case-grid {
-        grid-template-columns: 1fr;
-      }
+            .nav-links {
+                gap: 15px 20px;
+            }
 
-      .card-content {
-        padding: 22px;
-      }
-    }
+            .page-container {
+                padding: 45px 20px 60px;
+            }
 
-    @media (max-width: 380px) {
-      .results {
-        gap: 10px;
-      }
+            .page-heading h1 {
+                font-size: 30px;
+            }
 
-      .result-number {
-        font-size: 20px;
-      }
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
 
-      .card-footer {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-  </style>
+            .case-card {
+                min-height: 310px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 12px 15px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .case-card {
+                padding: 22px;
+            }
+
+            .card-top {
+                align-items: flex-start;
+            }
+
+            .case-category {
+                font-size: 9px;
+            }
+
+            .outcome {
+                flex: 1 1 110px;
+            }
+
+            .card-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- Navigation -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">Ritesh Bharati</a>
+    <nav class="navbar">
+        <a href="./index.html" class="logo">RITESH BHARATI</a>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="samples.html">Writing Samples</a>
-        <a href="case-studies.html" class="active">Case Studies</a>
-      </nav>
-    </div>
-  </header>
+        <div class="nav-links">
+            <a href="./index.html">Home</a>
+            <a href="./samples.html">Samples</a>
+            <a href="./index.html#api-docs">API Docs</a>
+            <a href="./resume.html">Resume</a>
+            <a href="./index.html#blogs">Blogs</a>
+            <a href="./case-studies.html" class="active">Case Studies</a>
+            <a href="./about.html">About</a>
+        </div>
+    </nav>
 
-  <main>
+    <main class="page-container">
 
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Selected Work</span>
+        <section class="page-heading">
+            <span class="eyebrow">Technical Writing Portfolio</span>
 
-        <h1>Case Studies</h1>
+            <h1>Case Studies</h1>
 
-        <p>
-          A collection of customer stories covering healthcare technology,
-          AI solutions and business outcomes. Each case study explains the
-          challenge, the solution and the results achieved.
-        </p>
-      </div>
-    </section>
+            <p>
+                Explore selected customer case studies from healthcare
+                technology and AI-powered SaaS products. These stories
+                examine business challenges, technology solutions and
+                reported outcomes, showing how complex product information
+                can be organised into clear, outcome-focused narratives.
+            </p>
+        </section>
 
-    <!-- Case Study Cards -->
-    <section class="case-section">
-      <div class="container">
+        <section>
 
-        <div class="section-heading">
-          <div>
-            <h2>Customer Stories</h2>
-            <p>Explore projects across different industries and technology areas.</p>
-          </div>
+            <div class="section-heading">
+                <h2>Selected Case Studies</h2>
+                <span class="case-count" id="caseCount">
+                    04 Customer Case Studies
+                </span>
+            </div>
+
+            <div class="filter-bar" aria-label="Filter case studies">
+                <button class="filter-btn active"
+                        type="button"
+                        data-filter="all"
+                        aria-pressed="true">
+                    All
+                </button>
+
+                <button class="filter-btn"
+                        type="button"
+                        data-filter="healthcare"
+                        aria-pressed="false">
+                    Healthcare
+                </button>
+
+                <button class="filter-btn"
+                        type="button"
+                        data-filter="ai-saas"
+                        aria-pressed="false">
+                    AI &amp; SaaS
+                </button>
+            </div>
+
+            <div class="cases-grid">
+
+                <!-- Case Study 01: Vibrant Hospital -->
+
+                <article class="case-card" data-category="healthcare">
+
+                    <div class="card-top">
+                        <div class="company-info">
+                            <div class="case-icon">
+                                <i class="fa-solid fa-hospital"></i>
+                            </div>
+
+                            <span class="company-name">
+                                Vibrant Hospital
+                            </span>
+                        </div>
+
+                        <span class="case-category">
+                            HEALTHCARE
+                        </span>
+                    </div>
+
+                    <h3>
+                        How Vibrant Hospital Saved ₹25 Lakh Annually
+                        with Healthray HMS
+                    </h3>
+
+                    <p>
+                        Discover how a multispeciality hospital brought
+                        billing, patient records and inventory workflows
+                        into one system to reduce administrative work
+                        and improve operational efficiency.
+                    </p>
+
+                    <div class="outcomes">
+                        <div class="outcome">
+                            <strong>₹25 Lakh</strong>
+                            <span>Saved annually</span>
+                        </div>
+
+                        <div class="outcome">
+                            <strong>30%</strong>
+                            <span>Less billing time</span>
+                        </div>
+
+                        <div class="outcome">
+                            <strong>40%</strong>
+                            <span>Fewer manual mistakes</span>
+                        </div>
+                    </div>
+
+                    <div class="card-bottom">
+                        <a href="./case-studies/vibrant-hospital.html"
+                           class="card-link">
+                            Read Case Study
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="https://healthray.com/case-studies/vibrant-hospital/"
+                           class="source-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Original Story ↗
+                        </a>
+                    </div>
+
+                </article>
+
+
+                <!-- Case Study 02: Jeevan Rekha Hospital -->
+
+                <article class="case-card" data-category="healthcare">
+
+                    <div class="card-top">
+                        <div class="company-info">
+                            <div class="case-icon">
+                                <i class="fa-solid fa-flask-vial"></i>
+                            </div>
+
+                            <span class="company-name">
+                                Jeevan Rekha Hospital
+                            </span>
+                        </div>
+
+                        <span class="case-category">
+                            HEALTHCARE
+                        </span>
+                    </div>
+
+                    <h3>
+                        How Jeevan Rekha Hospital Improved Sample
+                        Processing Speed by 80% with Healthray LIMS
+                    </h3>
+
+                    <p>
+                        Explore how the hospital improved laboratory
+                        workflows through digital sample management,
+                        helping its team process samples faster and
+                        reduce report turnaround time.
+                    </p>
+
+                    <div class="outcomes">
+                        <div class="outcome">
+                            <strong>80%</strong>
+                            <span>Faster sample processing</span>
+                        </div>
+
+                        <div class="outcome">
+                            <strong>45%</strong>
+                            <span>Lower report turnaround time</span>
+                        </div>
+                    </div>
+
+                    <div class="card-bottom">
+                        <a href="./case-studies/jeevan-rekha-hospital.html"
+                           class="card-link">
+                            Read Case Study
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="https://healthray.com/case-studies/jeevan-rekha-hospital/"
+                           class="source-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Original Story ↗
+                        </a>
+                    </div>
+
+                </article>
+
+
+                <!-- Case Study 03: Serenity -->
+
+                <article class="case-card" data-category="ai-saas">
+
+                    <div class="card-top">
+                        <div class="company-info">
+                            <div class="case-icon">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+
+                            <span class="company-name">
+                                Serenity
+                            </span>
+                        </div>
+
+                        <span class="case-category">
+                            AI &amp; SAAS
+                        </span>
+                    </div>
+
+                    <h3>
+                        How Serenity Used Botphonic's White-Labelled AI
+                        to Improve E-commerce Monetisation
+                    </h3>
+
+                    <p>
+                        See how Serenity used Botphonic's white-labelled
+                        AI voice technology to automate customer
+                        engagement, promote cashback rewards and
+                        support e-commerce revenue growth.
+                    </p>
+
+                    <div class="outcomes">
+                        <div class="outcome">
+                            <strong>80%</strong>
+                            <span>Lower outreach costs</span>
+                        </div>
+
+                        <div class="outcome">
+                            <strong>3×</strong>
+                            <span>Cashback reward redemptions</span>
+                        </div>
+
+                        <div class="outcome">
+                            <strong>60%</strong>
+                            <span>Higher cross-sell revenue</span>
+                        </div>
+                    </div>
+
+                    <div class="card-bottom">
+                        <a href="./case-studies/serenity-ecommerce.html"
+                           class="card-link">
+                            Read Case Study
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="https://botphonic.ai/success-stories/ecommerce-ai-monetization-case-study/"
+                           class="source-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Original Story ↗
+                        </a>
+                    </div>
+
+                </article>
+
+
+                <!-- Case Study 04: South Florida -->
+
+                <article class="case-card" data-category="ai-saas">
+
+                    <div class="card-top">
+                        <div class="company-info">
+                            <div class="case-icon">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+
+                            <span class="company-name">
+                                South Florida Caulking &amp; Waterproofing
+                            </span>
+                        </div>
+
+                        <span class="case-category">
+                            AI &amp; SAAS
+                        </span>
+                    </div>
+
+                    <h3>
+                        How South Florida Caulking &amp; Waterproofing
+                        Increased Qualified Leads by 5× with Botphonic AI
+                    </h3>
+
+                    <p>
+                        Learn how an AI voice assistant helped the
+                        waterproofing company respond to customer
+                        enquiries, qualify prospects and manage incoming
+                        calls without increasing headcount.
+                    </p>
+
+                    <div class="outcomes">
+                        <div class="outcome">
+                            <strong>5×</strong>
+                            <span>More qualified leads</span>
+                        </div>
+
+                        <div class="outcome">
+                            <strong>70%</strong>
+                            <span>Fewer missed calls</span>
+                        </div>
+
+                        <div class="outcome">
+                            <strong>2 min</strong>
+                            <span>Average response time</span>
+                        </div>
+                    </div>
+
+                    <div class="card-bottom">
+                        <a href="./case-studies/south-florida-waterproofing.html"
+                           class="card-link">
+                            Read Case Study
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="https://botphonic.ai/success-stories/ai-assistant-case-study-for-waterproofing-company/"
+                           class="source-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Original Story ↗
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <div class="portfolio-note">
+            <strong>About these case studies:</strong>
+            These portfolio case studies are based on customer stories
+            published by Healthray and Botphonic. The reported business
+            outcomes belong to the respective published customer stories.
+            The portfolio versions focus on presenting the customer
+            challenges, solutions and outcomes through structured
+            case-study writing.
         </div>
 
-        <!-- Category Filters -->
-        <div class="filters" aria-label="Filter case studies">
-          <button class="filter-btn active" data-filter="all" aria-pressed="true">
-            All
-          </button>
+    </main>
 
-          <button class="filter-btn" data-filter="healthcare" aria-pressed="false">
-            Healthcare
-          </button>
+    <footer>
+        © 2027 RITESH BHARATI. All rights reserved.
+    </footer>
 
-          <button class="filter-btn" data-filter="ai-saas" aria-pressed="false">
-            AI &amp; SaaS
-          </button>
-        </div>
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const caseCards = document.querySelectorAll('.case-card');
+        const caseCount = document.getElementById('caseCount');
 
-        <div class="case-grid">
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
 
-          <!-- Vibrant Hospital -->
-          <article class="case-card" data-category="healthcare">
-            <div class="card-content">
-              <span class="card-category">Healthcare</span>
+                const selectedFilter = button.dataset.filter;
+                let visibleCount = 0;
 
-              <h3>How Vibrant Hospital Saved ₹25 Lakh Annually with Healthray HMS</h3>
+                filterButtons.forEach(item => {
+                    item.classList.remove('active');
+                    item.setAttribute('aria-pressed', 'false');
+                });
 
-              <p class="card-description">
-                A customer story about how hospital management software
-                helped improve billing operations, reduce manual work
-                and support better inventory control.
-              </p>
+                button.classList.add('active');
+                button.setAttribute('aria-pressed', 'true');
 
-              <div class="results">
-                <div>
-                  <span class="result-number">₹25 Lakh</span>
-                  <span class="result-label">Annual savings</span>
-                </div>
+                caseCards.forEach(card => {
+                    const matches =
+                        selectedFilter === 'all' ||
+                        card.dataset.category === selectedFilter;
 
-                <div>
-                  <span class="result-number">30%</span>
-                  <span class="result-label">Reduction in billing time</span>
-                </div>
+                    card.classList.toggle('hidden', !matches);
 
-                <div>
-                  <span class="result-number">40%</span>
-                  <span class="result-label">Fewer manual errors</span>
-                </div>
+                    if (matches) {
+                        visibleCount++;
+                    }
+                });
 
-                <div>
-                  <span class="result-number">Improved</span>
-                  <span class="result-label">Inventory control</span>
-                </div>
-              </div>
-
-              <div class="card-footer">
-                <span>Hospital Management System</span>
-                <a class="read-link" href="case-studies/vibrant-hospital.html">
-                  Read Case Study →
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Jeevan Rekha Hospital -->
-          <article class="case-card" data-category="healthcare">
-            <div class="card-content">
-              <span class="card-category">Healthcare</span>
-
-              <h3>How Jeevan Rekha Hospital Improved Sample Processing Speed by 80% with Healthray LIMS</h3>
-
-              <p class="card-description">
-                A laboratory operations story focused on faster sample
-                processing, shorter reporting times and fewer manual
-                entry and reporting errors.
-              </p>
-
-              <div class="results">
-                <div>
-                  <span class="result-number">80%</span>
-                  <span class="result-label">Faster sample processing</span>
-                </div>
-
-                <div>
-                  <span class="result-number">45%</span>
-                  <span class="result-label">Lower report turnaround time</span>
-                </div>
-
-                <div>
-                  <span class="result-number">50%</span>
-                  <span class="result-label">Fewer manual errors</span>
-                </div>
-
-                <div>
-                  <span class="result-number">30%</span>
-                  <span class="result-label">Higher staff productivity</span>
-                </div>
-              </div>
-
-              <div class="card-footer">
-                <span>Laboratory Information System</span>
-                <a class="read-link" href="case-studies/jeevan-rekha-hospital.html">
-                  Read Case Study →
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Serenity -->
-          <article class="case-card" data-category="ai-saas">
-            <div class="card-content">
-              <span class="card-category">AI &amp; SaaS</span>
-
-              <h3>Transforming Serenity’s E-commerce Monetisation with Botphonic’s White Labelled AI</h3>
-
-              <p class="card-description">
-                A business story about using a white-labelled AI solution
-                to reduce outreach costs, improve customer engagement
-                and support e-commerce revenue growth.
-              </p>
-
-              <div class="results">
-                <div>
-                  <span class="result-number">12+ Months</span>
-                  <span class="result-label">Time saved</span>
-                </div>
-
-                <div>
-                  <span class="result-number">80%</span>
-                  <span class="result-label">Lower outreach costs</span>
-                </div>
-
-                <div>
-                  <span class="result-number">3×</span>
-                  <span class="result-label">Cashback reward redemptions</span>
-                </div>
-
-                <div>
-                  <span class="result-number">60%</span>
-                  <span class="result-label">Increase in cross-sell revenue</span>
-                </div>
-              </div>
-
-              <div class="card-footer">
-                <span>AI Voice Automation</span>
-                <a class="read-link" href="case-studies/serenity-ecommerce.html">
-                  Read Case Study →
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- South Florida -->
-          <article class="case-card" data-category="ai-saas">
-            <div class="card-content">
-              <span class="card-category">AI &amp; SaaS</span>
-
-              <h3>How South Florida Caulking &amp; Waterproofing Increased 5× Leads with Botphonic AI</h3>
-
-              <p class="card-description">
-                A customer story about using AI voice automation to
-                respond to incoming enquiries, reduce missed calls
-                and improve lead generation.
-              </p>
-
-              <div class="results">
-                <div>
-                  <span class="result-number">5×</span>
-                  <span class="result-label">Qualified leads</span>
-                </div>
-
-                <div>
-                  <span class="result-number">70%</span>
-                  <span class="result-label">Fewer missed calls</span>
-                </div>
-
-                <div>
-                  <span class="result-number">2 Minutes</span>
-                  <span class="result-label">Average response time</span>
-                </div>
-              </div>
-
-              <div class="card-footer">
-                <span>AI Voice Automation</span>
-                <a class="read-link" href="case-studies/south-florida-waterproofing.html">
-                  Read Case Study →
-                </a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <div class="attribution">
-          <strong>About these case studies:</strong>
-          Customer names, project details and reported outcomes are presented
-          from the respective published customer stories. Results relate to
-          the individual organisations and should not be treated as
-          guaranteed outcomes for other businesses.
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>© 2027 Ritesh Bharati. All rights reserved.</p>
-      <a href="samples.html">View Writing Samples</a>
-    </div>
-  </footer>
-
-  <!-- Category Filter Script -->
-  <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const caseCards = document.querySelectorAll('.case-card');
-
-    filterButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        const selectedFilter = button.dataset.filter;
-
-        filterButtons.forEach(item => {
-          item.classList.remove('active');
-          item.setAttribute('aria-pressed', 'false');
+                caseCount.textContent =
+                    String(visibleCount).padStart(2, '0') +
+                    ' Customer Case Studies';
+            });
         });
-
-        button.classList.add('active');
-        button.setAttribute('aria-pressed', 'true');
-
-        caseCards.forEach(card => {
-          const category = card.dataset.category;
-
-          card.hidden = !(
-            selectedFilter === 'all' ||
-            category === selectedFilter
-          );
-        });
-      });
-    });
-  </script>
+    </script>
 
 </body>
 </html>
