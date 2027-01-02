@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,55 +47,6 @@
     a {
       color: inherit;
       text-decoration: none;
-    }
-
-    .site-header {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 28px;
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      color: var(--navy);
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
-      white-space: nowrap;
-    }
-
-    .brand span {
-      color: var(--blue);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .nav-links a {
-      color: #475569;
-      font-size: 13px;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--blue);
     }
 
     .breadcrumb {
@@ -156,35 +106,7 @@
       color: #526176;
       font-size: 17px;
       line-height: 1.85;
-      margin-bottom: 30px;
-    }
-
-    .customer-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 28px;
-      padding-top: 23px;
-      border-top: 1px solid var(--border);
-    }
-
-    .meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .meta-label {
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .meta-value {
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 600;
+      margin-bottom: 0;
     }
 
     .main-layout {
@@ -539,22 +461,16 @@
       max-width: 1180px;
       margin: 0 auto;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .footer-name {
-      color: var(--white);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      text-align: center;
     }
 
     .footer-copy {
       color: #a8b7ce;
       font-size: 11px;
+      text-align: center;
+      width: 100%;
     }
 
     @media (max-width: 850px) {
@@ -579,23 +495,6 @@
     }
 
     @media (max-width: 600px) {
-      .nav-container {
-        padding: 0 18px;
-        min-height: 68px;
-      }
-
-      .brand {
-        font-size: 17px;
-      }
-
-      .nav-links {
-        gap: 14px;
-      }
-
-      .nav-links a {
-        font-size: 11px;
-      }
-
       .breadcrumb {
         padding: 20px 18px 0;
       }
@@ -611,10 +510,6 @@
 
       .hero-intro {
         font-size: 15px;
-      }
-
-      .customer-meta {
-        gap: 16px 22px;
       }
 
       .main-layout {
@@ -648,29 +543,11 @@
       .quote-card blockquote {
         font-size: 15px;
       }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
     }
   </style>
 </head>
 
 <body>
-
-  <header class="site-header">
-    <div class="nav-container">
-      <a href="../index.html" class="brand">RITESH <span>BHARATI</span></a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="../index.html">Home</a>
-        <a href="../samples.html">Samples</a>
-        <a href="../case-studies.html" class="active">Case Studies</a>
-      </nav>
-    </div>
-  </header>
-
   <div class="breadcrumb">
     <a href="../index.html">Home</a>
     <i class="fa-solid fa-chevron-right"></i>
@@ -695,28 +572,6 @@
       together. It subsequently reported ₹25 lakh in annual savings, a 30%
       reduction in billing time and 40% fewer manual errors.
     </p>
-
-    <div class="customer-meta">
-      <div class="meta-item">
-        <span class="meta-label">Customer</span>
-        <span class="meta-value">Vibrant Multi-Speciality Hospital</span>
-      </div>
-
-      <div class="meta-item">
-        <span class="meta-label">Location</span>
-        <span class="meta-value">Vapi, Gujarat, India</span>
-      </div>
-
-      <div class="meta-item">
-        <span class="meta-label">Sector</span>
-        <span class="meta-value">Healthcare</span>
-      </div>
-
-      <div class="meta-item">
-        <span class="meta-label">Hospital Size</span>
-        <span class="meta-value">200+ Beds</span>
-      </div>
-    </div>
   </section>
 
   <main class="main-layout">
@@ -1072,10 +927,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-name">RITESH BHARATI</div>
-      <div class="footer-copy">
-        © 2027 Ritesh Bharati. All rights reserved.
-      </div>
+      <div class="footer-copy">© 2027 Ritesh Bharati. All rights reserved.</div>
     </div>
   </footer>
 
