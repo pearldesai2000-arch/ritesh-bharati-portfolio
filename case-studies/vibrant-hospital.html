@@ -1,1 +1,1083 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="See how Vibrant Multi-Speciality Hospital in Vapi used Healthray HMS to connect patient records, billing and inventory, reporting ₹25 lakh in annual savings.">
+  <title>Vibrant Hospital Case Study | Ritesh Bharati</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #102a56;
+      --blue: #2563eb;
+      --blue-dark: #1749ad;
+      --blue-light: #eff6ff;
+      --text: #263449;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --background: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--blue);
+    }
+
+    .breadcrumb {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 25px 28px 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--blue);
+    }
+
+    .breadcrumb i {
+      font-size: 9px;
+      color: #94a3b8;
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 52px 28px 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      color: var(--navy);
+      font-size: clamp(32px, 4.5vw, 48px);
+      line-height: 1.2;
+      letter-spacing: -1.8px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .hero-intro {
+      max-width: 850px;
+      color: #526176;
+      font-size: 17px;
+      line-height: 1.85;
+      margin-bottom: 30px;
+    }
+
+    .customer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      padding-top: 23px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .meta-value {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .main-layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 28px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 255px;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .article-content {
+      min-width: 0;
+    }
+
+    .content-section {
+      padding: 35px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 105px;
+    }
+
+    .content-section:first-child {
+      padding-top: 18px;
+    }
+
+    .content-section h2 {
+      color: var(--navy);
+      font-size: 25px;
+      line-height: 1.35;
+      letter-spacing: -0.65px;
+      margin-bottom: 19px;
+      font-weight: 750;
+    }
+
+    .content-section h3 {
+      color: var(--navy);
+      font-size: 17px;
+      line-height: 1.45;
+      margin: 25px 0 9px;
+      font-weight: 700;
+    }
+
+    .content-section p {
+      color: #526176;
+      margin-bottom: 15px;
+      line-height: 1.85;
+    }
+
+    .content-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .challenge-list {
+      display: grid;
+      gap: 21px;
+      margin-top: 24px;
+    }
+
+    .challenge-item {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 15px;
+      align-items: start;
+    }
+
+    .number-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--blue-light);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .challenge-item h3 {
+      margin: 2px 0 6px;
+      font-size: 16px;
+    }
+
+    .challenge-item p {
+      margin: 0;
+    }
+
+    /* Customer testimonial */
+
+    .quote-card {
+      margin-top: 25px;
+      padding: 27px;
+      background: #f1f6ff;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 9px 9px 0;
+    }
+
+    .quote-mark {
+      color: var(--blue);
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .quote-card blockquote {
+      color: var(--navy);
+      font-size: 17px;
+      line-height: 1.8;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid #dbe7f7;
+    }
+
+    .author-image {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--white);
+      flex-shrink: 0;
+    }
+
+    .author-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .author-details strong {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .author-details span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .module-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 20px 0 25px;
+    }
+
+    .module-tag {
+      background: var(--blue-light);
+      color: #1e4fa8;
+      border: 1px solid #dbeafe;
+      border-radius: 5px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .solution-item {
+      padding: 18px 0;
+      border-bottom: 1px solid #edf1f5;
+    }
+
+    .solution-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .solution-item h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 8px;
+    }
+
+    .solution-item h3 i {
+      color: var(--blue);
+      font-size: 15px;
+      width: 20px;
+    }
+
+    .solution-item p {
+      margin: 0;
+    }
+
+    .implementation-steps {
+      margin-top: 25px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .implementation-step {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--blue-light);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 15px;
+    }
+
+    .implementation-step h3 {
+      margin: 0 0 5px;
+      font-size: 15px;
+    }
+
+    .implementation-step p {
+      margin: 0;
+    }
+
+    .impact-section {
+      border-bottom: 0;
+      padding-bottom: 10px;
+    }
+
+    .impact-intro {
+      margin-bottom: 25px !important;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .impact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 23px;
+      min-height: 170px;
+    }
+
+    .impact-value {
+      color: var(--blue);
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+
+    .impact-card h3 {
+      color: var(--navy);
+      font-size: 14px;
+      margin: 0 0 7px;
+    }
+
+    .impact-card p {
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 105px;
+    }
+
+    .sidebar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 22px 19px;
+      margin-bottom: 18px;
+    }
+
+    .sidebar-card h3 {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 750;
+      margin-bottom: 15px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+    }
+
+    .toc-list a {
+      display: block;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 7px 9px;
+      border-left: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--blue);
+      background: var(--blue-light);
+      border-left-color: var(--blue);
+    }
+
+    .sidebar-info {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .sidebar-info p {
+      margin-bottom: 12px;
+    }
+
+    .sidebar-info p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sidebar-info strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 24px;
+    }
+
+    .back-link:hover {
+      color: var(--blue-dark);
+    }
+
+    .site-footer {
+      background: #0c2145;
+      color: #cbd5e1;
+      padding: 27px 28px;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .footer-name {
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-copy {
+      color: #a8b7ce;
+      font-size: 11px;
+    }
+
+    @media (max-width: 850px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .sidebar {
+        position: static;
+        grid-row: 1;
+      }
+
+      .sidebar-card.toc-card {
+        padding: 17px;
+      }
+
+      .toc-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-container {
+        padding: 0 18px;
+        min-height: 68px;
+      }
+
+      .brand {
+        font-size: 17px;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .breadcrumb {
+        padding: 20px 18px 0;
+      }
+
+      .hero {
+        padding: 38px 18px 30px;
+      }
+
+      .hero h1 {
+        font-size: 33px;
+        letter-spacing: -1.2px;
+      }
+
+      .hero-intro {
+        font-size: 15px;
+      }
+
+      .customer-meta {
+        gap: 16px 22px;
+      }
+
+      .main-layout {
+        padding: 5px 18px 55px;
+      }
+
+      .content-section {
+        padding: 28px 0;
+      }
+
+      .content-section h2 {
+        font-size: 22px;
+      }
+
+      .impact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .impact-card {
+        min-height: auto;
+      }
+
+      .toc-list {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-card {
+        padding: 20px;
+      }
+
+      .quote-card blockquote {
+        font-size: 15px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="../index.html" class="brand">RITESH <span>BHARATI</span></a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../samples.html">Samples</a>
+        <a href="../case-studies.html" class="active">Case Studies</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <i class="fa-solid fa-chevron-right"></i>
+    <a href="../case-studies.html">Case Studies</a>
+    <i class="fa-solid fa-chevron-right"></i>
+    <span>Vibrant Hospital</span>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">
+      <i class="fa-solid fa-hospital"></i>
+      Healthcare Case Study
+    </div>
+
+    <h1>How Vibrant Hospital Saved ₹25 Lakh Annually with Healthray HMS</h1>
+
+    <p class="hero-intro">
+      Vibrant Multi-Speciality Hospital in Vapi, Gujarat, was managing patient
+      records, billing and inventory through separate systems. Manual processes
+      made billing slower, limited stock visibility and increased administrative
+      work. The hospital implemented Healthray HMS to bring these workflows
+      together. It subsequently reported ₹25 lakh in annual savings, a 30%
+      reduction in billing time and 40% fewer manual errors.
+    </p>
+
+    <div class="customer-meta">
+      <div class="meta-item">
+        <span class="meta-label">Customer</span>
+        <span class="meta-value">Vibrant Multi-Speciality Hospital</span>
+      </div>
+
+      <div class="meta-item">
+        <span class="meta-label">Location</span>
+        <span class="meta-value">Vapi, Gujarat, India</span>
+      </div>
+
+      <div class="meta-item">
+        <span class="meta-label">Sector</span>
+        <span class="meta-value">Healthcare</span>
+      </div>
+
+      <div class="meta-item">
+        <span class="meta-label">Hospital Size</span>
+        <span class="meta-value">200+ Beds</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-layout">
+
+    <article class="article-content">
+
+      <section class="content-section" id="hospital-overview">
+        <h2>Hospital Overview</h2>
+
+        <p>
+          Vibrant Multi-Speciality Hospital provides emergency, outpatient and
+          surgical care across multiple departments. The hospital is NABH
+          accredited and provides 24/7 emergency services.
+        </p>
+
+        <p>
+          Managing administrative operations across a hospital of this size
+          requires coordination between patient services, billing, inventory
+          and staff. However, the hospital's existing systems made it difficult
+          to access information across these activities. Staff had to handle
+          manual entries, verify billing details and monitor supplies through
+          separate processes.
+        </p>
+
+        <p>
+          The hospital needed a more integrated way to manage these
+          administrative workflows.
+        </p>
+      </section>
+
+      <section class="content-section" id="challenges">
+        <h2>The Challenge</h2>
+
+        <p>
+          Vibrant Hospital's existing setup created four operational
+          difficulties that affected its daily administration.
+        </p>
+
+        <div class="challenge-list">
+
+          <div class="challenge-item">
+            <div class="number-icon">01</div>
+            <div>
+              <h3>Separate Systems Across Departments</h3>
+              <p>
+                Different departments relied on separate systems for patient
+                records, billing and inventory activities. Information was
+                spread across platforms, making it difficult for staff to
+                access the details they needed and coordinate work between
+                departments.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="number-icon">02</div>
+            <div>
+              <h3>Billing Took Days</h3>
+              <p>
+                Staff had to enter billing information manually, verify details
+                and collect data from different systems. This stretched billing
+                cycles over days instead of hours and delayed the process.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="number-icon">03</div>
+            <div>
+              <h3>Limited Inventory Visibility</h3>
+              <p>
+                Staff lacked clear visibility into available medical supplies.
+                Maintaining appropriate stock levels became difficult,
+                resulting in over-ordering of some supplies and shortages of
+                others. This also contributed to wastage and unnecessary
+                purchases.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="number-icon">04</div>
+            <div>
+              <h3>Heavy Administrative Work</h3>
+              <p>
+                Staff spent considerable time on paperwork and routine
+                administrative tasks. This increased their workload and
+                reduced the time available for their core responsibilities.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="content-section" id="why-healthray">
+        <h2>Why Vibrant Hospital Chose Healthray</h2>
+
+        <p>
+          Vibrant Hospital needed a more integrated way to manage its
+          operations. The hospital chose Healthray HMS to bring billing,
+          patient records and inventory workflows together in one system.
+        </p>
+
+        <div class="quote-card">
+          <div class="quote-mark">
+            <i class="fa-solid fa-quote-left"></i>
+          </div>
+
+          <blockquote>
+            "After switching to Healthray, we moved everything into one system.
+            Now patient records, billing, pharmacy and inventory are all
+            connected in one system."
+          </blockquote>
+
+          <div class="quote-author">
+            <img
+              src="https://healthray.com/wp-content/uploads/2025/12/Dr.-Bhaumik-Rathore-Vibrant-Multispecialty-Hospital-150x150.webp"
+              alt="Dr. Bhaumik Rathore"
+              class="author-image"
+              loading="lazy"
+            >
+
+            <div class="author-details">
+              <strong>Dr. Bhaumik Rathore</strong>
+              <span>Vibrant Multispeciality Hospital</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="solution">
+        <h2>The Solution</h2>
+
+        <p>
+          Healthray HMS addressed the operational challenges at Vibrant
+          Hospital through workflows for billing, patient management,
+          inventory and routine task management.
+        </p>
+
+        <p>The modules used included:</p>
+
+        <div class="module-list">
+          <span class="module-tag">Front Desk</span>
+          <span class="module-tag">Billing</span>
+          <span class="module-tag">Patient Records</span>
+          <span class="module-tag">Inventory</span>
+          <span class="module-tag">Staff &amp; Task Management</span>
+        </div>
+
+        <div class="solution-item">
+          <h3>
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            Automated Billing
+          </h3>
+          <p>
+            Billing processes were automated, reducing repetitive data entry
+            and verification and helping staff complete billing faster.
+          </p>
+        </div>
+
+        <div class="solution-item">
+          <h3>
+            <i class="fa-solid fa-folder-open"></i>
+            Integrated Patient Management
+          </h3>
+          <p>
+            Patient information was centralised in one system, reducing the
+            need to search across separate platforms.
+          </p>
+        </div>
+
+        <div class="solution-item">
+          <h3>
+            <i class="fa-solid fa-boxes-stacked"></i>
+            Inventory Management
+          </h3>
+          <p>
+            Real-time inventory monitoring improved stock visibility, helping
+            reduce wastage and unnecessary purchases.
+          </p>
+        </div>
+
+        <div class="solution-item">
+          <h3>
+            <i class="fa-solid fa-people-group"></i>
+            Staff &amp; Task Management
+          </h3>
+          <p>
+            Staff and task management tools helped staff organise routine
+            activities and reduce manual coordination.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section" id="implementation">
+        <h2>Implementation: Go-Live in Under Two Weeks</h2>
+
+        <p>
+          Vibrant Hospital completed the transition to Healthray HMS without
+          disrupting its operations. The implementation included data transfer,
+          system go-live and staff familiarisation.
+        </p>
+
+        <div class="implementation-steps">
+
+          <div class="implementation-step">
+            <div class="step-icon">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <div>
+              <h3>Data Transferred Within One Day</h3>
+              <p>
+                The hospital's existing data was transferred to Healthray
+                within a single day.
+              </p>
+            </div>
+          </div>
+
+          <div class="implementation-step">
+            <div class="step-icon">
+              <i class="fa-solid fa-rocket"></i>
+            </div>
+            <div>
+              <h3>System Live in Under Two Weeks</h3>
+              <p>
+                Healthray HMS went live in under two weeks, with no reported
+                downtime during the transition.
+              </p>
+            </div>
+          </div>
+
+          <div class="implementation-step">
+            <div class="step-icon">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div>
+              <h3>Staff Familiarisation</h3>
+              <p>
+                The simple interface helped staff become familiar with the
+                system quickly.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="content-section impact-section" id="impact">
+        <h2>Results After Implementing Healthray</h2>
+
+        <p class="impact-intro">
+          Within a few months of implementing Healthray HMS, Vibrant Hospital
+          reported measurable improvements across billing, administration
+          and inventory management.
+        </p>
+
+        <div class="impact-grid">
+
+          <div class="impact-card">
+            <div class="impact-value">₹25 Lakh</div>
+            <h3>Saved Annually</h3>
+            <p>
+              Reduced billing errors, inventory wastage and administrative
+              work contributed to the annual savings reported by the hospital.
+            </p>
+          </div>
+
+          <div class="impact-card">
+            <div class="impact-value">30%</div>
+            <h3>Reduction in Billing Time</h3>
+            <p>
+              Automated charge capture helped shorten billing cycles and
+              reduce the time required to complete billing.
+            </p>
+          </div>
+
+          <div class="impact-card">
+            <div class="impact-value">40%</div>
+            <h3>Fewer Manual Errors</h3>
+            <p>
+              Standardised workflows and centralised data reduced manual
+              errors across billing, records and coordination.
+            </p>
+          </div>
+
+          <div class="impact-card">
+            <div class="impact-value">
+              <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <h3>Better Inventory Control</h3>
+            <p>
+              Real-time inventory monitoring helped the hospital maintain
+              appropriate stock levels, reduce wastage and avoid unnecessary
+              purchases.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <a href="../case-studies.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Case Studies
+      </a>
+
+    </article>
+
+    <aside class="sidebar">
+
+      <div class="sidebar-card toc-card">
+        <h3>In This Case Study</h3>
+
+        <ul class="toc-list">
+          <li><a href="#hospital-overview">Hospital Overview</a></li>
+          <li><a href="#challenges">The Challenge</a></li>
+          <li><a href="#why-healthray">Why Vibrant Hospital Chose Healthray</a></li>
+          <li><a href="#solution">The Solution</a></li>
+          <li><a href="#implementation">Implementation</a></li>
+          <li><a href="#impact">Results After Implementing Healthray</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Customer Details</h3>
+
+        <div class="sidebar-info">
+          <p>
+            <strong>Organisation:</strong><br>
+            Vibrant Multi-Speciality Hospital
+          </p>
+
+          <p>
+            <strong>Location:</strong><br>
+            Vapi, Gujarat, India
+          </p>
+
+          <p>
+            <strong>Hospital size:</strong><br>
+            200+ beds
+          </p>
+
+          <p>
+            <strong>System implemented:</strong><br>
+            Healthray HMS
+          </p>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-name">RITESH BHARATI</div>
+      <div class="footer-copy">
+        © 2027 Ritesh Bharati. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
