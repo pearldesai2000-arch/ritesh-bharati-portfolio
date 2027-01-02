@@ -2,850 +2,925 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="How Jeevan Rekha Hospital improved sample processing speed, reporting time and laboratory productivity with Healthray LIMS.">
-<title>Jeevan Rekha Hospital Case Study | Ritesh Bharati</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --navy: #102b50;
-    --blue: #1769aa;
-    --light-blue: #edf5fc;
-    --text: #26364a;
-    --muted: #65758a;
-    --border: #e1e8f0;
-    --white: #ffffff;
-    --background: #f7f9fc;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behaviour: smooth;
-    scroll-padding-top: 28px;
-}
-
-body {
-    font-family: 'Inter', sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.7;
-    font-size: 15px;
-}
-
-a {
-    color: var(--blue);
-    text-decoration: none;
-}
-
-.page-wrapper {
-    width: min(1160px, calc(100% - 40px));
-    margin: 0 auto;
-}
-
-/* Breadcrumb */
-
-.breadcrumb {
-    padding: 24px 0 18px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.breadcrumb a {
-    color: var(--blue);
-}
-
-.breadcrumb span {
-    margin: 0 8px;
-    color: #9aa8b8;
-}
-
-/* Hero */
-
-.hero {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 30px 34px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    align-items: center;
-    gap: 30px;
-    margin-bottom: 28px;
-}
-
-.hero-content {
-    min-width: 0;
-}
-
-.eyebrow {
-    display: inline-block;
-    color: var(--blue);
-    background: var(--light-blue);
-    padding: 5px 11px;
-    border-radius: 5px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .7px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-}
-
-.hero h1 {
-    color: var(--navy);
-    font-size: clamp(27px, 3.2vw, 38px);
-    line-height: 1.2;
-    letter-spacing: -1.1px;
-    margin-bottom: 15px;
-}
-
-.hero-content p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.8;
-    max-width: 690px;
-}
-
-/* Cover image: no extra top/bottom whitespace */
-
-.hero-image {
-    width: 100%;
-    height: 170px;
-    overflow: hidden;
-    border-radius: 10px;
-    align-self: center;
-    display: block;
-    line-height: 0;
-    margin: 0;
-    padding: 0;
-}
-
-.hero-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    margin: 0;
-    padding: 0;
-    border: 0;
-}
-
-/* Main layout */
-
-.content-layout {
-    display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 28px;
-    align-items: start;
-}
-
-.sidebar {
-    position: sticky;
-    top: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-
-.sidebar-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 21px;
-}
-
-.sidebar-card h3 {
-    color: var(--navy);
-    font-size: 15px;
-    margin-bottom: 13px;
-}
-
-.toc-list {
-    list-style: none;
-}
-
-.toc-list li {
-    border-bottom: 1px solid #edf0f4;
-}
-
-.toc-list li:last-child {
-    border-bottom: 0;
-}
-
-.toc-list a {
-    display: block;
-    padding: 9px 0;
-    color: #52647a;
-    font-size: 12.5px;
-    line-height: 1.5;
-}
-
-.toc-list a:hover {
-    color: var(--blue);
-}
-
-.detail-row {
-    padding: 10px 0;
-    border-bottom: 1px solid #edf0f4;
-}
-
-.detail-row:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-}
-
-.detail-label {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-    margin-bottom: 3px;
-}
-
-.detail-value {
-    display: block;
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-/* Article sections */
-
-.article {
-    min-width: 0;
-}
-
-.content-section {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 27px 30px;
-    margin-bottom: 20px;
-    scroll-margin-top: 24px;
-}
-
-.section-number {
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .8px;
-    text-transform: uppercase;
-    margin-bottom: 7px;
-}
-
-.content-section h2 {
-    color: var(--navy);
-    font-size: 22px;
-    line-height: 1.35;
-    letter-spacing: -.35px;
-    margin-bottom: 15px;
-}
-
-.content-section h3 {
-    color: var(--navy);
-    font-size: 15px;
-    line-height: 1.45;
-    margin-bottom: 6px;
-}
-
-.content-section p {
-    color: #536478;
-    margin-bottom: 13px;
-    font-size: 14px;
-}
-
-.content-section p:last-child {
-    margin-bottom: 0;
-}
-
-/* Challenge and solution cards */
-
-.point-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-    margin-top: 18px;
-}
-
-.point-card {
-    background: #f8fafd;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 17px;
-}
-
-.point-number {
-    display: inline-block;
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 800;
-    margin-bottom: 8px;
-}
-
-.point-card p {
-    font-size: 13px;
-    margin: 0;
-    line-height: 1.65;
-}
-
-/* Testimonial */
-
-.testimonial {
-    background: var(--light-blue);
-    border-left: 4px solid var(--blue);
-    border-radius: 9px;
-    padding: 22px;
-    margin-top: 20px;
-}
-
-.testimonial blockquote {
-    color: var(--navy);
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.8;
-    margin-bottom: 17px;
-}
-
-.doctor-profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.doctor-profile img {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-}
-
-.doctor-name {
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.doctor-role {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-/* Implementation timeline */
-
-.timeline {
-    margin-top: 18px;
-    border-left: 2px solid #c9def1;
-    padding-left: 22px;
-}
-
-.timeline-item {
-    position: relative;
-    padding: 0 0 22px;
-}
-
-.timeline-item:last-child {
-    padding-bottom: 0;
-}
-
-.timeline-item::before {
-    content: "";
-    position: absolute;
-    left: -29px;
-    top: 5px;
-    width: 11px;
-    height: 11px;
-    background: var(--blue);
-    border: 3px solid #e4f0fa;
-    border-radius: 50%;
-}
-
-.timeline-label {
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 4px;
-}
-
-/* Results */
-
-.results-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 20px;
-}
-
-.result-card {
-    border: 1px solid var(--border);
-    background: #f9fbfe;
-    border-radius: 10px;
-    padding: 19px;
-}
-
-.result-value {
-    display: block;
-    color: var(--blue);
-    font-size: 29px;
-    font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: 8px;
-    letter-spacing: -1px;
-}
-
-.result-card h3 {
-    margin-bottom: 6px;
-}
-
-.result-card p {
-    font-size: 12.5px;
-    margin: 0;
-}
-
-/* Footer */
-
-footer {
-    text-align: center;
-    color: #8290a0;
-    font-size: 12px;
-    padding: 28px 0 24px;
-}
-
-/* Responsive */
-
-@media (max-width: 850px) {
-    .content-layout {
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: 18px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="See how Jeevan Rekha Hospital in Raiganj used Healthray LIMS to improve sample processing speed by 80%, reduce report turnaround time and support higher laboratory productivity.">
+  <title>Jeevan Rekha Hospital Case Study | Ritesh Bharati</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #102a56;
+      --blue: #2563eb;
+      --blue-dark: #1749ad;
+      --blue-light: #eff6ff;
+      --text: #263449;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --background: #f8fafc;
+      --white: #ffffff;
     }
 
-    .hero {
-        grid-template-columns: minmax(0, 1fr) 240px;
-        gap: 20px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    .hero-image {
-        height: 145px;
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
     }
 
-    .content-section {
-        padding: 23px;
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
     }
-}
 
-@media (max-width: 680px) {
-    .page-wrapper {
-        width: min(100% - 28px, 560px);
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     .breadcrumb {
-        padding: 18px 0 14px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 25px 28px 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .breadcrumb a {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--blue-dark);
+      text-decoration: underline;
+    }
+
+    .breadcrumb i {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .breadcrumb span {
+      color: var(--navy);
+      font-weight: 700;
     }
 
     .hero {
-        grid-template-columns: 1fr;
-        padding: 23px;
-        gap: 20px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 45px 28px 38px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      color: var(--navy);
+      font-size: clamp(31px, 4vw, 45px);
+      line-height: 1.2;
+      letter-spacing: -1.6px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero-intro {
+      color: #526176;
+      font-size: 16px;
+      line-height: 1.85;
     }
 
     .hero-image {
-        height: auto;
-        aspect-ratio: 2 / 1;
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(16, 42, 86, .08);
     }
 
-    .content-layout {
-        grid-template-columns: 1fr;
+    .main-layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 28px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 255px;
+      gap: 55px;
+      align-items: start;
     }
 
-    .sidebar {
-        position: static;
-    }
-
-    .point-grid,
-    .results-grid {
-        grid-template-columns: 1fr;
+    .article-content {
+      min-width: 0;
     }
 
     .content-section {
-        padding: 22px;
+      padding: 35px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 105px;
+    }
+
+    .content-section:first-child {
+      padding-top: 18px;
     }
 
     .content-section h2 {
-        font-size: 20px;
+      color: var(--navy);
+      font-size: 25px;
+      line-height: 1.35;
+      letter-spacing: -.65px;
+      margin-bottom: 18px;
+      font-weight: 750;
     }
-}
-</style>
+
+    .content-section h3 {
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.45;
+      margin: 0 0 7px;
+      font-weight: 700;
+    }
+
+    .content-section p {
+      color: #526176;
+      margin-bottom: 14px;
+      line-height: 1.85;
+    }
+
+    .content-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .challenge-list {
+      display: grid;
+      gap: 21px;
+      margin-top: 23px;
+    }
+
+    .challenge-item {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 15px;
+      align-items: start;
+    }
+
+    .number-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--blue-light);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .quote-card {
+      margin-top: 24px;
+      padding: 26px;
+      background: #f1f6ff;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 9px 9px 0;
+    }
+
+    .quote-mark {
+      color: var(--blue);
+      font-size: 23px;
+      margin-bottom: 9px;
+    }
+
+    .quote-card blockquote {
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 17px;
+      border-top: 1px solid #dbe7f7;
+    }
+
+    .author-image {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--white);
+      flex-shrink: 0;
+    }
+
+    .author-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .author-details strong {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .author-details span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .solution-item {
+      padding: 17px 0;
+      border-bottom: 1px solid #edf1f5;
+    }
+
+    .solution-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .solution-item h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .solution-item h3 i {
+      color: var(--blue);
+      font-size: 15px;
+      width: 20px;
+    }
+
+    .solution-item p {
+      margin: 0;
+    }
+
+    .implementation-steps {
+      margin-top: 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .implementation-step {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--blue-light);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 15px;
+    }
+
+    .implementation-step h3 {
+      margin: 0 0 5px;
+      font-size: 15px;
+    }
+
+    .implementation-step p {
+      margin: 0;
+    }
+
+    .impact-section {
+      border-bottom: 0;
+      padding-bottom: 10px;
+    }
+
+    .impact-intro {
+      margin-bottom: 24px !important;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin: 24px 0;
+    }
+
+    .impact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 22px;
+      min-height: 165px;
+    }
+
+    .impact-value {
+      color: var(--blue);
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 9px;
+    }
+
+    .impact-card h3 {
+      font-size: 14px;
+      margin: 0 0 7px;
+    }
+
+    .impact-card p {
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 28px;
+    }
+
+    .sidebar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 22px 19px;
+      margin-bottom: 18px;
+    }
+
+    .sidebar-card h3 {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 750;
+      margin-bottom: 15px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+    }
+
+    .toc-list a {
+      display: block;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 7px 9px;
+      border-left: 2px solid transparent;
+      transition: all .2s ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--blue);
+      background: var(--blue-light);
+      border-left-color: var(--blue);
+    }
+
+    .sidebar-info {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .sidebar-info p {
+      margin-bottom: 12px;
+    }
+
+    .sidebar-info p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sidebar-info strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .sidebar-info a {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .sidebar-info a:hover {
+      text-decoration: underline;
+    }
+
+    .site-footer {
+      background: #0c2145;
+      color: #a8b7ce;
+      padding: 25px 28px;
+      text-align: center;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 24px;
+      }
+
+      .main-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .sidebar {
+        position: static;
+        grid-row: 1;
+      }
+
+      .sidebar-card.toc-card {
+        padding: 17px;
+      }
+
+      .toc-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .breadcrumb {
+        padding: 20px 18px 0;
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 34px 18px 28px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+        letter-spacing: -1.1px;
+      }
+
+      .hero-intro {
+        font-size: 15px;
+      }
+
+      .hero-image {
+        max-width: 100%;
+        aspect-ratio: 2 / 1;
+      }
+
+      .main-layout {
+        padding: 5px 18px 55px;
+      }
+
+      .content-section {
+        padding: 28px 0;
+      }
+
+      .content-section h2 {
+        font-size: 22px;
+      }
+
+      .impact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .impact-card {
+        min-height: auto;
+      }
+
+      .toc-list {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-card {
+        padding: 20px;
+      }
+
+      .quote-card blockquote {
+        font-size: 15px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="page-wrapper">
+  <div class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <i class="fa-solid fa-chevron-right"></i>
+    <a href="../case-studies.html">Case Studies</a>
+    <i class="fa-solid fa-chevron-right"></i>
+    <span>Jeevan Rekha Hospital</span>
+  </div>
 
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="https://healthray.com/">Home</a>
-        <span>/</span>
-        <a href="https://healthray.com/case-studies/">Case Studies</a>
-        <span>/</span>
-        Jeevan Rekha Hospital
-    </nav>
+  <section class="hero">
+    <div class="hero-grid">
 
-    <header class="hero">
-        <div class="hero-content">
-            <span class="eyebrow">Hospital Case Study</span>
-            <h1>How Jeevan Rekha Hospital Improved Sample Processing Speed by 80% with Healthray LIMS</h1>
-            <p>
-                Jeevan Rekha Hospital, a 220-bed super-speciality hospital in
-                Raiganj, West Bengal, improved its laboratory workflow with
-                Healthray LIMS. The hospital reported 80% faster sample
-                processing, a 45% reduction in report turnaround time and
-                50% fewer manual entry and reporting errors.
-            </p>
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <i class="fa-solid fa-hospital"></i>
+          Healthcare Case Study
         </div>
 
-        <div class="hero-image">
-            <img
-                src="https://healthray.com/wp-content/uploads/2025/12/Jeevanrekha-Hospital-case-study-1024x512.webp"
-                alt="Jeevan Rekha Hospital case study"
-                loading="eager">
-        </div>
-    </header>
+        <h1>How Jeevan Rekha Hospital Improved Sample Processing Speed by 80% with Healthray LIMS</h1>
 
-    <div class="content-layout">
+        <p class="hero-intro">
+          Jeevan Rekha Hospital, a 220-bed super-speciality hospital in
+          Raiganj, West Bengal, needed to manage growing diagnostic volumes
+          without increasing pressure on its laboratory team. After
+          implementing Healthray LIMS, the hospital reported 80% faster
+          sample processing, a 45% reduction in report turnaround time
+          and 50% fewer manual entry and reporting errors.
+        </p>
+      </div>
 
-        <aside class="sidebar">
+      <img
+        src="https://healthray.com/wp-content/uploads/2025/12/Jeevanrekha-Hospital-case-study-1024x512.webp"
+        alt="Jeevan Rekha Hospital case study"
+        class="hero-image"
+        loading="eager"
+      >
 
-            <div class="sidebar-card">
-                <h3>On this page</h3>
-                <ul class="toc-list">
-                    <li><a href="#overview">Hospital Overview</a></li>
-                    <li><a href="#challenge">The Challenge</a></li>
-                    <li><a href="#why-healthray">Why Jeevan Rekha Hospital Chose Healthray LIMS</a></li>
-                    <li><a href="#solution">The Solution</a></li>
-                    <li><a href="#implementation">Implementation</a></li>
-                    <li><a href="#results">Results</a></li>
-                </ul>
-            </div>
-
-            <div class="sidebar-card">
-                <h3>Hospital Details</h3>
-
-                <div class="detail-row">
-                    <span class="detail-label">Organisation</span>
-                    <span class="detail-value">Jeevan Rekha Hospital</span>
-                </div>
-
-                <div class="detail-row">
-                    <span class="detail-label">Location</span>
-                    <span class="detail-value">Raiganj, West Bengal</span>
-                </div>
-
-                <div class="detail-row">
-                    <span class="detail-label">Hospital size</span>
-                    <span class="detail-value">220 beds</span>
-                </div>
-
-                <div class="detail-row">
-                    <span class="detail-label">System implemented</span>
-                    <span class="detail-value">Healthray LIMS</span>
-                </div>
-
-                <div class="detail-row">
-                    <span class="detail-label">Go-live time</span>
-                    <span class="detail-value">Under 2 weeks</span>
-                </div>
-            </div>
-
-        </aside>
-
-        <main class="article">
-
-            <section class="content-section" id="overview">
-                <div class="section-number">01 · Hospital Overview</div>
-                <h2>About Jeevan Rekha Hospital</h2>
-
-                <p>
-                    Jeevan Rekha Hospital is a 220-bed super-speciality
-                    hospital in Raiganj, West Bengal. It provides emergency,
-                    inpatient and outpatient services, speciality treatments
-                    and diagnostic services.
-                </p>
-
-                <p>
-                    Its diagnostic laboratory supports the hospital's
-                    day-to-day clinical work. As sample volumes increased,
-                    the laboratory needed a more organised way to track
-                    samples, manage test results and complete reports.
-                </p>
-
-                <div class="testimonial">
-                    <blockquote>
-                        “Earlier, tracking samples and completing reports
-                        took more time. With Healthray LIMS, our team can
-                        manage these tasks more easily and handle the
-                        increased sample volume more efficiently.”
-                    </blockquote>
-
-                    <div class="doctor-profile">
-                        <img
-                            src="https://healthray.com/wp-content/uploads/2026/10/Dr.-Ishita-Das-150x150.webp"
-                            alt="Dr. Ishita Das"
-                            loading="lazy">
-
-                        <div>
-                            <div class="doctor-name">Dr. Ishita Das</div>
-                            <div class="doctor-role">Jeevan Rekha Hospital</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="content-section" id="challenge">
-                <div class="section-number">02 · The Challenge</div>
-                <h2>Four Challenges Affecting the Diagnostic Lab</h2>
-
-                <p>
-                    Increasing diagnostic volumes put pressure on the
-                    laboratory's existing manual processes. The team had
-                    to spend additional time tracking samples, checking
-                    results and following up on pending reports.
-                </p>
-
-                <div class="point-grid">
-
-                    <div class="point-card">
-                        <span class="point-number">01</span>
-                        <h3>Sample Tracking Gaps</h3>
-                        <p>
-                            Tracking samples across different testing stages
-                            was difficult. The team spent additional time
-                            checking sample status and following up on
-                            pending samples.
-                        </p>
-                    </div>
-
-                    <div class="point-card">
-                        <span class="point-number">02</span>
-                        <h3>Result Entry Errors</h3>
-                        <p>
-                            Manual result entry increased the risk of
-                            incorrect or missed information. Errors required
-                            additional checking and correction before
-                            reports could be completed.
-                        </p>
-                    </div>
-
-                    <div class="point-card">
-                        <span class="point-number">03</span>
-                        <h3>Report Turnaround Delays</h3>
-                        <p>
-                            Higher diagnostic volumes made it harder to
-                            complete reports within the expected time.
-                            Processing and verification delays increased
-                            report turnaround time.
-                        </p>
-                    </div>
-
-                    <div class="point-card">
-                        <span class="point-number">04</span>
-                        <h3>Limited Team Capacity</h3>
-                        <p>
-                            The existing laboratory team had to handle
-                            increasing sample volumes without additional
-                            staff. This limited the team's ability to take
-                            on more diagnostic work.
-                        </p>
-                    </div>
-
-                </div>
-            </section>
-
-            <section class="content-section" id="why-healthray">
-                <div class="section-number">03 · The Decision</div>
-                <h2>Why Jeevan Rekha Hospital Chose Healthray LIMS</h2>
-
-                <p>
-                    Jeevan Rekha Hospital needed to improve sample tracking,
-                    reduce errors in result entry and speed up report
-                    completion as diagnostic volumes increased.
-                </p>
-
-                <p>
-                    The hospital chose Healthray LIMS to bring these
-                    laboratory processes into a single digital workflow.
-                    Data migration support and a smooth transition for
-                    the laboratory team were also part of the decision.
-                </p>
-            </section>
-
-            <section class="content-section" id="solution">
-                <div class="section-number">04 · The Solution</div>
-                <h2>How Healthray Helped Jeevan Rekha Streamline Laboratory Operations</h2>
-
-                <p>
-                    Healthray LIMS introduced a structured workflow for
-                    sample handling, result entry and laboratory reporting.
-                    The team could manage these activities digitally
-                    instead of relying on separate manual processes.
-                </p>
-
-                <div class="point-grid">
-
-                    <div class="point-card">
-                        <span class="point-number">01</span>
-                        <h3>Digital Sample Tracking</h3>
-                        <p>
-                            Healthray LIMS digitally recorded and tracked
-                            samples through different testing stages,
-                            reducing dependence on registers and verbal
-                            status updates.
-                        </p>
-                    </div>
-
-                    <div class="point-card">
-                        <span class="point-number">02</span>
-                        <h3>Structured Result Entry</h3>
-                        <p>
-                            Structured result entry and automated checks
-                            helped reduce manual entry errors and the
-                            correction work associated with them.
-                        </p>
-                    </div>
-
-                    <div class="point-card">
-                        <span class="point-number">03</span>
-                        <h3>Faster Report Processing</h3>
-                        <p>
-                            A more organised reporting workflow reduced
-                            delays and helped the team complete reports
-                            faster.
-                        </p>
-                    </div>
-
-                    <div class="point-card">
-                        <span class="point-number">04</span>
-                        <h3>Higher Team Productivity</h3>
-                        <p>
-                            The structured LIMS workflow helped the
-                            existing laboratory team handle higher
-                            sample volumes without additional staff.
-                        </p>
-                    </div>
-
-                </div>
-            </section>
-
-            <section class="content-section" id="implementation">
-                <div class="section-number">05 · Implementation</div>
-                <h2>A Smooth Transition to Healthray LIMS</h2>
-
-                <p>
-                    Jeevan Rekha Hospital transitioned to Healthray LIMS
-                    without disrupting its ongoing diagnostic operations.
-                    The implementation included data migration and
-                    onboarding for the laboratory team.
-                </p>
-
-                <div class="timeline">
-
-                    <div class="timeline-item">
-                        <div class="timeline-label">1 Day</div>
-                        <h3>Existing Data Migrated</h3>
-                        <p>
-                            The hospital's laboratory data was migrated
-                            to Healthray LIMS.
-                        </p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-label">Under Two Weeks</div>
-                        <h3>LIMS Went Live</h3>
-                        <p>
-                            Healthray LIMS went live in under two weeks
-                            with no downtime.
-                        </p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-label">Team Adoption</div>
-                        <h3>Laboratory Staff Onboarded</h3>
-                        <p>
-                            Staff quickly adapted to the new LIMS workflow.
-                        </p>
-                    </div>
-
-                </div>
-            </section>
-
-            <section class="content-section" id="results">
-                <div class="section-number">06 · The Results</div>
-                <h2>Results After Implementing Healthray LIMS</h2>
-
-                <p>
-                    The shift from manual laboratory processes to a
-                    structured LIMS workflow delivered measurable
-                    improvements in processing speed, reporting,
-                    accuracy and productivity.
-                </p>
-
-                <div class="results-grid">
-
-                    <div class="result-card">
-                        <span class="result-value">80%</span>
-                        <h3>Faster Sample Processing</h3>
-                        <p>
-                            Digital sample handling and tracking helped
-                            the laboratory process samples faster.
-                        </p>
-                    </div>
-
-                    <div class="result-card">
-                        <span class="result-value">45%</span>
-                        <h3>Reduction in Report Turnaround Time</h3>
-                        <p>
-                            A more structured result and reporting
-                            process reduced delays in report completion.
-                        </p>
-                    </div>
-
-                    <div class="result-card">
-                        <span class="result-value">50%</span>
-                        <h3>Fewer Manual Entry and Reporting Errors</h3>
-                        <p>
-                            Standardised workflows and automated checks
-                            reduced avoidable errors and correction work.
-                        </p>
-                    </div>
-
-                    <div class="result-card">
-                        <span class="result-value">30%</span>
-                        <h3>Higher Productivity Without Additional Staff</h3>
-                        <p>
-                            The existing laboratory team managed more
-                            diagnostic work without increasing staff
-                            numbers.
-                        </p>
-                    </div>
-
-                </div>
-            </section>
-
-        </main>
     </div>
+  </section>
 
-    <footer>
-        © 2027 RITESH BHARATI
-    </footer>
+  <main class="main-layout">
 
-</div>
+    <article class="article-content">
+
+      <section class="content-section" id="hospital-overview">
+        <h2>Hospital Overview</h2>
+
+        <p>
+          Jeevan Rekha Hospital is a 220-bed super-speciality hospital in
+          Raiganj, West Bengal, with NABL-accredited diagnostic services.
+          It provides emergency care, inpatient and outpatient services,
+          speciality treatments and diagnostic services.
+        </p>
+
+        <p>
+          As diagnostic volumes increased, the laboratory team had to manage
+          more samples, results and reports as part of its routine work.
+          Tracking samples, entering results, checking information and
+          completing reports required additional time and effort. Processing
+          delays, data-entry errors and repeated checking slowed report
+          completion and added to the team's workload.
+        </p>
+      </section>
+
+      <section class="content-section" id="challenges">
+        <h2>The Challenge</h2>
+
+        <p>
+          Four issues affected the laboratory's ability to process increasing
+          sample volumes and complete reports efficiently.
+        </p>
+
+        <div class="challenge-list">
+
+          <div class="challenge-item">
+            <div class="number-icon">01</div>
+            <div>
+              <h3>Sample Tracking Gaps</h3>
+              <p>
+                Tracking samples across different testing stages was difficult.
+                The team spent additional time checking sample status and
+                following up on pending samples.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="number-icon">02</div>
+            <div>
+              <h3>Result Entry Errors</h3>
+              <p>
+                Manual result entry increased the risk of incorrect or missed
+                information. Errors required additional checking and correction
+                before reports could be completed.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="number-icon">03</div>
+            <div>
+              <h3>Report Turnaround Delays</h3>
+              <p>
+                Higher diagnostic volumes made it harder to complete reports
+                within the expected time. Delays in processing and verification
+                increased report turnaround time.
+              </p>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div class="number-icon">04</div>
+            <div>
+              <h3>Limited Team Capacity</h3>
+              <p>
+                The existing laboratory team had to handle increasing sample
+                volumes without additional staff. This limited the team's
+                ability to take on more diagnostic work.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="content-section" id="why-healthray">
+        <h2>Why Jeevan Rekha Hospital Chose Healthray LIMS</h2>
+
+        <p>
+          Jeevan Rekha Hospital needed better sample tracking, fewer errors
+          during result entry and faster report completion as diagnostic
+          volumes increased. It chose Healthray LIMS to bring these laboratory
+          processes into a single digital workflow, with data migration support
+          and a smooth transition for the laboratory team.
+        </p>
+
+        <div class="quote-card">
+          <div class="quote-mark">
+            <i class="fa-solid fa-quote-left"></i>
+          </div>
+
+          <blockquote>
+            “Earlier, tracking samples and completing reports took more time.
+            With Healthray LIMS, our team can manage these tasks more easily
+            and handle the increased sample volume more efficiently.”
+          </blockquote>
+
+          <div class="quote-author">
+            <img
+              src="https://healthray.com/wp-content/uploads/2026/10/Dr.-Ishita-Das-150x150.webp"
+              alt="Dr. Ishita Das"
+              class="author-image"
+              loading="lazy"
+            >
+
+            <div class="author-details">
+              <strong>Dr. Ishita Das</strong>
+              <span>Jeevan Rekha Hospital</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="solution">
+        <h2>The Solution</h2>
+
+        <p>
+          Healthray LIMS addressed the laboratory's challenges through
+          structured workflows for sample tracking, result entry and reporting.
+          The system also helped the existing team manage higher sample volumes.
+        </p>
+
+        <div class="solution-item">
+          <h3>
+            <i class="fa-solid fa-vials"></i>
+            Digital Sample Tracking
+          </h3>
+          <p>
+            Healthray LIMS digitally recorded and tracked samples through
+            different testing stages, reducing dependence on registers and
+            verbal status updates.
+          </p>
+        </div>
+
+        <div class="solution-item">
+          <h3>
+            <i class="fa-solid fa-clipboard-check"></i>
+            Structured Result Entry
+          </h3>
+          <p>
+            Structured result entry and automated checks helped reduce manual
+            entry errors and the correction work associated with them.
+          </p>
+        </div>
+
+        <div class="solution-item">
+          <h3>
+            <i class="fa-solid fa-file-medical"></i>
+            Faster Laboratory Reporting
+          </h3>
+          <p>
+            Test information moved through the reporting workflow more
+            efficiently, reducing delays and helping the team complete reports
+            faster.
+          </p>
+        </div>
+
+        <div class="solution-item">
+          <h3>
+            <i class="fa-solid fa-people-group"></i>
+            Higher Team Productivity
+          </h3>
+          <p>
+            The structured LIMS workflow helped the existing laboratory team
+            handle higher sample volumes without additional staff.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section" id="implementation">
+        <h2>Implementation: Go-Live in Under Two Weeks</h2>
+
+        <p>
+          Jeevan Rekha Hospital moved to Healthray LIMS without disrupting
+          its ongoing diagnostic operations. The transition covered laboratory
+          data migration, system go-live and staff onboarding.
+        </p>
+
+        <div class="implementation-steps">
+
+          <div class="implementation-step">
+            <div class="step-icon">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <div>
+              <h3>Existing Data Migrated in One Day</h3>
+              <p>
+                The hospital's laboratory data was migrated to Healthray LIMS
+                within one day.
+              </p>
+            </div>
+          </div>
+
+          <div class="implementation-step">
+            <div class="step-icon">
+              <i class="fa-solid fa-rocket"></i>
+            </div>
+            <div>
+              <h3>LIMS Live in Under Two Weeks</h3>
+              <p>
+                Healthray LIMS went live in under two weeks, with no downtime
+                during the transition.
+              </p>
+            </div>
+          </div>
+
+          <div class="implementation-step">
+            <div class="step-icon">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div>
+              <h3>Laboratory Staff Onboarded</h3>
+              <p>
+                Staff adapted to the new LIMS workflow and began managing
+                laboratory activities through the system.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="content-section impact-section" id="impact">
+        <h2>Results After Implementing Healthray LIMS</h2>
+
+        <p class="impact-intro">
+          The shift to a structured LIMS workflow delivered improvements in
+          sample processing, report turnaround time, data entry accuracy and
+          team productivity.
+        </p>
+
+        <div class="impact-grid">
+
+          <div class="impact-card">
+            <div class="impact-value">80%</div>
+            <h3>Faster Sample Processing</h3>
+            <p>
+              Digital sample handling and tracking helped the laboratory
+              process samples faster.
+            </p>
+          </div>
+
+          <div class="impact-card">
+            <div class="impact-value">45%</div>
+            <h3>Reduction in Report Turnaround Time</h3>
+            <p>
+              A more structured result and reporting process reduced delays
+              and helped reports reach doctors and patients sooner.
+            </p>
+          </div>
+
+          <div class="impact-card">
+            <div class="impact-value">50%</div>
+            <h3>Fewer Manual Entry and Reporting Errors</h3>
+            <p>
+              Standardised workflows and automated checks reduced avoidable
+              errors, correction work and repeated entries.
+            </p>
+          </div>
+
+          <div class="impact-card">
+            <div class="impact-value">30%</div>
+            <h3>Higher Productivity Without Additional Staff</h3>
+            <p>
+              The improved laboratory process helped the existing team manage
+              more diagnostic work without adding staff.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </article>
+
+    <aside class="sidebar">
+
+      <div class="sidebar-card toc-card">
+        <h3>In This Case Study</h3>
+
+        <ul class="toc-list">
+          <li><a href="#hospital-overview">Hospital Overview</a></li>
+          <li><a href="#challenges">The Challenge</a></li>
+          <li><a href="#why-healthray">Why Jeevan Rekha Hospital Chose Healthray LIMS</a></li>
+          <li><a href="#solution">The Solution</a></li>
+          <li><a href="#implementation">Implementation</a></li>
+          <li><a href="#impact">Results After Implementing Healthray LIMS</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Customer Details</h3>
+
+        <div class="sidebar-info">
+          <p>
+            <strong>Organisation:</strong><br>
+            Jeevan Rekha Hospital
+          </p>
+
+          <p>
+            <strong>Location:</strong><br>
+            Raiganj, West Bengal, India
+          </p>
+
+          <p>
+            <strong>Hospital size:</strong><br>
+            220 beds
+          </p>
+
+          <p>
+            <strong>System implemented:</strong><br>
+            Healthray LIMS
+          </p>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-copy">
+      © 2027 Ritesh Bharati. All rights reserved.
+    </div>
+  </footer>
 
 </body>
 </html>
