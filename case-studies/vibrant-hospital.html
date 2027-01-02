@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,16 +24,9 @@
       --white: #ffffff;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behaviour: smooth;
-      scroll-padding-top: 100px;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -44,10 +36,7 @@
       font-size: 15px;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     /* Breadcrumb */
 
@@ -63,34 +52,37 @@
       font-size: 15px;
     }
 
-    .breadcrumb a {
-      color: var(--blue);
-      font-weight: 600;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
+    .breadcrumb a { color: var(--blue); font-weight: 600; transition: color 0.2s ease; }
+    .breadcrumb a:hover { color: var(--blue-dark); text-decoration: underline; }
+    .breadcrumb i { font-size: 10px; color: #94a3b8; }
+    .breadcrumb .current { color: var(--navy); font-weight: 800; }
 
-    .breadcrumb a:hover {
-      color: var(--blue-dark);
-      text-decoration: underline;
-    }
-
-    .breadcrumb i {
-      font-size: 10px;
-      color: #94a3b8;
-    }
-
-    .breadcrumb .current {
-      color: var(--navy);
-      font-weight: 800;
-    }
-
-    /* Hero */
+    /* Hero: text on the left, small cover image on the right */
 
     .hero {
       max-width: 1180px;
       margin: 0 auto;
       padding: 52px 28px 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .hero-cover {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--blue-light);
+      border: 1px solid var(--border);
+    }
+
+    .hero-cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .eyebrow {
@@ -109,7 +101,6 @@
     }
 
     .hero h1 {
-      max-width: 850px;
       color: var(--navy);
       font-size: clamp(32px, 4.5vw, 48px);
       line-height: 1.2;
@@ -118,13 +109,7 @@
       margin-bottom: 22px;
     }
 
-    .hero-intro {
-      max-width: 850px;
-      color: #526176;
-      font-size: 17px;
-      line-height: 1.85;
-      margin-bottom: 0;
-    }
+    .hero-intro { color: #526176; font-size: 17px; line-height: 1.85; }
 
     /* Main layout */
 
@@ -138,9 +123,7 @@
       align-items: start;
     }
 
-    .article-content {
-      min-width: 0;
-    }
+    .article-content { min-width: 0; }
 
     .content-section {
       padding: 35px 0;
@@ -148,9 +131,7 @@
       scroll-margin-top: 105px;
     }
 
-    .content-section:first-child {
-      padding-top: 18px;
-    }
+    .content-section:first-child { padding-top: 18px; }
 
     .content-section h2 {
       color: var(--navy);
@@ -169,23 +150,12 @@
       font-weight: 700;
     }
 
-    .content-section p {
-      color: #526176;
-      margin-bottom: 15px;
-      line-height: 1.85;
-    }
-
-    .content-section p:last-child {
-      margin-bottom: 0;
-    }
+    .content-section p { color: #526176; margin-bottom: 15px; line-height: 1.85; }
+    .content-section p:last-child { margin-bottom: 0; }
 
     /* Challenges */
 
-    .challenge-list {
-      display: grid;
-      gap: 21px;
-      margin-top: 24px;
-    }
+    .challenge-list { display: grid; gap: 21px; margin-top: 24px; }
 
     .challenge-item {
       display: grid;
@@ -207,14 +177,8 @@
       font-weight: 800;
     }
 
-    .challenge-item h3 {
-      margin: 2px 0 6px;
-      font-size: 16px;
-    }
-
-    .challenge-item p {
-      margin: 0;
-    }
+    .challenge-item h3 { margin: 2px 0 6px; font-size: 16px; }
+    .challenge-item p { margin: 0; }
 
     /* Customer testimonial */
 
@@ -226,11 +190,7 @@
       border-radius: 0 9px 9px 0;
     }
 
-    .quote-mark {
-      color: var(--blue);
-      font-size: 24px;
-      margin-bottom: 10px;
-    }
+    .quote-mark { color: var(--blue); font-size: 24px; margin-bottom: 10px; }
 
     .quote-card blockquote {
       color: var(--navy);
@@ -257,51 +217,14 @@
       flex-shrink: 0;
     }
 
-    .author-details {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .author-details strong {
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .author-details span {
-      color: var(--muted);
-      font-size: 12px;
-    }
+    .author-details { display: flex; flex-direction: column; gap: 3px; }
+    .author-details strong { color: var(--navy); font-size: 13px; font-weight: 700; }
+    .author-details span { color: var(--muted); font-size: 12px; }
 
     /* Solution */
 
-    .module-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin: 20px 0 25px;
-    }
-
-    .module-tag {
-      background: var(--blue-light);
-      color: #1e4fa8;
-      border: 1px solid #dbeafe;
-      border-radius: 5px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .solution-item {
-      padding: 18px 0;
-      border-bottom: 1px solid #edf1f5;
-    }
-
-    .solution-item:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
+    .solution-item { padding: 18px 0; border-bottom: 1px solid #edf1f5; }
+    .solution-item:last-child { border-bottom: 0; padding-bottom: 0; }
 
     .solution-item h3 {
       display: flex;
@@ -310,23 +233,12 @@
       margin: 0 0 8px;
     }
 
-    .solution-item h3 i {
-      color: var(--blue);
-      font-size: 15px;
-      width: 20px;
-    }
-
-    .solution-item p {
-      margin: 0;
-    }
+    .solution-item h3 i { color: var(--blue); font-size: 15px; width: 20px; }
+    .solution-item p { margin: 0; }
 
     /* Implementation */
 
-    .implementation-steps {
-      margin-top: 25px;
-      display: grid;
-      gap: 20px;
-    }
+    .implementation-steps { margin-top: 25px; display: grid; gap: 20px; }
 
     .implementation-step {
       display: grid;
@@ -347,25 +259,13 @@
       font-size: 15px;
     }
 
-    .implementation-step h3 {
-      margin: 0 0 5px;
-      font-size: 15px;
-    }
-
-    .implementation-step p {
-      margin: 0;
-    }
+    .implementation-step h3 { margin: 0 0 5px; font-size: 15px; }
+    .implementation-step p { margin: 0; }
 
     /* Results */
 
-    .impact-section {
-      border-bottom: 0;
-      padding-bottom: 10px;
-    }
-
-    .impact-intro {
-      margin-bottom: 25px !important;
-    }
+    .impact-section { border-bottom: 0; padding-bottom: 10px; }
+    .impact-intro { margin-bottom: 25px !important; }
 
     .impact-grid {
       display: grid;
@@ -391,24 +291,12 @@
       margin-bottom: 10px;
     }
 
-    .impact-card h3 {
-      color: var(--navy);
-      font-size: 14px;
-      margin: 0 0 7px;
-    }
-
-    .impact-card p {
-      font-size: 12px;
-      line-height: 1.7;
-      margin: 0;
-    }
+    .impact-card h3 { color: var(--navy); font-size: 14px; margin: 0 0 7px; }
+    .impact-card p { font-size: 12px; line-height: 1.7; margin: 0; }
 
     /* Sidebar */
 
-    .sidebar {
-      position: sticky;
-      top: 105px;
-    }
+    .sidebar { position: sticky; top: 105px; }
 
     .sidebar-card {
       background: var(--white);
@@ -425,11 +313,7 @@
       margin-bottom: 15px;
     }
 
-    .toc-list {
-      list-style: none;
-      display: grid;
-      gap: 4px;
-    }
+    .toc-list { list-style: none; display: grid; gap: 4px; }
 
     .toc-list a {
       display: block;
@@ -447,48 +331,14 @@
       border-left-color: var(--blue);
     }
 
-    .sidebar-info {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.75;
-    }
-
-    .sidebar-info p {
-      margin-bottom: 12px;
-    }
-
-    .sidebar-info p:last-child {
-      margin-bottom: 0;
-    }
-
-    .sidebar-info strong {
-      color: var(--navy);
-      font-weight: 700;
-    }
-
-    /* Back link */
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--blue);
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 24px;
-    }
-
-    .back-link:hover {
-      color: var(--blue-dark);
-    }
+    .sidebar-info { color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .sidebar-info p { margin-bottom: 12px; }
+    .sidebar-info p:last-child { margin-bottom: 0; }
+    .sidebar-info strong { color: var(--navy); font-weight: 700; }
 
     /* Footer */
 
-    .site-footer {
-      background: #0c2145;
-      color: #cbd5e1;
-      padding: 27px 28px;
-    }
+    .site-footer { background: #0c2145; color: #cbd5e1; padding: 27px 28px; }
 
     .footer-inner {
       max-width: 1180px;
@@ -499,87 +349,34 @@
       text-align: center;
     }
 
-    .footer-copy {
-      color: #a8b7ce;
-      font-size: 11px;
-      text-align: center;
-      width: 100%;
-    }
+    .footer-copy { color: #a8b7ce; font-size: 11px; text-align: center; width: 100%; }
 
     /* Responsive layout */
 
     @media (max-width: 850px) {
-      .main-layout {
-        grid-template-columns: 1fr;
-        gap: 25px;
-      }
+      .hero { grid-template-columns: 1fr; gap: 25px; }
+      .hero-cover { max-width: 320px; }
 
-      .sidebar {
-        position: static;
-        grid-row: 1;
-      }
+      .main-layout { grid-template-columns: 1fr; gap: 25px; }
 
-      .sidebar-card.toc-card {
-        padding: 17px;
-      }
-
-      .toc-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 3px 10px;
-      }
+      .sidebar { position: static; grid-row: 1; }
+      .sidebar-card.toc-card { padding: 17px; }
+      .toc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px; }
     }
 
     @media (max-width: 600px) {
-      .breadcrumb {
-        padding: 20px 18px 0;
-        font-size: 14px;
-        gap: 8px;
-      }
-
-      .hero {
-        padding: 38px 18px 30px;
-      }
-
-      .hero h1 {
-        font-size: 33px;
-        letter-spacing: -1.2px;
-      }
-
-      .hero-intro {
-        font-size: 15px;
-      }
-
-      .main-layout {
-        padding: 5px 18px 55px;
-      }
-
-      .content-section {
-        padding: 28px 0;
-      }
-
-      .content-section h2 {
-        font-size: 22px;
-      }
-
-      .impact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .impact-card {
-        min-height: auto;
-      }
-
-      .toc-list {
-        grid-template-columns: 1fr;
-      }
-
-      .quote-card {
-        padding: 20px;
-      }
-
-      .quote-card blockquote {
-        font-size: 15px;
-      }
+      .breadcrumb { padding: 20px 18px 0; font-size: 14px; gap: 8px; }
+      .hero { padding: 38px 18px 30px; }
+      .hero h1 { font-size: 33px; letter-spacing: -1.2px; }
+      .hero-intro { font-size: 15px; }
+      .main-layout { padding: 5px 18px 55px; }
+      .content-section { padding: 28px 0; }
+      .content-section h2 { font-size: 22px; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .impact-card { min-height: auto; }
+      .toc-list { grid-template-columns: 1fr; }
+      .quote-card { padding: 20px; }
+      .quote-card blockquote { font-size: 15px; }
     }
   </style>
 </head>
@@ -595,21 +392,31 @@
   </div>
 
   <section class="hero">
-    <div class="eyebrow">
-      <i class="fa-solid fa-hospital"></i>
-      Healthcare Case Study
+    <div class="hero-text">
+      <div class="eyebrow">
+        <i class="fa-solid fa-hospital"></i>
+        Healthcare Case Study
+      </div>
+
+      <h1>How Vibrant Hospital Saved ₹25 Lakh Annually with Healthray HMS</h1>
+
+      <p class="hero-intro">
+        Vibrant Multi-Speciality Hospital in Vapi, Gujarat, was managing patient
+        records, billing and inventory through separate systems. Manual processes
+        made billing slower, limited stock visibility and increased administrative
+        work. The hospital implemented Healthray HMS to bring these workflows
+        together. It subsequently reported ₹25 lakh in annual savings, a 30%
+        reduction in billing time and 40% fewer manual errors.
+      </p>
     </div>
 
-    <h1>How Vibrant Hospital Saved ₹25 Lakh Annually with Healthray HMS</h1>
-
-    <p class="hero-intro">
-      Vibrant Multi-Speciality Hospital in Vapi, Gujarat, was managing patient
-      records, billing and inventory through separate systems. Manual processes
-      made billing slower, limited stock visibility and increased administrative
-      work. The hospital implemented Healthray HMS to bring these workflows
-      together. It subsequently reported ₹25 lakh in annual savings, a 30%
-      reduction in billing time and 40% fewer manual errors.
-    </p>
+    <!-- COVER IMAGE: replace the src below with your image link or file path -->
+    <figure class="hero-cover">
+      <img
+        src="../images/vibrant-hospital-cover.jpg"
+        alt="Vibrant Multi-Speciality Hospital, Vapi"
+      >
+    </figure>
   </section>
 
   <main class="main-layout">
@@ -749,16 +556,6 @@
           Hospital through workflows for billing, patient management,
           inventory and routine task management.
         </p>
-
-        <p>The modules used included:</p>
-
-        <div class="module-list">
-          <span class="module-tag">Front Desk</span>
-          <span class="module-tag">Billing</span>
-          <span class="module-tag">Patient Records</span>
-          <span class="module-tag">Inventory</span>
-          <span class="module-tag">Staff &amp; Task Management</span>
-        </div>
 
         <div class="solution-item">
           <h3>
@@ -910,11 +707,6 @@
 
         </div>
       </section>
-
-      <a href="../case-studies.html" class="back-link">
-        <i class="fa-solid fa-arrow-left"></i>
-        Back to Case Studies
-      </a>
 
     </article>
 
